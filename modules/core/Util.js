@@ -238,7 +238,9 @@ module.exports = Object.freeze( {
             const result = module.exports.createPinIconElement( {
                 colour: group.pinColor,
                 strokeColour: group.strokeColor,
-                strokeWidth: group.strokeWidth
+                strokeWidth: group.strokeWidth,
+                symbol: group.pinSymbol,
+                symbolColour: group.pinSymbolColor
             } );
             result.classList.add( 'ext-datamaps-legend-group-icon' );
             result.setAttribute( 'width', `${module.exports.MAX_GROUP_ICON_SIZE}` );
@@ -296,6 +298,8 @@ module.exports = Object.freeze( {
      * @property {string} colour
      * @property {string} [strokeColour='#0006']
      * @property {number} [strokeWidth=0.5]
+     * @property {string} [symbol]
+     * @property {string} [symbolColour='#0009']
      */
     /**
      * Creates an SVG element of a pin-shaped icon.
@@ -310,13 +314,25 @@ module.exports = Object.freeze( {
         path.setAttribute( 'd', 'M 10,0 C 5.4971441,-0.21118927 1.7888107,3.4971441 2,8 c 0,2.52 2,5 3,6 1,1 5,6 5,6 0,0 4,-5 5,'
             + '-6 1,-1 3,-3.48 3,-6 0.211189,-4.5028559 -3.497144,-8.21118927 -8,-8 z' );
         module.exports.applyPinIconAttributes( path, options );
-        const circle = document.createElementNS( 'http://www.w3.org/2000/svg', 'circle' );
-        circle.setAttribute( 'cx', '10' );
-        circle.setAttribute( 'cy', '8' );
-        circle.setAttribute( 'r', '3.3' );
-        circle.setAttribute( 'fill', '#0009' );
+        let centre;
+        if ( options.symbol ) {
+            centre = document.createElementNS( 'http://www.w3.org/2000/svg', 'text' );
+            centre.setAttribute( 'x', '10' );
+            centre.setAttribute( 'y', '8' );
+            centre.setAttribute( 'dominant-baseline', 'central' );
+            centre.setAttribute( 'text-anchor', 'middle' );
+            centre.setAttribute( 'font-size', '8' );
+            centre.setAttribute( 'fill', options.symbolColour || '#0009' );
+            centre.textContent = options.symbol;
+        } else {
+            centre = document.createElementNS( 'http://www.w3.org/2000/svg', 'circle' );
+            centre.setAttribute( 'cx', '10' );
+            centre.setAttribute( 'cy', '8' );
+            centre.setAttribute( 'r', '3.3' );
+            centre.setAttribute( 'fill', '#0009' );
+        }
         root.appendChild( path );
-        root.appendChild( circle );
+        root.appendChild( centre );
         return root;
     },
 
@@ -356,8 +372,10 @@ module.exports = Object.freeze( {
      * @return {string|number}
      */
     getMarkerId( leafletMarker ) {
-        return leafletMarker.apiInstance[ 2 ] && leafletMarker.apiInstance[ 2 ].uid
-            || module.exports.getGeneratedMarkerId( leafletMarker );
+        const slots = leafletMarker.apiInstance[ 2 ];
+        return slots && slots.uid !== undefined
+            ? slots.uid
+            : module.exports.getGeneratedMarkerId( leafletMarker );
     },
 
 

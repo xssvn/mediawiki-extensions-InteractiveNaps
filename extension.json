@@ -22,7 +22,8 @@
 		"DataMaps": [
 			"i18n/core",
 			"i18n/createmap",
-			"i18n/ve"
+			"i18n/ve",
+			"i18n/inaps"
 		]
 	},
 	"ExtensionMessagesFiles": {
@@ -80,6 +81,11 @@
 				"datamap-interact-scroll-mac"
 			],
 			"targets": [ "desktop", "mobile" ]
+		},
+
+		"ext.datamaps.ve.icons": {
+			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
+			"icons": [ "add", "check", "close", "edit", "image" ]
 		},
 
 		"ext.datamaps.icons": {
@@ -184,6 +190,10 @@
 				"datamap-popup-mark-as-dismissed",
 				"datamap-popup-marker-link-get",
 				"datamap-popup-marker-link-copied",
+				"map-marker-progress-mark-as-complete-marker-popup",
+				"map-marker-progress-completed-marker-popup",
+				"map-marker-progress-filter-complete-label",
+				"map-marker-progress-filter-incomplete-label",
 				"datamap-coordinate-control-text",
 				"datamap-coordinate-control-text-xy",
 				"datamap-coordinate-control-text-yx",
@@ -277,7 +287,6 @@
 				}
 			],
 			"styles": [
-				"ve/css/collapsibles.less",
 				"createMap/css/all.less"
 			],
 			"messages": [
@@ -318,6 +327,120 @@
 				"createMapLazy/main.js"
 			],
 			"targets": [ "desktop" ]
+		},
+
+		"ext.datamaps.inaps.editor": {
+			"es6": true,
+			"dependencies": [
+				"oojs-ui-core",
+				"oojs-ui-widgets",
+				"oojs-ui-windows",
+				"mediawiki.widgets",
+				"mediawiki.api",
+				"mediawiki.Uri",
+				"ext.datamaps.core",
+				"ext.datamaps.leaflet"
+			],
+			"packageFiles": [
+				"ve/main.js",
+				"ve/EditorController.js",
+				"ve/EditorState.js",
+				"ve/MapPreview.js",
+				"ve/converter.js",
+				"ve/CssColor.js",
+				"ve/serializer.js",
+				"ve/uploads.js",
+				"ve/wikitext.js",
+				"ve/dom.js",
+				"ve/panels/MapDisplayPanel.js",
+				"ve/panels/CategoriesPanel.js",
+				"ve/panels/MarkerEditPopup.js",
+				"ve/tools/AddMarkerTool.js",
+				"ve/tools/DragMarkers.js"
+			],
+			"styles": [
+				"ve/css/editor.less",
+				"ve/css/collapsibles.less"
+			],
+			"messages": [
+				"inaps-editor-map-settings",
+				"inaps-editor-map-image",
+				"inaps-editor-file-placeholder",
+				"inaps-editor-optional-file",
+				"inaps-editor-file-browse",
+				"inaps-editor-file-picker",
+				"inaps-editor-file-search",
+				"inaps-editor-file-upload",
+				"inaps-editor-file-no-results",
+				"inaps-editor-upload-comment",
+				"inaps-editor-upload-exists",
+				"inaps-editor-description",
+				"inaps-editor-character-count",
+				"inaps-editor-preview-label",
+				"inaps-editor-preview-loading",
+				"inaps-editor-preview-error",
+				"inaps-editor-marker-progress",
+				"inaps-editor-marker-clustering",
+				"inaps-editor-categories",
+				"inaps-editor-add-category",
+				"inaps-editor-new-category",
+				"inaps-editor-category-name",
+				"inaps-editor-style",
+				"inaps-editor-color",
+				"inaps-editor-color-hex",
+				"inaps-editor-symbol",
+				"inaps-editor-symbol-color",
+				"inaps-editor-symbol-color-auto",
+				"inaps-editor-icon",
+				"inaps-editor-move-up",
+				"inaps-editor-move-down",
+				"inaps-editor-delete",
+				"inaps-editor-delete-category-confirm",
+				"inaps-editor-marker",
+				"inaps-editor-select-marker",
+				"inaps-editor-new-marker",
+				"inaps-editor-category",
+				"inaps-editor-marker-title",
+				"inaps-editor-popup-image",
+				"inaps-editor-link-page",
+				"inaps-editor-link-label",
+				"inaps-editor-marker-icon",
+				"inaps-editor-delete-marker",
+				"inaps-editor-delete-marker-confirm",
+				"inaps-editor-add-marker",
+				"inaps-editor-undo",
+				"inaps-editor-redo",
+				"inaps-editor-save",
+				"inaps-editor-saved",
+				"inaps-editor-unsaved",
+				"inaps-editor-edit-source",
+				"inaps-editor-history",
+				"inaps-editor-move",
+				"inaps-editor-protect",
+				"inaps-editor-save-title",
+				"inaps-editor-summary",
+				"inaps-editor-summary-placeholder",
+				"inaps-editor-watch",
+				"inaps-editor-cancel",
+				"inaps-editor-publish",
+				"inaps-editor-save-failed",
+				"inaps-editor-edit-conflict",
+				"inaps-editor-loading",
+				"inaps-editor-invalid-config",
+				"inaps-editor-load-failed",
+				"inaps-editor-invalid-image",
+				"inaps-editor-file-not-found",
+				"inaps-editor-file-too-large",
+				"inaps-editor-error-icon-size",
+				"inaps-editor-image-loaded",
+				"inaps-editor-error-map-image",
+				"inaps-editor-error-category",
+				"inaps-editor-error-symbol-color",
+				"inaps-editor-error-marker-title",
+				"inaps-editor-error-link",
+				"inaps-editor-error-marker-category"
+			],
+			"targets": [ "desktop" ]
 		}
 	},
 
@@ -339,6 +462,9 @@
 	},
 	"ContentHandlers": {
 		"datamap": "MediaWiki\\Extension\\DataMaps\\Content\\DataMapContentHandler"
+	},
+	"SpecialPages": {
+		"AllMaps": "MediaWiki\\Extension\\DataMaps\\InteractiveNaps\\SpecialAllMaps"
 	},
 	
 	"callback": "MediaWiki\\Extension\\DataMaps\\Hooks\\ContentModelHooks::onRegistration",
@@ -453,7 +579,8 @@
 		"EnableTransclusionAlias": {
 			"value": true
 		},
-		"EnableFandomPortingTools": {
+		"EnableInteractiveNaps": {
+			"description": "Enable the Fandom-compatible InteractiveNaps content model.",
 			"value": false
 		},
 		"EnableLoadMapButton": {

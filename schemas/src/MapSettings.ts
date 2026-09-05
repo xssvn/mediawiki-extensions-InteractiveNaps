@@ -29,6 +29,13 @@ export type MapSettings = Partial< {
     enableTooltipPopups: boolean;
 
     /**
+     * Whether nearby markers should be clustered at low zoom levels.
+     *
+     * @default false
+     */
+    enableMarkerClustering: boolean;
+
+    /**
      * Whether marker search will be enabled for this map.
      *
      * @default false

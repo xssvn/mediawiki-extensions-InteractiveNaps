@@ -377,9 +377,11 @@ module.exports = class MarkerPopup {
      * @return {string}
      */
     _getDismissToolText() {
-        // Messages that can be used here:
-        // * datamap-popup-dismissed
-        // * datamap-popup-mark-as-dismissed
+        if ( this.map.config.isINaps ) {
+            return mw.msg( this.leafletMarker.options.dismissed
+                ? 'map-marker-progress-completed-marker-popup'
+                : 'map-marker-progress-mark-as-complete-marker-popup' );
+        }
         return mw.msg( 'datamap-popup-' + ( this.leafletMarker.options.dismissed ? 'dismissed' : 'mark-as-dismissed' ) );
     }
 

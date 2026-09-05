@@ -81,10 +81,8 @@ class ConfigNames {
 
     /**
      * Name constant. For use in ExtensionConfig.
-     *
-     * @unstable to be finalised in GH#98.
      */
-    public const EnablePortingTools = 'DataMapsEnableFandomPortingTools';
+    public const EnableInteractiveNaps = 'DataMapsEnableInteractiveNaps';
 
     /**
      * Name constant. For use in ExtensionConfig.

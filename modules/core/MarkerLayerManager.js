@@ -47,6 +47,8 @@ module.exports = class MarkerLayerManager {
          * @type {Set<string>}
          */
         this._excludeMask = new Set();
+        // index 0 is incomplete and 1 is completed
+        this._dismissedVisibility = [ true, true ];
         /**
          * Parametrised requirements
          *
@@ -197,6 +199,7 @@ module.exports = class MarkerLayerManager {
             shouldBeVisible = this.shouldBeVisible( layers );
             this._computeCache[ cacheKey ] = shouldBeVisible;
         }
+        shouldBeVisible = shouldBeVisible && this._dismissedVisibility[ leafletMarker.options.dismissed ? 1 : 0 ];
         // Add to Leaflet map if true, remove if false
         const leaflet = this._getLeafletMap();
         leaflet._haveLayersMutated = false;
@@ -289,6 +292,15 @@ module.exports = class MarkerLayerManager {
         this._excludeMask[ state ? 'add' : 'delete' ]( layerName );
         this.clearCache();
         this.updateMembers( layerName );
+    }
+
+    /**
+     * @param {boolean} dismissed
+     * @param {boolean} visible
+     */
+    setDismissedVisibility( dismissed, visible ) {
+        this._dismissedVisibility[ dismissed ? 1 : 0 ] = visible;
+        this.updateMembers();
     }
 
     /**

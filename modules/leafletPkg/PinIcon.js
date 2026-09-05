@@ -13,7 +13,9 @@ module.exports = Leaflet.DivIcon.extend( {
         const options = {
                 colour: this.options.colour,
                 strokeColour: this.options.strokeColour,
-                strokeWidth: this.options.strokeWidth
+                strokeWidth: this.options.strokeWidth,
+                symbol: this.options.symbol,
+                symbolColour: this.options.symbolColour
             },
             Util = require( 'ext.datamaps.core' ).Util,
             root = ( oldIcon && oldIcon.tagName === 'SVG' ) ? oldIcon : Util.createPinIconElement( options );

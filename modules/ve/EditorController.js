@@ -1,0 +1,284 @@
+const AddMarkerTool = require("./tools/AddMarkerTool.js"),
+	CategoriesPanel = require("./panels/CategoriesPanel.js"),
+	EditorState = require("./EditorState.js"),
+	MapDisplayPanel = require("./panels/MapDisplayPanel.js"),
+	MapPreview = require("./MapPreview.js"),
+	MarkerEditPopup = require("./panels/MarkerEditPopup.js"),
+	serialize = require("./serializer.js"),
+	{ button, element, field } = require("./dom.js");
+
+class EditorController {
+	constructor(root, config) {
+		this.root = root;
+		this.config = config;
+		this.api = new mw.Api();
+		this.state = new EditorState(
+			typeof config.content === "string"
+				? JSON.parse(config.content)
+				: config.content,
+		);
+		this.beforeUnload = (event) => {
+			if (this.state.isDirty()) {
+				event.preventDefault();
+				event.returnValue = "";
+			}
+		};
+	}
+
+	mount() {
+		const toolbar = element("div", "ext-datamaps-inaps-editor-toolbar"),
+			body = element("div", "ext-datamaps-inaps-editor-body"),
+			sidebar = element("aside", "ext-datamaps-inaps-editor-sidebar"),
+			mapElement = element("div", "ext-datamaps-inaps-editor-map");
+		this.undoButton = button(mw.msg("inaps-editor-undo"));
+		this.redoButton = button(mw.msg("inaps-editor-redo"));
+		this.addMarkerButton = button(mw.msg("inaps-editor-add-marker"));
+		this.saveButton = button(
+			mw.msg("inaps-editor-save"),
+			"ext-datamaps-inaps-editor-primary",
+		);
+		this.status = element("div", "ext-datamaps-inaps-editor-status");
+		this.undoButton.addEventListener("click", () => this.state.undo());
+		this.redoButton.addEventListener("click", () => this.state.redo());
+		this.saveButton.addEventListener("click", () => this.openSaveDialog());
+		toolbar.append(
+			this.undoButton,
+			this.redoButton,
+			this.addMarkerButton,
+			this.makeMenu(),
+			this.status,
+			this.saveButton,
+		);
+		this.root.classList.add("ext-datamaps-inaps-editor");
+		this.root.replaceChildren(toolbar, body);
+		body.append(sidebar, mapElement);
+		this.preview = new MapPreview(mapElement, this.state, this.api, (id) =>
+			this.markerPanel.select(id),
+		);
+		this.mapPanel = new MapDisplayPanel(this.state, this.config, this.api);
+		this.categoriesPanel = new CategoriesPanel(this.state, this.api);
+		this.markerPanel = new MarkerEditPopup(this.state, this.api);
+		sidebar.append(
+			this.mapPanel.element,
+			this.categoriesPanel.element,
+			this.markerPanel.element,
+		);
+		this.addMarkerTool = new AddMarkerTool(
+			this.addMarkerButton,
+			this.preview,
+			this.state,
+			(id) => this.markerPanel.select(id),
+		);
+		this.state.onChange((change) => this.onChange(change));
+		this.updateToolbar();
+		window.addEventListener("beforeunload", this.beforeUnload);
+	}
+
+	makeMenu() {
+		const menu = element("details", "ext-datamaps-inaps-editor-menu"),
+			summary = element("summary", null, "⋮"),
+			list = element("div");
+		[
+			[
+				mw.msg("inaps-editor-edit-source"),
+				mw.util.getUrl(this.config.title, { action: "edit" }),
+			],
+			[
+				mw.msg("inaps-editor-history"),
+				mw.util.getUrl(this.config.title, { action: "history" }),
+			],
+			[
+				mw.msg("inaps-editor-move"),
+				this.config.actions && this.config.actions.move,
+			],
+			[
+				mw.msg("inaps-editor-protect"),
+				this.config.actions && this.config.actions.protect,
+			],
+			[
+				mw.msg("inaps-editor-delete"),
+				this.config.actions && this.config.actions.delete,
+			],
+		].forEach((item) => {
+			if (item[1]) {
+				const link = element("a", null, item[0]);
+				link.href = item[1];
+				list.appendChild(link);
+			}
+		});
+		menu.append(summary, list);
+		return menu;
+	}
+
+	onChange(change) {
+		this.preview.apply(change);
+		if (change.type.indexOf("category") === 0 || change.type === "reset") {
+			this.categoriesPanel.render();
+			this.markerPanel.render();
+		} else if (change.type.indexOf("marker") === 0) {
+			this.markerPanel.render();
+		}
+		if (change.type === "reset") {
+			this.mapPanel.render();
+		}
+		this.updateToolbar();
+	}
+
+	updateToolbar() {
+		this.undoButton.disabled = !this.state.undoStack.length;
+		this.redoButton.disabled = !this.state.redoStack.length;
+		this.addMarkerButton.disabled = !this.state.getCategories().length;
+		this.saveButton.disabled = !this.state.isDirty();
+		this.status.textContent = this.state.isDirty()
+			? mw.msg("inaps-editor-unsaved")
+			: mw.msg("inaps-editor-saved");
+	}
+
+	validate() {
+		const errors = [];
+		if (!this.state.getMapField("mapImage")) {
+			errors.push(mw.msg("inaps-editor-error-map-image"));
+		}
+		this.state.getCategories().forEach((category) => {
+			if (!category.name || !category.color) {
+				errors.push(mw.msg("inaps-editor-error-category", category.id));
+			}
+			if (category.symbol && !category.symbolColor) {
+				errors.push(
+					mw.msg("inaps-editor-error-symbol-color", category.name),
+				);
+			}
+		});
+		this.state.getMarkers().forEach((marker) => {
+			const popup = marker.popup || {},
+				link = popup.link || {};
+			if (!popup.title) {
+				errors.push(
+					mw.msg("inaps-editor-error-marker-title", marker.id),
+				);
+			}
+			if (!!link.url !== !!link.label) {
+				errors.push(mw.msg("inaps-editor-error-link", marker.id));
+			}
+			if (
+				!this.state
+					.getCategories()
+					.some(
+						(category) =>
+							String(category.id) === String(marker.categoryId),
+					)
+			) {
+				errors.push(
+					mw.msg("inaps-editor-error-marker-category", marker.id),
+				);
+			}
+		});
+		return errors;
+	}
+
+	openSaveDialog() {
+		const errors = this.validate();
+		if (errors.length) {
+			this.showError(errors.join("\n"));
+			return;
+		}
+		const dialog = element("dialog", "ext-datamaps-inaps-editor-dialog"),
+			form = element("form"),
+			heading = element("h2", null, mw.msg("inaps-editor-save-title")),
+			summary = element("input"),
+			watch = element("input"),
+			error = element(
+				"div",
+				"ext-datamaps-inaps-editor-error ext-datamaps-inaps-editor-dialog-error",
+			),
+			actions = element(
+				"div",
+				"ext-datamaps-inaps-editor-dialog-actions",
+			),
+			cancel = button(mw.msg("inaps-editor-cancel")),
+			submit = button(
+				mw.msg("inaps-editor-publish"),
+				"ext-datamaps-inaps-editor-primary",
+			);
+		error.hidden = true;
+		summary.maxLength = 255;
+		summary.placeholder = mw.msg("inaps-editor-summary-placeholder");
+		watch.type = "checkbox";
+		watch.checked = !!this.config.watched;
+		cancel.addEventListener("click", () => dialog.close());
+		submit.addEventListener("click", () =>
+			this.save(summary.value, watch.checked, error, submit),
+		);
+		actions.append(cancel, submit);
+		form.append(
+			heading,
+			field(mw.msg("inaps-editor-summary"), summary),
+			field(mw.msg("inaps-editor-watch"), watch),
+			error,
+			actions,
+		);
+		dialog.appendChild(form);
+		dialog.addEventListener("close", () => dialog.remove());
+		document.body.appendChild(dialog);
+		dialog.showModal();
+		summary.focus();
+	}
+
+	save(summary, watch, errorElement, submit) {
+		submit.disabled = true;
+		errorElement.hidden = true;
+		const params = {
+			action: "edit",
+			title: this.config.title,
+			text: serialize(this.state.getDocument()),
+			contentmodel: "interactivemap",
+			contentformat: "application/json",
+			summary,
+			watchlist: watch ? "watch" : "unwatch",
+		};
+		if (this.config.basetimestamp) {
+			params.basetimestamp = this.config.basetimestamp;
+		}
+		if (this.config.starttimestamp) {
+			params.starttimestamp = this.config.starttimestamp;
+		}
+		this.api.postWithEditToken(params).then(
+			(data) => {
+				if (
+					!data.edit ||
+					(data.edit.result !== "Success" && !data.edit.nochange)
+				) {
+					throw new Error(mw.msg("inaps-editor-save-failed"));
+				}
+				this.state.markSaved();
+				window.removeEventListener("beforeunload", this.beforeUnload);
+				window.location.assign(
+					this.config.returnUrl || mw.util.getUrl(this.config.title),
+				);
+			},
+			(code, data) => {
+				submit.disabled = false;
+				errorElement.hidden = false;
+				errorElement.textContent =
+					code === "editconflict"
+						? mw.msg("inaps-editor-edit-conflict")
+						: (data && data.error && data.error.info) ||
+							code ||
+							mw.msg("inaps-editor-save-failed");
+			},
+		);
+	}
+
+	showError(message) {
+		this.status.textContent = message;
+		this.status.classList.toggle(
+			"ext-datamaps-inaps-editor-error",
+			!!message,
+		);
+		if (message) {
+			mw.notify(message, { type: "error" });
+		}
+	}
+}
+
+module.exports = EditorController;

@@ -1,0 +1,328 @@
+.ext-datamaps-inaps-editor {
+	min-height: 70vh;
+	border: 1px solid #a2a9b1;
+	background: #fff;
+	color: #202122;
+
+	button,
+	input,
+	select,
+	textarea {
+		box-sizing: border-box;
+		font: inherit;
+	}
+
+	button {
+		padding: 6px 10px;
+		border: 1px solid #a2a9b1;
+		border-radius: 2px;
+		background: #f8f9fa;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+}
+
+.ext-datamaps-inaps-editor-toolbar {
+	display: flex;
+	z-index: 1001;
+	gap: 8px;
+	align-items: center;
+	padding: 8px;
+	border-bottom: 1px solid #a2a9b1;
+	background: #fff;
+}
+
+.ext-datamaps-inaps-editor .ext-datamaps-inaps-editor-primary {
+	border-color: #36c;
+	background: #36c;
+	color: #fff;
+	font-weight: 700;
+}
+
+.ext-datamaps-inaps-editor-danger {
+	color: #b32424;
+}
+
+.ext-datamaps-inaps-editor .ext-datamaps-inaps-editor-active {
+	border-color: #36c;
+	background: #eaf3ff;
+}
+
+.ext-datamaps-inaps-editor-status {
+	flex: 1;
+	text-align: right;
+}
+
+.ext-datamaps-inaps-editor-error {
+	color: #b32424;
+	white-space: pre-line;
+}
+
+.ext-datamaps-inaps-editor-body {
+	display: grid;
+	grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+	min-height: 65vh;
+}
+
+.ext-datamaps-inaps-editor-sidebar {
+	z-index: 2;
+	max-height: 75vh;
+	overflow: auto;
+	border-right: 1px solid #a2a9b1;
+	background: #f8f9fa;
+}
+
+.ext-datamaps-inaps-editor-panel {
+	padding: 12px;
+	border-bottom: 1px solid #c8ccd1;
+
+	h2 {
+		margin: 0 0 10px;
+		font-size: 1.1em;
+	}
+}
+
+.ext-datamaps-inaps-editor-panel-heading,
+.ext-datamaps-inaps-editor-category-controls,
+.ext-datamaps-inaps-editor-dialog-actions {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.ext-datamaps-inaps-editor-page {
+	margin-bottom: 10px;
+	color: #54595d;
+}
+
+.ext-datamaps-inaps-editor-field {
+	display: grid;
+	grid-template-columns: minmax(90px, 2fr) minmax(0, 3fr);
+	gap: 8px;
+	align-items: center;
+	margin: 8px 0;
+
+	input:not( [ type='checkbox' ] ),
+	select,
+	textarea {
+		width: 100%;
+		padding: 5px 7px;
+		border: 1px solid #a2a9b1;
+		border-radius: 2px;
+		background: #fff;
+	}
+
+	textarea {
+		min-height: 70px;
+	}
+}
+
+.ext-datamaps-inaps-editor-input-row {
+	display: flex;
+	gap: 6px;
+
+	input {
+		flex: 1;
+		min-width: 0;
+	}
+
+	button {
+		flex-shrink: 0;
+	}
+}
+
+.ext-datamaps-inaps-editor-preview {
+	max-height: 200px;
+	overflow: auto;
+	padding: 4px 7px;
+	border: 1px dashed #c8ccd1;
+	background: #fff;
+
+	a {
+		color: #36c;
+	}
+}
+
+.ext-datamaps-inaps-editor-category {
+	margin: 10px 0;
+	padding: 8px;
+	border: 1px solid #c8ccd1;
+	border-radius: 2px;
+	background: #fff;
+}
+
+.ext-datamaps-inaps-editor-category-header {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+
+	.ext-datamaps-inaps-editor-field {
+		flex: 1;
+	}
+}
+
+.ext-datamaps-inaps-editor-category-controls {
+	justify-content: flex-end;
+}
+
+.ext-datamaps-inaps-editor-category-handle {
+	display: flex;
+	gap: 2px;
+	align-items: center;
+	padding: 2px 4px;
+	cursor: grab;
+	color: #72777d;
+	font-weight: 700;
+	user-select: none;
+}
+
+.ext-datamaps-inaps-editor-category.ext-datamaps-inaps-editor-dragging {
+	opacity: 0.4;
+}
+
+.ext-datamaps-inaps-editor-category.ext-datamaps-inaps-editor-dragover {
+	border-color: #36c;
+	border-style: dashed;
+}
+
+.ext-datamaps-inaps-editor-category-style {
+	margin-top: 8px;
+	padding: 6px 8px;
+	border: 1px solid #eaecf0;
+	border-radius: 2px;
+
+	summary {
+		cursor: pointer;
+		color: #36c;
+	}
+}
+
+.ext-datamaps-inaps-editor-map {
+	min-height: 65vh;
+	background: #eaecf0;
+
+	.ext-datamaps-container-leaflet {
+		height: 65vh;
+		min-height: 300px;
+	}
+}
+
+.ext-datamaps-inaps-editor-placing {
+	.ext-datamaps-container-leaflet,
+	.leaflet-grab {
+		cursor: crosshair;
+	}
+}
+
+.ext-datamaps-inaps-editor-menu {
+	position: relative;
+
+	summary {
+		padding: 4px 10px;
+		cursor: pointer;
+		font-size: 1.4em;
+		list-style: none;
+	}
+
+	div {
+		position: absolute;
+		z-index: 1100;
+		top: 100%;
+		left: 0;
+		min-width: 140px;
+		border: 1px solid #a2a9b1;
+		background: #fff;
+		box-shadow: 0 2px 6px #0003;
+	}
+
+	a {
+		display: block;
+		padding: 8px 12px;
+	}
+}
+
+.ext-datamaps-inaps-editor-dialog {
+	width: min( 480px, 90vw );
+	padding: 20px;
+	border: 1px solid #a2a9b1;
+
+	&::backdrop {
+		background: #0008;
+	}
+
+	h2 {
+		margin-top: 0;
+	}
+}
+
+.ext-datamaps-inaps-editor-dialog-error {
+	margin: 8px 0;
+}
+
+.ext-datamaps-inaps-editor-filepicker {
+	width: min( 480px, 90vw );
+	padding: 20px;
+	border: 1px solid #a2a9b1;
+
+	&::backdrop {
+		background: #0008;
+	}
+
+	h2 {
+		margin-top: 0;
+	}
+
+	> input[ type='text' ] {
+		width: 100%;
+		padding: 5px 7px;
+		border: 1px solid #a2a9b1;
+		border-radius: 2px;
+	}
+}
+
+.ext-datamaps-inaps-editor-filepicker-results {
+	max-height: 40vh;
+	overflow: auto;
+	margin: 10px 0;
+	border: 1px solid #c8ccd1;
+}
+
+.ext-datamaps-inaps-editor-filepicker-entry {
+	display: block;
+	width: 100%;
+	text-align: left;
+	border: 0;
+	border-bottom: 1px solid #eaecf0;
+	border-radius: 0;
+	background: #fff;
+
+	&:hover {
+		background: #eaf3ff;
+	}
+}
+
+@media ( max-width: 720px ) {
+	.ext-datamaps-inaps-editor-body {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.ext-datamaps-inaps-editor-sidebar {
+		max-height: none;
+		border-top: 1px solid #a2a9b1;
+		border-right: 0;
+	}
+
+	.ext-datamaps-inaps-editor-map {
+		min-height: 55vh;
+
+		.ext-datamaps-container-leaflet {
+			height: 55vh;
+		}
+	}
+}

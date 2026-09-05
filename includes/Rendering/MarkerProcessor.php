@@ -76,9 +76,9 @@ class MarkerProcessor {
         $slots = [];
 
         // Custom persistent ID
-        if ( $marker->getCustomPersistentId() != null ) {
+        if ( $marker->getCustomPersistentId() !== null ) {
             $pid = $marker->getCustomPersistentId();
-            if ( is_int( $pid ) ) {
+            if ( is_int( $pid ) || is_float( $pid ) ) {
                 $pid = (string)$pid;
             }
             $slots['uid'] = $pid;

@@ -30,6 +30,10 @@ class MapSettingsSpec extends DataModel {
         return $this->raw->enableTooltipPopups ?? false;
     }
 
+    public function isMarkerClusteringEnabled(): bool {
+        return $this->raw->enableMarkerClustering ?? false;
+    }
+
     public function getRawBackdropColour() /*: ?array|string*/ {
         return isset( $this->raw->backdropColor ) ? $this->raw->backdropColor : null;
     }

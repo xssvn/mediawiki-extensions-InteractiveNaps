@@ -66,6 +66,8 @@ declare namespace LeafletModule {
             colour: string;
             strokeColour: string;
             strokeWidth: number;
+            symbol?: string;
+            symbolColour?: string;
             iconSize: PointTuple;
             useWithCanvas?: boolean;
         }

@@ -66,6 +66,26 @@ class MarkerFilteringPanel extends LegendTabber.Tab {
             this.createActionButton( mw.msg( 'datamap-toggle-show-all' ), this.toggleAllGroups.bind( this, true ) );
             this.createActionButton( mw.msg( 'datamap-toggle-hide-all' ), this.toggleAllGroups.bind( this, false ) );
         }
+
+        if ( this.map.config.isINaps
+            && Object.values( this.map.config.groups ).some( group => Util.Groups.getCollectibleType( group ) ) ) {
+            this.addProgressStatusToggle( true, mw.msg( 'map-marker-progress-filter-complete-label' ) );
+            this.addProgressStatusToggle( false, mw.msg( 'map-marker-progress-filter-incomplete-label' ) );
+        }
+    }
+
+    /**
+     * @param {boolean} dismissed
+     * @param {string} label
+     */
+    addProgressStatusToggle( dismissed, label ) {
+        const checkbox = new OO.ui.CheckboxInputWidget( { selected: true } ).on( 'change', () => {
+            this.map.layerManager.setDismissedVisibility( dismissed, checkbox.isSelected() );
+        } );
+        new OO.ui.FieldLayout( checkbox, {
+            label,
+            align: 'inline'
+        } ).$element.appendTo( this.groupContainer );
     }
 
 

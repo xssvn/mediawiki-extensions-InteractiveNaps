@@ -186,6 +186,7 @@ class DataMap extends EventEmitter {
         this.markerFactory.createEventProxyOn( 'markerReady', this );
         // Set up internal event handlers
         this.on( 'linkedEvent', this._onLinkedEventReceived, this );
+        this.on( 'markerDismissChange', this.layerManager.updateMember, this.layerManager );
         this.on( 'legendManager', this._initialiseFiltersPanel, this );
         if ( !this.checkFeatureFlag( MapFlags.VisualEditor ) && Object.values( this.config.groups ).some( x =>
             Util.Groups.getCollectibleType( x ) ) ) {
@@ -482,6 +483,8 @@ class DataMap extends EventEmitter {
                     colour: group.pinColor,
                     strokeColour: group.strokeColor || '#fffa',
                     strokeWidth: group.strokeWidth || 0.5,
+                    symbol: group.pinSymbol,
+                    symbolColour: group.pinSymbolColor,
                     iconSize: group.size,
                     // Pin markers are currently not supported by canvas renderer
                     useWithCanvas: false

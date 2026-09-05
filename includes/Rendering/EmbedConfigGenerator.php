@@ -24,6 +24,7 @@ class EmbedConfigGenerator {
 
     private bool $useInlineData;
     private bool $forVisualEditor;
+    private bool $isINaps;
     private ?array $requireLayers;
 
     public function __construct(
@@ -34,9 +35,10 @@ class EmbedConfigGenerator {
     ) {
         $this->useInlineData = $options['inlineData'] ?? false;
         $this->forVisualEditor = $options['ve'] ?? false;
+        $this->isINaps = $options['isINaps'] ?? false;
 
         $this->requireLayers = null;
-        if ( is_array( $options['layers'] ) && count( $options['layers'] ) > 0 ) {
+        if ( isset( $options['layers'] ) && is_array( $options['layers'] ) && count( $options['layers'] ) > 0 ) {
             $this->requireLayers = $options['layers'];
         }
     }
@@ -76,6 +78,12 @@ class EmbedConfigGenerator {
             $out['crs'] = $this->data->getCoordinateSystem()->getNormalisedBox();
         }
         // Feature management
+        if ( $this->isINaps ) {
+            $out['isINaps'] = true;
+        }
+        if ( $this->data->getSettings()->isMarkerClusteringEnabled() ) {
+            $out['enableMarkerClustering'] = true;
+        }
         $bitmask = $this->getPublicFeatureBitMask();
         if ( $bitmask != 0 ) {
             $out['flags'] = $bitmask;
@@ -315,6 +323,15 @@ class EmbedConfigGenerator {
                 break;
             case MarkerGroupSpec::DM_PIN:
                 $out['pinColor'] = DataMapColourUtils::asHex( $spec->getPinColour() );
+                if ( $spec->getPinSymbol() !== null ) {
+                    $out['pinSymbol'] = $spec->getPinSymbol();
+                }
+                $symbolColour = $spec->getRawPinSymbolColour();
+                if ( $symbolColour !== null ) {
+                    $out['pinSymbolColor'] = is_array( $symbolColour )
+                        ? DataMapColourUtils::asHex( DataMapColourUtils::decode( $symbolColour ) )
+                        : $symbolColour;
+                }
                 break;
             default:
                 throw new InvalidArgumentException( wfMessage( 'datamap-error-render-unsupported-displaymode',

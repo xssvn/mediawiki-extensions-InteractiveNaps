@@ -1,0 +1,84 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "InteractiveNaps map",
+	"type": "object",
+	"required": [ "mapImage", "mapBounds" ],
+	"properties": {
+		"$schema": { "type": "string" },
+		"mapImage": { "type": "string" },
+		"mapBounds": { "$ref": "#/definitions/box" },
+		"origin": { "enum": [ "bottom-left", "top-left" ] },
+		"coordinateOrder": { "enum": [ "xy", "yx" ] },
+		"categories": {
+			"type": "array",
+			"items": { "$ref": "#/definitions/category" }
+		},
+		"markers": {
+			"type": "array",
+			"items": { "$ref": "#/definitions/marker" }
+		},
+		"pageCategories": {
+			"type": "array",
+			"items": { "type": "string" }
+		},
+		"defaultSort": { "type": "string" },
+		"description": { "type": "string", "maxLength": 200 },
+		"markerProgress": { "type": "boolean" },
+		"useMarkerClustering": { "type": "boolean" }
+	},
+	"definitions": {
+		"id": { "type": [ "string", "number" ] },
+		"point": {
+			"type": "array",
+			"items": { "type": "number" },
+			"minItems": 2,
+			"maxItems": 2
+		},
+		"box": {
+			"type": "array",
+			"items": { "$ref": "#/definitions/point" },
+			"minItems": 2,
+			"maxItems": 2
+		},
+		"category": {
+			"type": "object",
+			"required": [ "id", "name", "color" ],
+			"properties": {
+				"id": { "$ref": "#/definitions/id" },
+				"listId": { "type": "number" },
+				"name": { "type": "string" },
+				"color": { "type": "string" },
+				"symbol": { "type": "string" },
+				"symbolColor": { "type": "string" },
+				"icon": { "type": "string" }
+			}
+		},
+		"marker": {
+			"type": "object",
+			"required": [ "id", "categoryId", "position", "popup" ],
+			"properties": {
+				"id": { "$ref": "#/definitions/id" },
+				"categoryId": { "$ref": "#/definitions/id" },
+				"position": { "$ref": "#/definitions/point" },
+				"icon": { "type": "string" },
+				"popup": { "$ref": "#/definitions/popup" }
+			}
+		},
+		"popup": {
+			"type": "object",
+			"required": [ "title" ],
+			"properties": {
+				"title": { "type": "string", "maxLength": 50 },
+				"description": { "type": "string", "maxLength": 300 },
+				"image": { "type": "string" },
+				"link": {
+					"type": "object",
+					"properties": {
+						"url": { "type": "string" },
+						"label": { "type": "string" }
+					}
+				}
+			}
+		}
+	}
+}

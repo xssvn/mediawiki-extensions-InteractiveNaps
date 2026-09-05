@@ -77,6 +77,14 @@ class MarkerGroupSpec extends DataModel {
         return isset( $this->raw->pinColor ) ? $this->raw->pinColor : null;
     }
 
+    public function getPinSymbol(): ?string {
+        return $this->raw->pinSymbol ?? null;
+    }
+
+    public function getRawPinSymbolColour() /*: ?array|string*/ {
+        return $this->raw->pinSymbolColor ?? null;
+    }
+
     public function getRawStrokeColour() /*: ?array|string*/ {
         return $this->raw->strokeColor ?? null;
     }

@@ -3,6 +3,7 @@
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Extension\DataMaps\Content\SchemaProvider;
 use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\DataMaps\InteractiveNaps\MapConverter;
 use MediaWiki\Extension\DataMaps\Rendering\MarkerProcessorFactory;
 use MediaWiki\MediaWikiServices;
 
@@ -16,6 +17,10 @@ return [
                 $services->getMainConfig()
             ),
         );
+    },
+
+    MapConverter::SERVICE_NAME => static function (): MapConverter {
+        return new MapConverter();
     },
 
     SchemaProvider::SERVICE_NAME => static function (

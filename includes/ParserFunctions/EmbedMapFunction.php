@@ -1,7 +1,6 @@
 <?php
 namespace MediaWiki\Extension\DataMaps\ParserFunctions;
 
-use MediaWiki\Extension\DataMaps\Content\DataMapContent;
 use MediaWiki\Extension\DataMaps\ExtensionConfig;
 use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
 use MediaWiki\MediaWikiServices;
@@ -39,44 +38,13 @@ final class EmbedMapFunction {
             return CommonUtilities::wrapError( 'datamap-error-pf-invalid-title' );
         }
 
-        // Register page's dependency on the data map
-        $parser->getOutput()->addTemplate( $title, $title->getArticleId(),
-            $parser->fetchCurrentRevisionRecordOfTitle( $title )?->getId() ?? 0 );
-
-        // Add the page to a tracking category
-        $parser->addTrackingCategory( 'datamap-category-pages-including-maps' );
-
         // Retrieve and validate options
         $options = self::getRenderOptions( $params );
         if ( is_string( $options ) ) {
             return CommonUtilities::wrapError( $options );
         }
 
-        // Verify the page exists and is a data map
-        // TODO: separate message if the page is of foreign format and can be ported
-        $content = DataMapContent::loadPage( $title );
-        if ( $content === DataMapContent::LERR_NOT_FOUND ) {
-            return CommonUtilities::wrapError(
-                'datamap-error-pf-page-does-not-exist',
-                wfEscapeWikiText( $title->getFullText() )
-            );
-        } elseif ( $content === DataMapContent::LERR_NOT_DATAMAP ) {
-            return CommonUtilities::wrapError(
-                'datamap-error-pf-page-invalid-content-model',
-                wfEscapeWikiText( $title->getFullText() )
-            );
-        } elseif ( !$content->getValidationStatus()->isOK() ) {
-            $parser->addTrackingCategory( 'datamap-category-pages-including-broken-maps' );
-            return CommonUtilities::wrapError(
-                'datamap-error-map-validation-fail',
-                wfEscapeWikiText( $title->getFullText() )
-            );
-        }
-
-        $embed = $content->getEmbedRenderer( $title, $parser, $parser->getOutput() );
-        $embed->prepareOutput();
-
-        return [ $embed->getHtml( $options ), 'noparse' => true, 'isHTML' => true ];
+        return MapEmbedder::render( $parser, $title, $options );
     }
 
     /**

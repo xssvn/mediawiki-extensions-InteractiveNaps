@@ -807,6 +807,11 @@
           "description": "Whether simply moving mouse cursor over a marker should cause its popup to become visible.\n\nSuch popup will be partially translucent. The user still has to click on the marker for the address bar to update with a permanent link.",
           "type": "boolean"
         },
+        "enableMarkerClustering": {
+          "default": false,
+          "description": "Whether nearby markers should be clustered at low zoom levels.",
+          "type": "boolean"
+        },
         "hideLegend": {
           "default": false,
           "description": "Forces the legend (collectible checklists and marker filters) to not be loaded on this map.",
@@ -1394,6 +1399,14 @@
             },
             "pinColor": {
               "$ref": "#/definitions/Colour3"
+            },
+            "pinSymbol": {
+              "description": "Character or emoji rendered in the centre of the pin.",
+              "type": "string"
+            },
+            "pinSymbolColor": {
+              "$ref": "#/definitions/Colour3",
+              "description": "Colour of the pin symbol."
             },
             "size": {
               "default": 32,

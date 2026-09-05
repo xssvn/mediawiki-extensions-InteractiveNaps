@@ -27,7 +27,7 @@ class ExtensionConfig {
         ConfigNames::EnableTransclusionAlias,
         ConfigNames::EnableVisualEditor,
         ConfigNames::EnableCreateMap,
-        ConfigNames::EnablePortingTools,
+        ConfigNames::EnableInteractiveNaps,
         ConfigNames::EnableExperimentalFeatures,
         ConfigNames::EnableLoadMapButton,
         ConfigNames::UseCodeEditor,
@@ -133,8 +133,8 @@ class ExtensionConfig {
         return $this->isMapLazyLoadingEnabled() && $this->options->get( ConfigNames::EnableLoadMapButton );
     }
 
-    public function areFandomPortingToolsEnabled(): bool {
-        return $this->hasExperimentalFeatures() && $this->options->get( ConfigNames::EnablePortingTools );
+    public function isInteractiveNapsEnabled(): bool {
+        return $this->options->get( ConfigNames::EnableInteractiveNaps );
     }
 
     public function hasExperimentalFeatures(): bool {

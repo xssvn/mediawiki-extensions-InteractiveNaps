@@ -72,6 +72,8 @@ class MarkerFactory extends EventEmitter {
                     colour: group.pinColor,
                     strokeColour: group.strokeColor || '#fffa',
                     strokeWidth: group.strokeWidth || 0.5,
+                    symbol: group.pinSymbol,
+                    symbolColour: group.pinSymbolColor,
                     iconSize: group.size,
                     // Pin markers are currently not supported by canvas renderer
                     useWithCanvas: false
@@ -180,6 +182,7 @@ class MarkerFactory extends EventEmitter {
                 storage = this.map.getStorageForMarkerGroup( group );
             leafletMarker.setDismissed( storage.isDismissed( isIndividual ? Util.getMarkerId( leafletMarker ) : layers[ 0 ],
                 !isIndividual ) );
+            this._layerManager.updateMember( leafletMarker );
         }
 
         // Set up the marker popup

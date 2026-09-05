@@ -20,6 +20,7 @@ use OOUI\PanelLayout;
 class EmbedRenderer {
     private bool $useInlineData;
     private bool $forVisualEditor;
+    private bool $isINaps;
 
     /** @var MarkerProcessorFactory */
     private MarkerProcessorFactory $markerProcessorFactory;
@@ -33,6 +34,7 @@ class EmbedRenderer {
     ) {
         $this->useInlineData = $options['inlineData'] ?? false;
         $this->forVisualEditor = $options['ve'] ?? false;
+        $this->isINaps = $options['isINaps'] ?? false;
         $this->markerProcessorFactory = MediaWikiServices::getInstance()->getService(
             MarkerProcessorFactory::SERVICE_NAME );
     }
@@ -247,6 +249,7 @@ class EmbedRenderer {
         $config = new EmbedConfigGenerator( $this->title, $this->data, [
             'inlineData' => $this->useInlineData,
             've' => $this->forVisualEditor,
+            'isINaps' => $this->isINaps,
             'layers' => $options ? $options->displayGroups : null
         ], $languageConverter );
         $containerMain->appendContent( new HtmlSnippet( $config->makeElement() ) );

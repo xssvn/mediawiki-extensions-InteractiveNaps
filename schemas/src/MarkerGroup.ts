@@ -23,6 +23,16 @@ type PinProps = VectorProps & {
     pinColor: Colour3;
 
     /**
+     * Character or emoji rendered in the centre of the pin.
+     */
+    pinSymbol?: string;
+
+    /**
+     * Colour of the pin symbol.
+     */
+    pinSymbolColor?: Colour3;
+
+    /**
      * @default 32
      */
     size: number;

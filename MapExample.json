@@ -1,0 +1,60 @@
+{
+	"mapImage": "ADarkTaleTopDown2.png",
+	"pageCategories": ["Interactive Maps"],
+	"defaultSort": "",
+	"description": "{{MapButtons|ADarkTaleTopDown2.png|A Dark Tale}}",
+	"coordinateOrder": "xy",
+	"mapBounds": [
+		[0, 0],
+		[2560, 1440]
+	],
+	"origin": "bottom-left",
+	"useMarkerClustering": true,
+	"categories": [
+		{
+			"id": "1",
+			"listId": 1,
+			"name": "Entrances",
+			"color": "#2BFF00",
+			"symbol": "\ud83c\udfc3",
+			"symbolColor": "#000"
+		},
+		{
+			"id": "2",
+			"listId": 2,
+			"name": "Exits",
+			"color": "#FF0000",
+			"symbol": "\ud83c\udfc3",
+			"symbolColor": "#fff"
+		}
+	],
+	"markers": [
+		{
+			"categoryId": "1",
+			"position": [2020.5, 699.5],
+			"popup": {
+				"title": "Entrance",
+				"description": "",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			},
+			"id": "1"
+		},
+		{
+			"categoryId": "2",
+			"position": [755, 843],
+			"popup": {
+				"title": "Exit",
+				"description": "",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			},
+			"id": "2"
+		}
+	],
+	"markerProgress": false
+}

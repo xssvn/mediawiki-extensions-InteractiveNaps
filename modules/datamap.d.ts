@@ -48,6 +48,8 @@ declare namespace DataMaps {
         interface PinMarkerGroup extends VectorMarkerGroup {
             size: LeafletModule.PointTuple;
             pinColor: string;
+            pinSymbol?: string;
+            pinSymbolColor?: string;
         }
 
         interface CircleMarkerGroup extends VectorMarkerGroup {
@@ -94,6 +96,8 @@ declare namespace DataMaps {
             cOrder: CoordinateOrder;
             crs: LeafletModule.LatLngBoundsTuple;
             flags: number;
+            isINaps?: boolean;
+            enableMarkerClustering?: boolean;
             backdrop?: string;
             zoom?: {
                 lock: boolean;

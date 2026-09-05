@@ -51,6 +51,12 @@ final class HookHandler implements
             'datamaplink', [ ParserFunctions\MapLinkFunction::class, 'run' ],
             Parser::SFH_OBJECT_ARGS
         );
+        if ( $this->config->isInteractiveNapsEnabled() ) {
+            $parser->setHook( 'interactive-map', [
+                InteractiveNaps\InteractiveMapTag::class,
+                'render'
+            ] );
+        }
     }
 
     /**
@@ -136,18 +142,31 @@ final class HookHandler implements
         $pageProps = MediaWikiServices::getInstance()->getPageProps();
         $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
 
-        return $config->isVisualEditorEnabled()
-            && $title->getNamespace() === $config->getNamespaceId()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS )
-            && $title->exists()
-            && ( $user === null || $prefsLookup->getBoolOption( $user, Constants::PREFERENCE_ENABLE_VE ) )
-            && count( $pageProps->getProperties( $title, Constants::PAGEPROP_DISABLE_VE ) ) <= 0;
+        if (
+            $title->getNamespace() !== $config->getNamespaceId()
+            || !$title->exists()
+            || ( $user !== null && !$prefsLookup->getBoolOption( $user, Constants::PREFERENCE_ENABLE_VE ) )
+            || count( $pageProps->getProperties( $title, Constants::PAGEPROP_DISABLE_VE ) ) > 0
+        ) {
+            return false;
+        }
+
+        if ( $config->isVisualEditorEnabled() && $title->hasContentModel( CONTENT_MODEL_DATAMAPS ) ) {
+            return true;
+        }
+
+        return $config->isInteractiveNapsEnabled()
+            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT );
     }
 
     private function canCreateMapWithGui( Title $title ): bool {
-        return $this->config->isCreateMapEnabled()
+        $isNative = $this->config->isCreateMapEnabled()
+            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS );
+        $isInteractiveNaps = $this->config->isInteractiveNapsEnabled()
+            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT );
+
+        return ( $isNative || $isInteractiveNaps )
             && $title->getNamespace() === $this->config->getNamespaceId()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS )
             && !$title->exists();
     }
 
@@ -177,7 +196,10 @@ final class HookHandler implements
                 'ext.datamaps.createMapLazy'
             ] );
         } elseif ( self::canUseVE( $skinTemplate->getAuthority()->getUser(), $title ) ) {
-            $links['views']['edit']['href'] = $title->getLocalURL( [ 'action' => 'editmap' ] + $skinTemplate->editUrlOptions() );
+            $editAction = $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT )
+                ? 'mapedit'
+                : 'editmap';
+            $links['views']['edit']['href'] = $title->getLocalURL( [ 'action' => $editAction ] + $skinTemplate->editUrlOptions() );
             $links['views'] = array_slice( $links['views'], 0, 2, true ) + [
                 'editsource' => [
                     'text' => wfMessage( 'datamap-ve-edit-source-action' )->text(),

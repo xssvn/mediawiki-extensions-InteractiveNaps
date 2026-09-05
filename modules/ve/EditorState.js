@@ -1,0 +1,217 @@
+const serialize = require("./serializer.js");
+
+const MAX_UNDO_STEPS = 100;
+
+function clone(value) {
+	return JSON.parse(JSON.stringify(value));
+}
+
+function nextId(items) {
+	const ids = items.map((item) =>
+		/^\d+$/.test(String(item.id)) ? Number(item.id) : 0,
+	);
+	return String(Math.max(0, ...ids) + 1);
+}
+
+class EditorState {
+	constructor(document) {
+		this.document = clone(document);
+		this.document.categories = this.document.categories || [];
+		this.document.markers = this.document.markers || [];
+		this.undoStack = [];
+		this.redoStack = [];
+		this.listeners = [];
+		this.saved = serialize(this.document);
+	}
+
+	getDocument() {
+		return this.document;
+	}
+
+	getMapField(key) {
+		return this.document[key];
+	}
+
+	getCategories() {
+		return this.document.categories;
+	}
+
+	getMarkers() {
+		return this.document.markers;
+	}
+
+	isDirty() {
+		return serialize(this.document) !== this.saved;
+	}
+
+	onChange(listener) {
+		this.listeners.push(listener);
+		return () => {
+			this.listeners = this.listeners.filter((item) => item !== listener);
+		};
+	}
+
+	emit(change) {
+		this.listeners.forEach((listener) => listener(change, this.document));
+	}
+
+	commit(change, mutate) {
+		const previous = clone(this.document);
+		mutate(this.document);
+		if (serialize(previous) === serialize(this.document)) {
+			return;
+		}
+		this.undoStack.push(previous);
+		if (this.undoStack.length > MAX_UNDO_STEPS) {
+			this.undoStack.shift();
+		}
+		this.redoStack = [];
+		this.emit(change);
+	}
+
+	setMapField(key, value) {
+		this.commit({ type: "map", key }, (document) => {
+			document[key] = value;
+		});
+	}
+
+	addCategory() {
+		const category = {
+			id: nextId(this.document.categories),
+			listId: this.document.categories.length + 1,
+			name: mw.msg("inaps-editor-new-category"),
+			color: "#3366cc",
+		};
+		this.commit({ type: "category-add", id: category.id }, (document) => {
+			document.categories.push(category);
+		});
+		return category.id;
+	}
+
+	updateCategory(id, patch) {
+		this.commit({ type: "category-update", id }, (document) => {
+			Object.assign(
+				document.categories.find(
+					(category) => String(category.id) === String(id),
+				),
+				patch,
+			);
+		});
+	}
+
+	moveCategory(id, offset) {
+		const index = this.document.categories.findIndex(
+			(category) => String(category.id) === String(id),
+		);
+		if (index >= 0) {
+			this.reorderCategory(id, index + offset);
+		}
+	}
+
+	reorderCategory(id, targetIndex) {
+		const index = this.document.categories.findIndex(
+			(category) => String(category.id) === String(id),
+		);
+		if (index < 0 || targetIndex === index) {
+			return;
+		}
+		this.commit({ type: "category-order", id }, (document) => {
+			const category = document.categories.splice(index, 1)[0];
+			document.categories.splice(
+				Math.max(0, Math.min(targetIndex, document.categories.length)),
+				0,
+				category,
+			);
+			document.categories.forEach((item, itemIndex) => {
+				item.listId = itemIndex + 1;
+			});
+		});
+	}
+
+	removeCategory(id) {
+		this.commit({ type: "category-delete", id }, (document) => {
+			document.categories = document.categories.filter(
+				(category) => String(category.id) !== String(id),
+			);
+			document.markers = document.markers.filter(
+				(marker) => String(marker.categoryId) !== String(id),
+			);
+			document.categories.forEach((category, index) => {
+				category.listId = index + 1;
+			});
+		});
+	}
+
+	addMarker(categoryId, position) {
+		const marker = {
+			categoryId,
+			position,
+			popup: {
+				title: mw.msg("inaps-editor-new-marker"),
+				description: "",
+				link: { url: "", label: "" },
+			},
+			id: nextId(this.document.markers),
+		};
+		this.commit({ type: "marker-add", id: marker.id }, (document) => {
+			document.markers.push(marker);
+		});
+		return marker.id;
+	}
+
+	updateMarker(id, patch) {
+		this.commit({ type: "marker-update", id }, (document) => {
+			const marker = document.markers.find(
+				(item) => String(item.id) === String(id),
+			);
+			Object.keys(patch).forEach((key) => {
+				if (key === "popup") {
+					marker.popup = Object.assign({}, marker.popup, patch.popup);
+				} else {
+					marker[key] = patch[key];
+				}
+			});
+		});
+	}
+
+	moveMarker(id, position) {
+		this.commit({ type: "marker-move", id }, (document) => {
+			document.markers.find(
+				(marker) => String(marker.id) === String(id),
+			).position = position;
+		});
+	}
+
+	removeMarker(id) {
+		this.commit({ type: "marker-delete", id }, (document) => {
+			document.markers = document.markers.filter(
+				(marker) => String(marker.id) !== String(id),
+			);
+		});
+	}
+
+	undo() {
+		if (!this.undoStack.length) {
+			return;
+		}
+		this.redoStack.push(clone(this.document));
+		this.document = this.undoStack.pop();
+		this.emit({ type: "reset" });
+	}
+
+	redo() {
+		if (!this.redoStack.length) {
+			return;
+		}
+		this.undoStack.push(clone(this.document));
+		this.document = this.redoStack.pop();
+		this.emit({ type: "reset" });
+	}
+
+	markSaved() {
+		this.saved = serialize(this.document);
+		this.emit({ type: "saved" });
+	}
+}
+
+module.exports = EditorState;

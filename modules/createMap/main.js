@@ -2,7 +2,9 @@ const CreationDialog = require( './creationDialog.js' );
 
 
 module.exports = function () {
-    if ( mw.config.get( 'wgArticleId' ) === 0 && mw.config.get( 'wgPageContentModel' ) === 'datamap' ) {
+    if ( mw.config.get( 'wgArticleId' ) === 0 && [ 'datamap', 'interactivemap' ].indexOf(
+        mw.config.get( 'wgPageContentModel' )
+    ) !== -1 ) {
         const windowManager = new OO.ui.WindowManager();
         windowManager.on( 'closing', ( _, closed ) => {
             closed.done( () => {

@@ -1,0 +1,15 @@
+/* stylelint-disable-next-line selector-class-pattern */
+.datamap-collapsible {
+	> input:first-child {
+		position: absolute;
+		opacity: 0;
+	}
+
+	> input:first-child:not( :checked ) ~ .oo-ui-panelLayout:last-child {
+		display: none;
+	}
+
+	> input:first-child:checked ~ .oo-ui-indicatorWidget {
+		transform: rotate( 180deg );
+	}
+}

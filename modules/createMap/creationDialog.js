@@ -31,8 +31,10 @@ CreationDialog.prototype.initialize = function () {
     OO.ui.ProcessDialog.prototype.initialize.apply( this, arguments );
 
     this.imageSize = [ 100, 100 ];
+    this.isInteractiveNaps = mw.config.get( 'wgPageContentModel' ) === 'interactivemap';
 
     this.originSelector = new OO.ui.DropdownInputWidget( {
+        value: Enums.CRSOrigin.BottomLeft,
         options: [
             { data: Enums.CRSOrigin.TopLeft, label: mw.msg( 'datamap-vec-crs-top-left' ) },
             { data: Enums.CRSOrigin.BottomLeft, label: mw.msg( 'datamap-vec-crs-bottom-left' ) }
@@ -181,7 +183,7 @@ CreationDialog.prototype.initialize = function () {
                             } ),
                             new OO.ui.HiddenInputWidget( {
                                 name: 'model',
-                                value: 'datamap'
+                                value: this.isInteractiveNaps ? 'interactivemap' : 'datamap'
                             } ),
                             new OO.ui.HiddenInputWidget( {
                                 name: 'format',
@@ -316,6 +318,32 @@ CreationDialog.prototype.updatePrefillValue = function () {
         parseFloat( this.crsWidth.getValue() ),
         parseFloat( this.crsHeight.getValue() )
     ];
+
+    if ( this.isInteractiveNaps ) {
+        const out = {
+            mapImage: this.imageSelector.getValue(),
+            coordinateOrder: 'xy',
+            mapBounds: [ [ 0, 0 ], imageSize ],
+            origin: 'bottom-left',
+            categories: [],
+            markers: []
+        };
+        mwApi.postWithEditToken( {
+            action: 'edit',
+            title: mw.config.get( 'wgPageName' ),
+            contentmodel: 'interactivemap',
+            contentformat: 'application/json',
+            text: JSON.stringify( out, null, '\t' ),
+            createonly: 1
+        } ).then( () => {
+            location.href = mw.util.getUrl( mw.config.get( 'wgPageName' ), {
+                action: 'mapedit'
+            } );
+        } ).catch( () => {
+            this.popPending();
+        } );
+        return;
+    }
 
     /** @type {any} */
     const out = {
