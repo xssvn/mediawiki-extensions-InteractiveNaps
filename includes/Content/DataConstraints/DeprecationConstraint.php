@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
 use stdClass;
 
 class DeprecationConstraint extends DataConstraint {
-    private const INSTEAD_MESSAGE = 'datamap-validate-constraint-deprecated-instead';
-    private const NO_ALTERNATIVES_MESSAGE = 'datamap-validate-constraint-deprecated-noalt';
+    private const INSTEAD_MESSAGE = 'interactivenap-validate-constraint-deprecated-instead';
+    private const NO_ALTERNATIVES_MESSAGE = 'interactivenap-validate-constraint-deprecated-noalt';
 
     public function getDependencies(): array {
         return [];

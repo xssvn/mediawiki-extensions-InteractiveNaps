@@ -19,9 +19,9 @@
         ],
 		"baseUrl": "modules",
 		"paths": {
-			"ext.datamaps.core": [ "core/index.js" ],
-			"ext.datamaps.leaflet": [ "leafletPkg/index.js" ],
-			"ext.datamaps.fuzzysort": [ "vendor/fuzzysort/fuzzysort.min.js" ]
+			"ext.interactivenaps.core": [ "core/index.js" ],
+			"ext.interactivenaps.leaflet": [ "leafletPkg/index.js" ],
+			"ext.interactivenaps.fuzzysort": [ "vendor/fuzzysort/fuzzysort.min.js" ]
 		},
 		"allowJs": true,
 		"checkJs": true,

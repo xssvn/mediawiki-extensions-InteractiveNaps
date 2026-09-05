@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\ParserFunctions;
+namespace MediaWiki\Extension\InteractiveNaps\ParserFunctions;
 
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;

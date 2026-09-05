@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\ParserFunctions;
+namespace MediaWiki\Extension\InteractiveNaps\ParserFunctions;
 
-use MediaWiki\Extension\DataMaps\Content\DataMapContent;
-use MediaWiki\Extension\DataMaps\InteractiveNaps\MapContent;
-use MediaWiki\Extension\DataMaps\InteractiveNaps\MapConverter;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
+use MediaWiki\Extension\InteractiveNaps\Compat\MapContent;
+use MediaWiki\Extension\InteractiveNaps\Compat\MapConverter;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
@@ -29,11 +29,11 @@ final class MapEmbedder
 				$title->getArticleId(),
 				$revision?->getId() ?? 0,
 			);
-		$parser->addTrackingCategory("datamap-category-pages-including-maps");
+		$parser->addTrackingCategory("interactivenap-category-pages-including-maps");
 
 		if (!$title->exists()) {
 			return CommonUtilities::wrapError(
-				"datamap-error-pf-page-does-not-exist",
+				"interactivenap-error-pf-page-does-not-exist",
 				wfEscapeWikiText($title->getFullText()),
 			);
 		}
@@ -42,65 +42,49 @@ final class MapEmbedder
 			->getWikiPageFactory()
 			->newFromTitle($title)
 			->getContent(RevisionRecord::RAW);
-		if (
-			!($content instanceof DataMapContent) &&
-			!($content instanceof MapContent)
-		) {
+		if (!($content instanceof InteractiveNapContent)) {
 			return CommonUtilities::wrapError(
-				"datamap-error-pf-page-invalid-content-model",
+				"interactivenap-error-pf-page-invalid-content-model",
 				wfEscapeWikiText($title->getFullText()),
 			);
 		}
 
 		if (!$content->getValidationStatus()->isOK()) {
 			$parser->addTrackingCategory(
-				"datamap-category-pages-including-broken-maps",
+				"interactivenap-category-pages-including-broken-maps",
 			);
 			return CommonUtilities::wrapError(
-				"datamap-error-map-validation-fail",
+				"interactivenap-error-map-validation-fail",
 				wfEscapeWikiText($title->getFullText()),
 			);
 		}
 
-		if ($content instanceof MapContent) {
-			if ($options->displayGroups !== null) {
-				$options->displayGroups = array_values(array_map(
-					static fn( string $id ): string => MapConverter::categoryKey( trim( $id ) ),
-					array_filter(
-						$options->displayGroups,
-						static fn( string $id ): bool => trim( $id ) !== '',
-					),
-				));
-			}
-			$embed = $content->getEmbedRenderer(
-				$title,
-				$parser,
-				$parser->getOutput(),
-			);
-		} elseif ($content instanceof DataMapContent) {
-			$embed = $content->getEmbedRenderer(
-				$title,
-				$parser,
-				$parser->getOutput(),
-			);
-		} else {
-			return CommonUtilities::wrapError(
-				"datamap-error-pf-page-invalid-content-model",
-				wfEscapeWikiText($title->getFullText()),
-			);
+		if ($content instanceof MapContent && $options->displayGroups !== null) {
+			$options->displayGroups = array_values(array_map(
+				static fn( string $id ): string => MapConverter::categoryKey( trim( $id ) ),
+				array_filter(
+					$options->displayGroups,
+					static fn( string $id ): bool => trim( $id ) !== '',
+				),
+			));
 		}
+		$embed = $content->getEmbedRenderer(
+			$title,
+			$parser,
+			$parser->getOutput(),
+		);
 
 		$embed->prepareOutput();
 		$html = $embed->getHtml($options);
 		if ($fandomDefaults && $content instanceof MapContent) {
-			$id = "ext-datamaps-transclusion-" . ++self::$instance;
+			$id = "ext-interactivenaps-transclusion-" . ++self::$instance;
 			$html = Html::rawElement(
 				"div",
 				["id" => $id, "style" => "width:100%"],
 				Html::rawElement(
 					"style",
 					[],
-					"#$id .ext-datamaps-container-leaflet{height:400px;min-height:400px}",
+					"#$id .ext-interactivenaps-container-leaflet{height:400px;min-height:400px}",
 				) . $html,
 			);
 		}

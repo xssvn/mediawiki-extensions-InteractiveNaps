@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\ParserFunctions;
+namespace MediaWiki\Extension\InteractiveNaps\ParserFunctions;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\PPFrame;
@@ -12,7 +12,7 @@ final class EmbedMapFunction {
     /**
      * Embeds a map.
      *
-     * {{DataMap:Arbury Interactive Map}}
+     * {{InteractiveNap:Arbury Interactive Map}}
      * {{Map:Arbury Interactive Map|filter=activities|max-width=300}}
      *
      * @param Parser $parser
@@ -35,7 +35,7 @@ final class EmbedMapFunction {
 
         $title = Title::makeTitleSafe( $config->getNamespaceId(), $params[0] );
         if ( !$title ) {
-            return CommonUtilities::wrapError( 'datamap-error-pf-invalid-title' );
+            return CommonUtilities::wrapError( 'interactivenap-error-pf-invalid-title' );
         }
 
         // Retrieve and validate options
@@ -63,7 +63,7 @@ final class EmbedMapFunction {
         if ( $params['max-width'] ) {
             $result->maxWidthPx = intval( $params['max-width'] );
             if ( $result->maxWidthPx <= 0 ) {
-                return 'datamap-error-pf-max-width-invalid';
+                return 'interactivenap-error-pf-max-width-invalid';
             }
         }
 

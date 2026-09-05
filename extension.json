@@ -1,13 +1,10 @@
 {
-	"name": "DataMaps",
-	"namemsg": "datamap-name",
-	"version": "0.17.11",
+	"name": "InteractiveNaps",
+	"namemsg": "interactivenap-name",
+	"version": "0.18.0",
 
-	"author": [
-		"alex4401"
-	],
-	"url": "https://www.mediawiki.org/wiki/Extension:DataMaps",
-	"descriptionmsg": "datamap-desc",
+	"author": ["alex4401", "t7ru"],
+	"descriptionmsg": "interactivenap-desc",
 	"license-name": "GPL-2.0-or-later",
 	"type": "parserhook",
 
@@ -19,22 +16,17 @@
 	},
 
 	"MessagesDirs": {
-		"DataMaps": [
-			"i18n/core",
-			"i18n/createmap",
-			"i18n/ve",
-			"i18n/inaps"
-		]
+		"InteractiveNaps": ["i18n/core", "i18n/createmap", "i18n/ve", "i18n/inaps"]
 	},
 	"ExtensionMessagesFiles": {
-		"DataMapsMagic": "i18n/Magic.php",
-		"DataMapsNamespaces": "i18n/Namespaces.php"
+		"InteractiveNapsMagic": "i18n/Magic.php",
+		"InteractiveNapsNamespaces": "i18n/Namespaces.php"
 	},
 
 	"TrackingCategories": [
-		"datamap-category-pages-including-maps",
-		"datamap-category-maps-failing-validation",
-		"datamap-category-pages-including-broken-maps"
+		"interactivenap-category-pages-including-maps",
+		"interactivenap-category-maps-failing-validation",
+		"interactivenap-category-pages-including-broken-maps"
 	],
 
 	"namespaces": [
@@ -57,11 +49,11 @@
 
 	"ResourceFileModulePaths": {
 		"localBasePath": "modules",
-		"remoteExtPath": "DataMaps/modules"
+		"remoteExtPath": "InteractiveNaps/modules"
 	},
 
 	"ResourceModules": {
-		"ext.datamaps.leaflet": {
+		"ext.interactivenaps.leaflet": {
 			"es6": true,
 			"packageFiles": [
 				"leafletPkg/index.js",
@@ -72,23 +64,21 @@
 				"leafletPkg/PinIcon.js",
 				"leafletPkg/TileManager.js"
 			],
-			"styles": [
-				"vendor/leaflet/leaflet.css"
-			],
+			"styles": ["vendor/leaflet/leaflet.css"],
 			"messages": [
-				"datamap-interact-touch",
-				"datamap-interact-scroll",
-				"datamap-interact-scroll-mac"
+				"interactivenap-interact-touch",
+				"interactivenap-interact-scroll",
+				"interactivenap-interact-scroll-mac"
 			],
-			"targets": [ "desktop", "mobile" ]
+			"targets": ["desktop", "mobile"]
 		},
 
-		"ext.datamaps.ve.icons": {
+		"ext.interactivenaps.ve.icons": {
 			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
-			"icons": [ "add", "check", "close", "edit", "image" ]
+			"icons": ["add", "check", "close", "edit", "image"]
 		},
 
-		"ext.datamaps.icons": {
+		"ext.interactivenaps.icons": {
 			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
 			"icons": [
 				"exitFullscreen",
@@ -104,23 +94,15 @@
 			]
 		},
 
-		"ext.datamaps.core.styles": {
-			"styles": [
-				"core/css/early.less"
-			],
-			"targets": [ "desktop", "mobile" ]
+		"ext.interactivenaps.core.styles": {
+			"styles": ["core/css/early.less"],
+			"targets": ["desktop", "mobile"]
 		},
-		"ext.datamaps.core": {
+		"ext.interactivenaps.core": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexStyleOnly": true,
-			"codexComponents": [
-				"CdxButton",
-				"CdxIcon"
-			],
-			"dependencies": [
-				"mediawiki.api",
-				"ext.datamaps.icons"
-			],
+			"codexComponents": ["CdxButton", "CdxIcon"],
+			"dependencies": ["mediawiki.api", "ext.interactivenaps.icons"],
 			"packageFiles": [
 				"core/index.js",
 				"core/enums.js",
@@ -133,7 +115,7 @@
 				"core/MarkerFactory.js",
 				"core/Background.js",
 				"core/Viewport.js",
-				"core/DataMap.js",
+				"core/InteractiveNap.js",
 				"core/controls.js",
 				"core/DebugControl.js",
 				"core/MarkerPopup.js",
@@ -145,7 +127,7 @@
 
 				{
 					"name": "core/settings.json",
-					"callback": "MediaWiki\\Extension\\DataMaps\\HookHandler::getJsConfig"
+					"callback": "MediaWiki\\Extension\\InteractiveNaps\\HookHandler::getJsConfig"
 				},
 				{
 					"name": "core/icons.json",
@@ -167,88 +149,76 @@
 					]
 				}
 			],
-			"styles": [
-				"core/css/interactive.less"
-			],
+			"styles": ["core/css/interactive.less"],
 			"messages": [
-				"datamap-loading-data",
-				"datamap-load-map",
-				"datamap-error-dataload",
-				"datamap-legend-label",
-				"datamap-legend-tab-locations",
-				"datamap-legend-tab-checklist",
-				"datamap-legend-tab-progress",
-				"datamap-toggle-show-all",
-				"datamap-toggle-hide-all",
-				"datamap-toggle-caves",
-				"datamap-layer-control",
-				"datamap-layer-surface",
-				"datamap-layer-cave",
-				"datamap-popup-close",
-				"datamap-popup-related-article",
-				"datamap-popup-dismissed",
-				"datamap-popup-mark-as-dismissed",
-				"datamap-popup-marker-link-get",
-				"datamap-popup-marker-link-copied",
+				"interactivenap-loading-data",
+				"interactivenap-load-map",
+				"interactivenap-error-dataload",
+				"interactivenap-legend-label",
+				"interactivenap-legend-tab-locations",
+				"interactivenap-legend-tab-checklist",
+				"interactivenap-legend-tab-progress",
+				"interactivenap-toggle-show-all",
+				"interactivenap-toggle-hide-all",
+				"interactivenap-toggle-caves",
+				"interactivenap-layer-control",
+				"interactivenap-layer-surface",
+				"interactivenap-layer-cave",
+				"interactivenap-popup-close",
+				"interactivenap-popup-related-article",
+				"interactivenap-popup-dismissed",
+				"interactivenap-popup-mark-as-dismissed",
+				"interactivenap-popup-marker-link-get",
+				"interactivenap-popup-marker-link-copied",
 				"map-marker-progress-mark-as-complete-marker-popup",
 				"map-marker-progress-completed-marker-popup",
 				"map-marker-progress-filter-complete-label",
 				"map-marker-progress-filter-incomplete-label",
-				"datamap-coordinate-control-text",
-				"datamap-coordinate-control-text-xy",
-				"datamap-coordinate-control-text-yx",
-				"datamap-background-name-fallback",
-				"datamap-control-zoom-in",
-				"datamap-control-zoom-out",
-				"datamap-control-toggle-legend",
-				"datamap-control-reset-view",
-				"datamap-control-centre-view",
-				"datamap-control-edit",
-				"datamap-control-fullscreen",
-				"datamap-control-search",
-				"datamap-checklist-prelude"
+				"interactivenap-coordinate-control-text",
+				"interactivenap-coordinate-control-text-xy",
+				"interactivenap-coordinate-control-text-yx",
+				"interactivenap-background-name-fallback",
+				"interactivenap-control-zoom-in",
+				"interactivenap-control-zoom-out",
+				"interactivenap-control-toggle-legend",
+				"interactivenap-control-reset-view",
+				"interactivenap-control-centre-view",
+				"interactivenap-control-edit",
+				"interactivenap-control-fullscreen",
+				"interactivenap-control-search",
+				"interactivenap-checklist-prelude"
 			],
-			"targets": [ "desktop", "mobile" ]
+			"targets": ["desktop", "mobile"]
 		},
 
-		"ext.datamaps.bootstrap": {
+		"ext.interactivenaps.bootstrap": {
 			"es6": true,
-			"dependencies": [
-				"ext.datamaps.core"
-			],
-			"packageFiles": [
-				"bootstrap/main.js"
-			],
-			"targets": [ "desktop", "mobile" ]
+			"dependencies": ["ext.interactivenaps.core"],
+			"packageFiles": ["bootstrap/main.js"],
+			"targets": ["desktop", "mobile"]
 		},
 
-		"ext.datamaps.site": {
+		"ext.interactivenaps.site": {
 			"class": "MediaWiki\\ResourceLoader\\WikiModule",
-			"dependencies": [
-				"ext.datamaps.core"
-			],
-			"scripts": [
-				"MediaWiki:DataMaps.js"
-			],
-			"targets": [ "desktop", "mobile" ]
+			"dependencies": ["ext.interactivenaps.core"],
+			"scripts": ["MediaWiki:InteractiveNaps.js"],
+			"targets": ["desktop", "mobile"]
 		},
 
-		"ext.datamaps.site.styles": {
+		"ext.interactivenaps.site.styles": {
 			"class": "MediaWiki\\ResourceLoader\\WikiModule",
-			"styles": [
-				"MediaWiki:DataMaps.css"
-			],
-			"targets": [ "desktop", "mobile" ]
+			"styles": ["MediaWiki:InteractiveNaps.css"],
+			"targets": ["desktop", "mobile"]
 		},
 
-		"ext.datamaps.search": {
+		"ext.interactivenaps.search": {
 			"es6": true,
 			"dependencies": [
 				"oojs-ui-core",
 				"oojs-ui-widgets",
-				"ext.datamaps.core",
-				"ext.datamaps.bootstrap",
-				"ext.datamaps.leaflet"
+				"ext.interactivenaps.core",
+				"ext.interactivenaps.bootstrap",
+				"ext.interactivenaps.leaflet"
 			],
 			"packageFiles": [
 				"search/index.js",
@@ -257,16 +227,14 @@
 				"search/Util.js",
 				"vendor/fuzzysort/fuzzysort.min.js"
 			],
-			"styles": [
-				"search/css/styles.less"
-			],
+			"styles": ["search/css/styles.less"],
 			"messages": [
-				"datamap-control-search-toggle-sharing",
-				"datamap-control-search-no-results"
+				"interactivenap-control-search-toggle-sharing",
+				"interactivenap-control-search-no-results"
 			],
-			"targets": [ "desktop", "mobile" ]
+			"targets": ["desktop", "mobile"]
 		},
-		"ext.datamaps.createMap": {
+		"ext.interactivenaps.createMap": {
 			"es6": true,
 			"dependencies": [
 				"oojs-ui-core",
@@ -274,7 +242,7 @@
 				"oojs-ui-windows",
 				"mediawiki.widgets",
 				"mediawiki.Uri",
-				"ext.datamaps.ve.icons"
+				"ext.interactivenaps.ve.icons"
 			],
 			"packageFiles": [
 				"createMap/main.js",
@@ -283,53 +251,49 @@
 
 				{
 					"name": "config.json",
-					"callback": "MediaWiki\\Extension\\DataMaps\\HookHandler::getCreateMapConfig"
+					"callback": "MediaWiki\\Extension\\InteractiveNaps\\HookHandler::getCreateMapConfig"
 				}
 			],
-			"styles": [
-				"createMap/css/all.less"
-			],
+			"styles": ["createMap/css/all.less"],
 			"messages": [
-				"datamap-vec-beta-notice",
+				"interactivenap-vec-beta-notice",
 
-				"datamap-ve-cancel",
-				"datamap-ve-skip",
-				"datamap-vec-title",
-				"datamap-vec-intro",
-				"datamap-vec-select-crs-origin",
-				"datamap-vec-crs-top-left",
-				"datamap-vec-crs-bottom-left",
-				"datamap-vec-select-crs",
-				"datamap-vec-crs-percent",
-				"datamap-vec-crs-image",
-				"datamap-vec-crs-custom",
-				"datamap-vec-select-background",
-				"datamap-vec-note-image-size",
-				"datamap-vec-error-bad-file-type",
-				"datamap-vec-error-poor-file-type",
-				"datamap-vec-extra-options",
-				"datamap-vec-toggle-coord-display",
-				"datamap-vec-toggle-zoom",
-				"datamap-vec-toggle-search",
-				"datamap-vec-toggle-search-tabber",
-				"datamap-vec-toggle-uid-requirement",
-				"datamap-vec-submit",
-				"datamap-vec-example-group-id",
-    			"datamap-vec-example-group-name",
-    			"datamap-vec-example-marker"
+				"interactivenap-ve-cancel",
+				"interactivenap-ve-skip",
+				"interactivenap-vec-title",
+				"interactivenap-vec-intro",
+				"interactivenap-vec-select-crs-origin",
+				"interactivenap-vec-crs-top-left",
+				"interactivenap-vec-crs-bottom-left",
+				"interactivenap-vec-select-crs",
+				"interactivenap-vec-crs-percent",
+				"interactivenap-vec-crs-image",
+				"interactivenap-vec-crs-custom",
+				"interactivenap-vec-select-background",
+				"interactivenap-vec-note-image-size",
+				"interactivenap-vec-error-bad-file-type",
+				"interactivenap-vec-error-poor-file-type",
+				"interactivenap-vec-extra-options",
+				"interactivenap-vec-toggle-coord-display",
+				"interactivenap-vec-toggle-zoom",
+				"interactivenap-vec-toggle-search",
+				"interactivenap-vec-toggle-search-tabber",
+				"interactivenap-vec-toggle-uid-requirement",
+				"interactivenap-vec-submit",
+				"interactivenap-vec-example-group-id",
+				"interactivenap-vec-example-group-name",
+				"interactivenap-vec-example-marker"
 			],
-			"targets": [ "desktop" ]
+			"targets": ["desktop"]
 		},
 
-		"ext.datamaps.createMapLazy": {
+		"ext.interactivenaps.createMapLazy": {
 			"es6": true,
-			"packageFiles": [
-				"createMapLazy/main.js"
-			],
-			"targets": [ "desktop" ]
+			"packageFiles": ["createMapLazy/main.js"],
+			"targets": ["desktop"]
 		},
 
-		"ext.datamaps.inaps.editor": {
+		"ext.interactivenaps.inaps.editor": {
 			"es6": true,
 			"dependencies": [
 				"oojs-ui-core",
@@ -338,8 +302,8 @@
 				"mediawiki.widgets",
 				"mediawiki.api",
 				"mediawiki.Uri",
-				"ext.datamaps.core",
-				"ext.datamaps.leaflet"
+				"ext.interactivenaps.core",
+				"ext.interactivenaps.leaflet"
 			],
 			"packageFiles": [
 				"ve/main.js",
@@ -358,10 +322,7 @@
 				"ve/tools/AddMarkerTool.js",
 				"ve/tools/DragMarkers.js"
 			],
-			"styles": [
-				"ve/css/editor.less",
-				"ve/css/collapsibles.less"
-			],
+			"styles": ["ve/css/editor.less", "ve/css/collapsibles.less"],
 			"messages": [
 				"inaps-editor-map-settings",
 				"inaps-editor-map-image",
@@ -440,34 +401,29 @@
 				"inaps-editor-error-link",
 				"inaps-editor-error-marker-category"
 			],
-			"targets": [ "desktop" ]
+			"targets": ["desktop"]
 		}
 	},
 
 	"AutoloadNamespaces": {
-		"MediaWiki\\Extension\\DataMaps\\": "includes/"
+		"MediaWiki\\Extension\\InteractiveNaps\\": "includes/"
 	},
-	"ServiceWiringFiles": [
-		"includes/ServiceWiring.php"
-	],
+	"ServiceWiringFiles": ["includes/ServiceWiring.php"],
 
 	"APIModules": {
-		"queryDataMap": {
-			"class": "MediaWiki\\Extension\\DataMaps\\API\\ApiQueryDataMapEndpoint",
-			"services": [
-				"DataMaps.Config",
-				"DataMaps.MarkerProcessorFactory"
-			]
+		"queryInteractiveNap": {
+			"class": "MediaWiki\\Extension\\InteractiveNaps\\API\\ApiQueryInteractiveNapEndpoint",
+			"services": ["InteractiveNaps.Config", "InteractiveNaps.MarkerProcessorFactory"]
 		}
 	},
 	"ContentHandlers": {
-		"datamap": "MediaWiki\\Extension\\DataMaps\\Content\\DataMapContentHandler"
+		"datamap": "MediaWiki\\Extension\\InteractiveNaps\\Content\\InteractiveNapContentHandler"
 	},
 	"SpecialPages": {
-		"AllMaps": "MediaWiki\\Extension\\DataMaps\\InteractiveNaps\\SpecialAllMaps"
+		"AllMaps": "MediaWiki\\Extension\\InteractiveNaps\\Compat\\SpecialAllMaps"
 	},
-	
-	"callback": "MediaWiki\\Extension\\DataMaps\\Hooks\\ContentModelHooks::onRegistration",
+
+	"callback": "MediaWiki\\Extension\\InteractiveNaps\\Hooks\\ContentModelHooks::onRegistration",
 	"Hooks": {
 		"ParserFirstCallInit": "MainHandler",
 		"ContentHandlerDefaultModelFor": "ContentModelHooks",
@@ -483,39 +439,31 @@
 		"CodeEditorGetPageLanguage": "ContentModelHooks",
 		"CodeMirrorGetMode": "ContentModelHooks"
 	},
-    "HookHandlers": {
-        "MainHandler": {
-            "class": "MediaWiki\\Extension\\DataMaps\\HookHandler",
-			"services": [
-				"DataMaps.Config"
-			]
-        },
-        "ContentModelHooks": {
-            "class": "MediaWiki\\Extension\\DataMaps\\Hooks\\ContentModelHooks",
-			"services": [
-				"DataMaps.Config"
-			]
-        },
-        "NamespaceHooks": {
-            "class": "MediaWiki\\Extension\\DataMaps\\Hooks\\NamespaceHooks",
-			"services": [
-				"DataMaps.Config"
-			]
-        },
+	"HookHandlers": {
+		"MainHandler": {
+			"class": "MediaWiki\\Extension\\InteractiveNaps\\HookHandler",
+			"services": ["InteractiveNaps.Config"]
+		},
+		"ContentModelHooks": {
+			"class": "MediaWiki\\Extension\\InteractiveNaps\\Hooks\\ContentModelHooks",
+			"services": ["InteractiveNaps.Config"]
+		},
+		"NamespaceHooks": {
+			"class": "MediaWiki\\Extension\\InteractiveNaps\\Hooks\\NamespaceHooks",
+			"services": ["InteractiveNaps.Config"]
+		},
 		"ArticleMapCacheManagingHooks": {
-            "class": "MediaWiki\\Extension\\DataMaps\\Hooks\\ArticleMapCacheManagingHooks",
-			"services": [
-				"DataMaps.Config"
-			]
+			"class": "MediaWiki\\Extension\\InteractiveNaps\\Hooks\\ArticleMapCacheManagingHooks",
+			"services": ["InteractiveNaps.Config"]
 		}
-    },
-
-	"DefaultUserOptions": {
-		"datamaps-enable-visual-editor": true,
-		"datamaps-opt-in-visual-editor-beta": false
 	},
 
-	"config_prefix": "wgDataMaps",
+	"DefaultUserOptions": {
+		"interactivenaps-enable-visual-editor": true,
+		"interactivenaps-opt-in-visual-editor-beta": false
+	},
+
+	"config_prefix": "wgInteractiveNaps",
 	"config": {
 		"NamespaceId": {
 			"description": "Namespace where data maps will be stored. Use 'managed' to use the built-in namespace.",
@@ -559,7 +507,7 @@
 				"Changing this will most likely require updating all maps' $schema property, unless they're using any",
 				"of the universal schema links (wiki-gg-oss GitHub).",
 				"",
-				"By default (if set to null), this is set to $wgExtensionAssetsPath/DataMaps."
+				"By default (if set to null), this is set to $wgExtensionAssetsPath/InteractiveNaps."
 			],
 			"value": null
 		},
@@ -569,9 +517,6 @@
 		},
 		"EnableVisualEditor": {
 			"value": true
-		},
-		"EnableOnWikiFeatureFlags": {
-			"value": false
 		},
 		"EnableCreateMap": {
 			"value": false
@@ -587,11 +532,11 @@
 			"value": false
 		},
 		"UseCodeEditor": {
-			"description": "Whether to use the CodeEditor extension when editing map JSON. Takes precedence over $wgDataMapsUseCodeMirror.",
+			"description": "Whether to use the CodeEditor extension when editing map JSON. Takes precedence over $wgInteractiveNapsUseCodeMirror.",
 			"value": true
 		},
 		"UseCodeMirror": {
-			"description": "Whether to use the CodeMirror extension when editing map JSON. Ignored if $wgDataMapsUseCodeEditor is true.",
+			"description": "Whether to use the CodeMirror extension when editing map JSON. Ignored if $wgInteractiveNapsUseCodeEditor is true.",
 			"value": false
 		},
 		"AllowExperimentalFeatures": {

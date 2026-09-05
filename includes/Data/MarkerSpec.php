@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
 class MarkerSpec extends DataModel {
     protected static string $publicName = 'MarkerSpec';

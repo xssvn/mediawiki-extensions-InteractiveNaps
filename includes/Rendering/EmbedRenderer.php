@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\Data\MapBackgroundOverlaySpec;
-use MediaWiki\Extension\DataMaps\Data\MapBackgroundTileSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerGroupSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerSpec;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapBackgroundOverlaySpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapBackgroundTileSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerGroupSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerSpec;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Html\Html;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\MediaWikiServices;
@@ -27,7 +27,7 @@ class EmbedRenderer {
 
     public function __construct(
         private readonly Title $title,
-        private readonly DataMapSpec $data,
+        private readonly InteractiveNapSpec $data,
         private readonly Parser $linkageParser,
         private readonly ParserOutput $parserOutput,
         array $options = []
@@ -57,18 +57,18 @@ class EmbedRenderer {
 
     public function addModules(): void {
         $this->parserOutput->addModuleStyles( [
-            'ext.datamaps.core.styles',
+            'ext.interactivenaps.core.styles',
             // Wiki-provided CSS
-            'ext.datamaps.site.styles'
+            'ext.interactivenaps.site.styles'
         ] );
         $this->parserOutput->addModules( [
-            // ext.datamaps.leaflet is loaded on demand (when a DataMap is initialised) in a separate request to not delay the
+            // ext.interactivenaps.leaflet is loaded on demand (when a InteractiveNap is initialised) in a separate request to not delay the
             // site module
-            'ext.datamaps.core',
+            'ext.interactivenaps.core',
             // Initialiser module to boot the maps
-            'ext.datamaps.bootstrap',
+            'ext.interactivenaps.bootstrap',
             // Wiki-provided JS
-            'ext.datamaps.site'
+            'ext.interactivenaps.site'
         ] );
     }
 
@@ -86,19 +86,19 @@ class EmbedRenderer {
         foreach ( $this->data->getBackgrounds() as &$background ) {
             // Main image
             if ( !$background->hasTiles() ) {
-                DataMapFileUtils::registerImageDependency( $this->parserOutput, $background->getImageName() );
+                InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $background->getImageName() );
             }
             // Tiles
             if ( $background->hasTiles() ) {
                 $background->iterateTiles( function ( MapBackgroundTileSpec $spec ) {
-                    DataMapFileUtils::registerImageDependency( $this->parserOutput, $spec->getImageName() );
+                    InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $spec->getImageName() );
                 } );
             }
             // Image overlays
             if ( $background->hasOverlays() ) {
                 $background->iterateOverlays( function ( MapBackgroundOverlaySpec $spec ) {
                     if ( $spec->getImageName() != null ) {
-                        DataMapFileUtils::registerImageDependency( $this->parserOutput, $spec->getImageName() );
+                        InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $spec->getImageName() );
                     }
                 } );
             }
@@ -108,7 +108,7 @@ class EmbedRenderer {
         $this->data->iterateGroups( function ( MarkerGroupSpec $spec ) {
             // Icon
             if ( $spec->getIcon() !== null ) {
-                DataMapFileUtils::registerImageDependency( $this->parserOutput, $spec->getIcon() );
+                InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $spec->getIcon() );
             }
             // Article link
             if ( $spec->getSharedRelatedArticle() !== null ) {
@@ -126,11 +126,11 @@ class EmbedRenderer {
                 $marker->reassignTo( $rawMarker );
                 // Popup image
                 if ( $marker->getPopupImage() !== null ) {
-                    DataMapFileUtils::registerImageDependency( $this->parserOutput, $marker->getPopupImage() );
+                    InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $marker->getPopupImage() );
                 }
                 // Icon overrides
                 if ( $marker->getCustomIcon() !== null ) {
-                    DataMapFileUtils::registerImageDependency( $this->parserOutput, $marker->getCustomIcon() );
+                    InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $marker->getCustomIcon() );
                 }
                 // Article link
                 if ( $marker->getRelatedArticle() !== null ) {
@@ -165,7 +165,7 @@ class EmbedRenderer {
         // Primary slots
         $containerMain = new PanelLayout( [
             'classes' => [
-                'ext-datamaps-container',
+                'ext-interactivenaps-container',
                 Sanitizer::escapeClass( 'map-' . $titleFormatter->getText( $this->title ) ),
             ],
             'framed' => true,
@@ -173,19 +173,19 @@ class EmbedRenderer {
             'padded' => false
         ] );
         $containerTop = new PanelLayout( [
-            'classes' => [ 'ext-datamaps-container-top' ],
+            'classes' => [ 'ext-interactivenaps-container-top' ],
             'framed' => false,
             'expanded' => false,
             'padded' => false
         ] );
         $containerContent = new PanelLayout( [
-            'classes' => [ 'ext-datamaps-container-content' ],
+            'classes' => [ 'ext-interactivenaps-container-content' ],
             'framed' => false,
             'expanded' => false,
             'padded' => false
         ] );
         $containerBottom = new PanelLayout( [
-            'classes' => [ 'ext-datamaps-container-bottom' ],
+            'classes' => [ 'ext-interactivenaps-container-bottom' ],
             'framed' => false,
             'expanded' => false,
             'padded' => false
@@ -193,9 +193,9 @@ class EmbedRenderer {
 
         // Push page ID onto the container, and mark the element as generated by the server
         $containerMain->setAttributes( [
-            'data-datamap-id' => $this->getId(),
-            'data-mw-datamaps' => 'map',
-            'data-mw-datamaps-configure' => $this->makeEmbedConfig( $options ),
+            'data-interactivenap-id' => $this->getId(),
+            'data-mw-interactivenaps' => 'map',
+            'data-mw-interactivenaps-configure' => $this->makeEmbedConfig( $options ),
         ] );
 
         // Set width CSS
@@ -212,7 +212,7 @@ class EmbedRenderer {
 
         // Set up the 'mini' layout
         if ( $options->miniStyle ) {
-            $containerMain->addClasses( [ 'ext-datamaps-mini-layout' ] );
+            $containerMain->addClasses( [ 'ext-interactivenaps-mini-layout' ] );
         }
 
         // Pass the focused marker ID to the client
@@ -229,7 +229,7 @@ class EmbedRenderer {
 
         // Add legend to the output if it's enabled
         if ( $this->data->getSettings()->isLegendDisabled() && !$this->forVisualEditor ) {
-            $containerMain->addClasses( [ 'ext-datamaps-legend-is-hidden' ] );
+            $containerMain->addClasses( [ 'ext-interactivenaps-legend-is-hidden' ] );
         }
 
         // Set data attribute with filters if they are specified
@@ -259,7 +259,7 @@ class EmbedRenderer {
             $containerMain->appendContent( new HtmlSnippet( Html::element(
                 'script',
                 [
-                    'type' => 'application/datamap+json',
+                    'type' => 'application/interactivenap+json',
                     'data-purpose' => 'markers'
                 ],
                 FormatJson::encode( $processor->processAll(), false, FormatJson::UTF8_OK )
@@ -271,13 +271,13 @@ class EmbedRenderer {
             [],
             ( new \OOUI\MessageWidget( [
                 'type' => 'error',
-                'label' => wfMessage( 'datamap-javascript-required' )->inContentLanguage()
+                'label' => wfMessage( 'interactivenap-javascript-required' )->inContentLanguage()
             ] ) )->toString() . Html::rawElement(
                 'style',
                 [
                     'type' => 'text/css'
                 ],
-                '.ext-datamaps-container{display:none}'
+                '.ext-interactivenaps-container{display:none}'
             )
         ) ) );
 
@@ -288,12 +288,12 @@ class EmbedRenderer {
         return Html::rawElement(
             'div',
             [
-                'class' => 'ext-datamaps-container-leaflet'
+                'class' => 'ext-interactivenaps-container-leaflet'
             ],
             Html::rawElement(
                 'div',
                 [
-                    'class' => 'ext-datamaps-container-status'
+                    'class' => 'ext-interactivenaps-container-status'
                 ],
                 ( new \OOUI\ProgressBarWidget( [
                     'progress' => false,
@@ -301,7 +301,7 @@ class EmbedRenderer {
                 ] ) )->toString() . Html::rawElement(
                     'div',
                     [],
-                    wfMessage( 'datamap-loading-js' )->inContentLanguage()
+                    wfMessage( 'interactivenap-loading-js' )->inContentLanguage()
                 )
             )
         );

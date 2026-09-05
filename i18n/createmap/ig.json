@@ -4,17 +4,17 @@
 			"Nachi kim"
 		]
 	},
-	"datamap-vec-title": "Mepe ụdị ala",
-	"datamap-ve-skip": "Gáfè",
-	"datamap-vec-crs-custom": "Omenala",
-	"datamap-vec-extra-options": "ọrịsị ndị ọzọ",
-	"datamap-vec-toggle-coord-display": "Gosi nhazi n'okpuru cursor",
-	"datamap-vec-toggle-zoom": "Mepe n'ị nwaa",
-	"datamap-vec-toggle-search": "Kwado ọchụchọ nrịbama",
-	"datamap-vec-toggle-search-tabber": "Kekọrịta data ọchụchọ n'ime tabber",
-	"datamap-vec-toggle-uid-requirement": " Ọdịdị n'otu mkpụrụ akụkọ dị iche iche dị mkpa",
-	"datamap-vec-submit": "gaba nihu",
-	"datamap-vec-example-group-id": "omuma atu",
-	"datamap-vec-example-group-name": "Otu ihe atụ",
-	"datamap-vec-example-marker": "Ihe nrịbama atụ"
+	"interactivenap-vec-title": "Mepe ụdị ala",
+	"interactivenap-ve-skip": "Gáfè",
+	"interactivenap-vec-crs-custom": "Omenala",
+	"interactivenap-vec-extra-options": "ọrịsị ndị ọzọ",
+	"interactivenap-vec-toggle-coord-display": "Gosi nhazi n'okpuru cursor",
+	"interactivenap-vec-toggle-zoom": "Mepe n'ị nwaa",
+	"interactivenap-vec-toggle-search": "Kwado ọchụchọ nrịbama",
+	"interactivenap-vec-toggle-search-tabber": "Kekọrịta data ọchụchọ n'ime tabber",
+	"interactivenap-vec-toggle-uid-requirement": " Ọdịdị n'otu mkpụrụ akụkọ dị iche iche dị mkpa",
+	"interactivenap-vec-submit": "gaba nihu",
+	"interactivenap-vec-example-group-id": "omuma atu",
+	"interactivenap-vec-example-group-name": "Otu ihe atụ",
+	"interactivenap-vec-example-marker": "Ihe nrịbama atụ"
 }

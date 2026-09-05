@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapColourUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapColourUtils;
 use stdClass;
 
 class MapSettingsSpec extends DataModel {
@@ -39,7 +39,7 @@ class MapSettingsSpec extends DataModel {
     }
 
     public function getBackdropColour(): ?array {
-        return DataMapColourUtils::decode( $this->getRawBackdropColour() );
+        return InteractiveNapColourUtils::decode( $this->getRawBackdropColour() );
     }
 
     public function getIconRendererType(): int {

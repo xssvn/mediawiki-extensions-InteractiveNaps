@@ -10,7 +10,7 @@ const TOP_LEVEL_KEYS = [
 		"useMarkerClustering",
 		"categories",
 		"markers",
-		"markerProgress",
+		"markerProgress"
 	],
 	CATEGORY_KEYS = [
 		"id",
@@ -19,22 +19,22 @@ const TOP_LEVEL_KEYS = [
 		"color",
 		"symbol",
 		"symbolColor",
-		"icon",
+		"icon"
 	],
-	MARKER_KEYS = ["categoryId", "position", "popup", "icon", "id"],
-	POPUP_KEYS = ["title", "description", "link", "image"],
-	LINK_KEYS = ["url", "label"];
+	MARKER_KEYS = [ "categoryId", "position", "popup", "icon", "id" ],
+	POPUP_KEYS = [ "title", "description", "link", "image" ],
+	LINK_KEYS = [ "url", "label" ];
 
 function orderedObject(source, keys, transforms) {
 	const result = {};
 	keys.concat(
-		Object.keys(source).filter((key) => keys.indexOf(key) === -1),
-	).forEach((key) => {
+		Object.keys(source).filter(key => keys.indexOf(key) === -1)
+	).forEach(key => {
 		if (Object.prototype.hasOwnProperty.call(source, key)) {
-			result[key] =
-				transforms && transforms[key]
-					? transforms[key](source[key])
-					: source[key];
+			result[ key ]
+				= transforms && transforms[ key ]
+					? transforms[ key ](source[ key ])
+					: source[ key ];
 		}
 	});
 	return result;
@@ -58,8 +58,8 @@ function orderMarker(marker) {
 
 function orderDocument(document) {
 	return orderedObject(document, TOP_LEVEL_KEYS, {
-		categories: (categories) => categories.map(orderCategory),
-		markers: (markers) => markers.map(orderMarker),
+		categories: categories => categories.map(orderCategory),
+		markers: markers => markers.map(orderMarker)
 	});
 }
 
@@ -67,7 +67,7 @@ module.exports = function serialize(document) {
 	// an even number of backslashes means the quote ends the string
 	return JSON.stringify(orderDocument(document), null, "\t")
 		.replace(/(\\*)"/g, (match, slashes) =>
-			slashes.length % 2 ? slashes + "\\u0022" : match,
+			slashes.length % 2 ? slashes + "\\u0022" : match
 		)
 		.replace(/'/g, "\\u0027")
 		.replace(/</g, "\\u003C")

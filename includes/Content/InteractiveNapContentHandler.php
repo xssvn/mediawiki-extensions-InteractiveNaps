@@ -1,13 +1,13 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use MediaWiki\Content\Content;
 use MediaWiki\Content\JsonContentHandler;
 use MediaWiki\Content\Renderer\ContentParseParams;
 use MediaWiki\Content\ValidationParams;
-use MediaWiki\Extension\DataMaps\Constants;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\Constants;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\PageReference;
@@ -15,13 +15,13 @@ use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Title\Title;
 use stdClass;
 
-class DataMapContentHandler extends JsonContentHandler {
-    public function __construct( $modelId = CONTENT_MODEL_DATAMAPS ) {
+class InteractiveNapContentHandler extends JsonContentHandler {
+    public function __construct( $modelId = CONTENT_MODEL_INTERACTIVENAPS ) {
         parent::__construct( $modelId );
     }
 
     protected function getContentClass() {
-        return DataMapContent::class;
+        return InteractiveNapContent::class;
     }
 
     public function getActionOverrides() {
@@ -36,7 +36,7 @@ class DataMapContentHandler extends JsonContentHandler {
 
         $raw = new stdClass();
         $raw->{'$schema'} = $schemaProvider->makePublicRecommendedUrl( true );
-        return new DataMapContent( DataMapContent::toJSON( $raw ) );
+        return new InteractiveNapContent( InteractiveNapContent::toJSON( $raw ) );
     }
 
     /**
@@ -54,12 +54,12 @@ class DataMapContentHandler extends JsonContentHandler {
     }
 
     public function validateSave( Content $content, ValidationParams $validationParams ) {
-        '@phan-var DataMapContent $content';
+        '@phan-var InteractiveNapContent $content';
         return $content->getValidationStatus();
     }
 
     public static function getDocPage( PageReference $page ) {
-        $docPage = wfMessage( 'datamap-doc-page-suffix' )->inContentLanguage();
+        $docPage = wfMessage( 'interactivenap-doc-page-suffix' )->inContentLanguage();
         return $docPage->isDisabled() ? null : Title::newFromPageReference( $page )->getSubpage( $docPage->plain() );
     }
 
@@ -68,7 +68,7 @@ class DataMapContentHandler extends JsonContentHandler {
     }
 
     protected function fillParserOutput( Content $content, ContentParseParams $cpoParams, ParserOutput &$parserOutput ) {
-        /** @var DataMapContent $content */
+        /** @var InteractiveNapContent $content */
 
         $pageRef = $cpoParams->getPage();
         $parserOptions = $cpoParams->getParserOptions();
@@ -79,7 +79,7 @@ class DataMapContentHandler extends JsonContentHandler {
 
         // Render the prelude box
         if ( $generateHtml ) {
-            $html .= Html::noticeBox( wfMessage( 'datamap-mapsrcinfo-internal-page' )->inContentLanguage(), [] );
+            $html .= Html::noticeBox( wfMessage( 'interactivenap-mapsrcinfo-internal-page' )->inContentLanguage(), [] );
         }
 
         // Generate the validation info box
@@ -96,7 +96,7 @@ class DataMapContentHandler extends JsonContentHandler {
 
         if ( !$isGood ) {
             MediaWikiServices::getInstance()->getTrackingCategories()
-                ->addTrackingCategory( $parserOutput, 'datamap-category-maps-failing-validation', $pageRef );
+                ->addTrackingCategory( $parserOutput, 'interactivenap-category-maps-failing-validation', $pageRef );
         }
 
         // If this is a fragment, record so in the page properties. This branch must also not run if the JSON is not
@@ -111,7 +111,7 @@ class DataMapContentHandler extends JsonContentHandler {
         $docOutput = null;
         $docTitle = self::getDocPage( $pageRef );
         $docMsg = $docTitle ? wfMessage(
-            $docTitle->exists() ? 'datamap-doc-page-show' : 'datamap-doc-page-does-not-exist',
+            $docTitle->exists() ? 'interactivenap-doc-page-show' : 'interactivenap-doc-page-does-not-exist',
             $docTitle->getPrefixedText()
         )->inContentLanguage() : null;
         if ( $docMsg && !$docMsg->isDisabled() ) {
@@ -153,10 +153,10 @@ class DataMapContentHandler extends JsonContentHandler {
     /**
      * Packs validation results into a human-readable form.
      *
-     * @param DataMapContent $content
+     * @param InteractiveNapContent $content
      * @return array 'method' (successBox, warningBox, errorBox) and 'messages'
      */
-    private function getSourceValidationInfo( DataMapContent $content ): array {
+    private function getSourceValidationInfo( InteractiveNapContent $content ): array {
         $validationStatus = $content->getValidationStatus();
         [ $errors, $warnings ] = $validationStatus->splitByErrorType();
 
@@ -166,23 +166,23 @@ class DataMapContentHandler extends JsonContentHandler {
 
         // Render errors
         if ( $errors->getErrors() ) {
-            $msgs[] = $errors->getMessage( false, 'datamap-mapsrcinfo-heading-errors' )->parse();
+            $msgs[] = $errors->getMessage( false, 'interactivenap-mapsrcinfo-heading-errors' )->parse();
         }
 
         // Render warnings
         if ( $warnings->getErrors() ) {
-            $msgs[] = $warnings->getMessage( false, 'datamap-mapsrcinfo-heading-warnings' )->parse();
+            $msgs[] = $warnings->getMessage( false, 'interactivenap-mapsrcinfo-heading-warnings' )->parse();
         }
 
         // Determine box type
         $method = 'successBox';
-        $leadMessage = 'datamap-mapsrcinfo-status-ok';
+        $leadMessage = 'interactivenap-mapsrcinfo-status-ok';
         if ( $errors->getErrors() ) {
             $method = 'errorBox';
-            $leadMessage = 'datamap-mapsrcinfo-status-errors';
+            $leadMessage = 'interactivenap-mapsrcinfo-status-errors';
         } elseif ( $warnings->getErrors() ) {
             $method = 'warningBox';
-            $leadMessage = 'datamap-mapsrcinfo-status-meh';
+            $leadMessage = 'interactivenap-mapsrcinfo-status-meh';
         }
 
         // Fill in the lead message
@@ -191,7 +191,7 @@ class DataMapContentHandler extends JsonContentHandler {
         // Add a message inviting to check out the documentation if there were issues
         if ( $method !== 'successBox' ) {
             $msgs[] = wfMessage(
-                'datamap-mapsrcinfo-docslink',
+                'interactivenap-mapsrcinfo-docslink',
                 Constants::DOCUMENTATION_LINK,
                 Constants::ISSUE_TRACKER_LINK
             )->inContentLanguage();

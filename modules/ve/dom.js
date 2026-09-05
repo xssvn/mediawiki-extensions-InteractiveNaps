@@ -10,7 +10,7 @@ function element(tag, className, text) {
 }
 
 function field(label, input) {
-	const wrapper = element("label", "ext-datamaps-inaps-editor-field"),
+	const wrapper = element("label", "ext-interactivenaps-inaps-editor-field"),
 		caption = element("span", null, label);
 	wrapper.appendChild(caption);
 	wrapper.appendChild(input);

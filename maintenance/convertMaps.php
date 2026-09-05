@@ -1,7 +1,7 @@
 <?php
-use MediaWiki\Extension\DataMaps\Content\DataMapContent;
-use MediaWiki\Extension\DataMaps\Content\SchemaProvider;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
+use MediaWiki\Extension\InteractiveNaps\Content\SchemaProvider;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
@@ -15,7 +15,7 @@ class ConvertMaps extends Maintenance {
 
     public function __construct() {
         parent::__construct();
-        $this->addDescription( 'Convert Fandom maps to DataMaps format.' );
+        $this->addDescription( 'Convert Fandom maps to InteractiveNaps format.' );
         $this->addOption( 'user', 'Username to which conversion edits should be attributed. Default: "Maintenance script"',
             false, true, 'u' );
     }
@@ -23,7 +23,7 @@ class ConvertMaps extends Maintenance {
     public function execute() {
         // find in namespace
         // swap content model to json for all revisions
-        // go over pages, if latest revision isn't datamap, convert
+        // go over pages, if latest revision isn't interactivenap, convert
 
         // We need master database access
         $this->dbw = $this->getDB( DB_PRIMARY );
@@ -57,12 +57,12 @@ class ConvertMaps extends Maintenance {
             ->fetchResultSet();
 
         // Update default content model for every page
-        $this->output( "Overriding default content models to DataMap...\n" );
+        $this->output( "Overriding default content models to InteractiveNap...\n" );
         foreach ( $pageRows as $pageRow ) {
             $this->output( "  ... " . $pageRow->page_title . "\n" );
             $this->dbw->update(
                 'page',
-                [ 'page_content_model' => CONTENT_MODEL_DATAMAPS ],
+                [ 'page_content_model' => CONTENT_MODEL_INTERACTIVENAPS ],
                 [ 'page_id' => $pageRow->page_id ],
                 __METHOD__
             );
@@ -71,7 +71,7 @@ class ConvertMaps extends Maintenance {
 
         // Get content model IDs ahead of time
         $contentModelStore = MediaWikiServices::getInstance()->getContentModelStore();
-        $cmDataMapId = $contentModelStore->acquireId( CONTENT_MODEL_DATAMAPS );
+        $cmInteractiveNapId = $contentModelStore->acquireId( CONTENT_MODEL_INTERACTIVENAPS );
         $cmJsonId = $contentModelStore->acquireId( CONTENT_MODEL_JSON );
         // In case there's redirection pages:
         $cmWikitextId = $contentModelStore->acquireId( CONTENT_MODEL_WIKITEXT );
@@ -90,7 +90,7 @@ class ConvertMaps extends Maintenance {
                 ->join( 'revision', null, [ 'slot_revision_id = rev_id' ] )
                 ->where( [
                     'rev_page' => $pageRow->page_id,
-                    'content_model != ' . $cmDataMapId,
+                    'content_model != ' . $cmInteractiveNapId,
                     'content_model != ' . $cmWikitextId
                 ] )
                 ->caller( __METHOD__ )
@@ -134,7 +134,7 @@ class ConvertMaps extends Maintenance {
         // Grab content
         $content = $revRecord->getContent( SlotRecord::MAIN, RevisionRecord::RAW );
 
-        if ( $content instanceof DataMapContent ) {
+        if ( $content instanceof InteractiveNapContent ) {
             $this->output( "already a data map.\n" );
             return;
         }
@@ -151,7 +151,7 @@ class ConvertMaps extends Maintenance {
         }
         $fmData = $content->getData()->getValue();
 
-        // Convert into DataMaps format
+        // Convert into InteractiveNaps format
         $this->output( "attempting conversion\n" );
         $dmData = $this->convertObject( $fmData );
 
@@ -160,13 +160,13 @@ class ConvertMaps extends Maintenance {
         }
 
         $this->output( "    ... saving\n" );
-        $content = new DataMapContent( DataMapContent::toJSON( $dmData ) );
+        $content = new InteractiveNapContent( InteractiveNapContent::toJSON( $dmData ) );
 
         // Do the edit
         $updater = $page->newPageUpdater( $this->commitUser );
         $updater->setContent( SlotRecord::MAIN, $content );
         $updater->saveRevision( CommentStoreComment::newUnsavedComment(
-            'Converting interactive map to Extension:DataMaps format' ), 0 );
+            'Converting interactive map to Extension:InteractiveNaps format' ), 0 );
         $status = $updater->getStatus();
 
         if ( $status->isOK() ) {
@@ -208,7 +208,7 @@ class ConvertMaps extends Maintenance {
         // Handle bounds translation by origin
         switch ( $coordOrigin ) {
             case 'bottom-left':
-                // Swap bounds order to be compliant with DataMaps' spec for the CRS property
+                // Swap bounds order to be compliant with InteractiveNaps' spec for the CRS property
                 $coordSpace = [ $coordSpace[1], $coordSpace[0] ];
                 break;
             case 'top-left':
@@ -237,7 +237,7 @@ class ConvertMaps extends Maintenance {
         $categoryMap = [];
         foreach ( $fmData->categories as $fmCategoryData ) {
             $fmCategoryName = $fmCategoryData->name;
-            // Spaces are not supported in DataMaps' group names as there's no way to differentiate it from layers
+            // Spaces are not supported in InteractiveNaps' group names as there's no way to differentiate it from layers
             $dmGroupName = str_replace( ' ', '', $fmCategoryName );
             // Memorise the category ID so markers can be mapped later
             $categoryMap[$fmCategoryData->id] = $dmGroupName;
@@ -344,7 +344,7 @@ class ConvertMaps extends Maintenance {
         if ( !str_contains( $name, '.' ) ) {
             $this->output( "    ... missing file extension, guessing: $name\n" );
             foreach ( self::EXTENSIONS_TO_GUESS as $ext ) {
-                $file = DataMapFileUtils::getFile( str_replace( '/', '_', $name ) . $ext );
+                $file = InteractiveNapFileUtils::getFile( str_replace( '/', '_', $name ) . $ext );
                 if ( $file && $file->exists() ) {
                     $name = $name . $ext;
                     break;
@@ -352,7 +352,7 @@ class ConvertMaps extends Maintenance {
             }
         }
 
-        $file = DataMapFileUtils::getFile( $name );
+        $file = InteractiveNapFileUtils::getFile( $name );
         if ( !$file || !$file->exists() ) {
             $this->output( "    ... image is missing, upload it first: $name\n" );
             return false;

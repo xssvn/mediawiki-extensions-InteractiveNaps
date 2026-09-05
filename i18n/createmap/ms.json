@@ -4,11 +4,11 @@
 			"Tofeiku"
 		]
 	},
-	"datamap-vec-title": "Cipta peta",
-	"datamap-ve-skip": "Langkau",
-	"datamap-vec-select-background": "Imej latar belakang",
-	"datamap-vec-note-image-size": "Saiz: $1 × $2",
-	"datamap-vec-submit": "Teruskan",
-	"datamap-vec-example-group-id": "contoh",
-	"datamap-vec-example-group-name": "Kumpulan contoh"
+	"interactivenap-vec-title": "Cipta peta",
+	"interactivenap-ve-skip": "Langkau",
+	"interactivenap-vec-select-background": "Imej latar belakang",
+	"interactivenap-vec-note-image-size": "Saiz: $1 × $2",
+	"interactivenap-vec-submit": "Teruskan",
+	"interactivenap-vec-example-group-id": "contoh",
+	"interactivenap-vec-example-group-name": "Kumpulan contoh"
 }

@@ -1,6 +1,6 @@
 const { button, element } = require("./dom.js");
 
-const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "svg"],
+const ALLOWED_EXTENSIONS = [ "jpg", "jpeg", "png", "svg" ],
 	MAX_FILE_SIZE = 10 * 1024 * 1024,
 	ICON_MIN_SIZE = 32,
 	ICON_MAX_SIZE = 64,
@@ -25,7 +25,7 @@ function validateFileName(value) {
 }
 
 function resolveImages(api, wanted) {
-	const names = [...wanted.keys()],
+	const names = [ ...wanted.keys() ],
 		results = new Map();
 	let chain = Promise.resolve();
 	for (let index = 0; index < names.length; index += QUERY_CHUNK_SIZE) {
@@ -34,37 +34,37 @@ function resolveImages(api, wanted) {
 			api
 				.get({
 					action: "query",
-					titles: chunk.map((name) => "File:" + name).join("|"),
+					titles: chunk.map(name => "File:" + name).join("|"),
 					prop: "imageinfo",
 					iiprop: "url|size|mime",
 					iiurlwidth: ICON_THUMB_WIDTH,
-					formatversion: 2,
+					formatversion: 2
 				})
-				.then((data) => {
+				.then(data => {
 					for (const page of data.query.pages) {
 						const name = page.title.replace(/^[^:]+:/, "");
 						if (page.missing || !page.imageinfo) {
 							results.set(name, { error: "missing" });
 							continue;
 						}
-						const info = page.imageinfo[0];
+						const info = page.imageinfo[ 0 ];
 						if (info.size > MAX_FILE_SIZE) {
 							results.set(name, { error: "too-large" });
 							continue;
 						}
 						if (
-							wanted.get(name) === "icon" &&
-							(info.width < ICON_MIN_SIZE ||
-								info.width > ICON_MAX_SIZE ||
-								info.height < ICON_MIN_SIZE ||
-								info.height > ICON_MAX_SIZE)
+							wanted.get(name) === "icon"
+							&& (info.width < ICON_MIN_SIZE
+								|| info.width > ICON_MAX_SIZE
+								|| info.height < ICON_MIN_SIZE
+								|| info.height > ICON_MAX_SIZE)
 						) {
 							results.set(name, { error: "icon-size" });
 							continue;
 						}
 						results.set(name, info);
 					}
-				}),
+				})
 		);
 	}
 	return chain.then(() => results);
@@ -75,7 +75,7 @@ function findResult(results, name) {
 		return results.get(name);
 	}
 	const lower = name.toLowerCase();
-	for (const [key, value] of results) {
+	for (const [ key, value ] of results) {
 		if (key.toLowerCase() === lower) {
 			return value;
 		}
@@ -91,12 +91,12 @@ function searchFiles(api, query) {
 			apnamespace: 6,
 			aplimit: 10,
 			apprefix: "File:" + query,
-			formatversion: 2,
+			formatversion: 2
 		})
-		.then((data) =>
-			(data.query.allpages || []).map((page) =>
-				page.title.replace(/^[^:]+:/, ""),
-			),
+		.then(data =>
+			(data.query.allpages || []).map(page =>
+				page.title.replace(/^[^:]+:/, "")
+			)
 		);
 }
 
@@ -118,15 +118,15 @@ function uploadFile(api, file, onDone, onError) {
 			.upload(file, {
 				filename: candidate,
 				comment: mw.msg("inaps-editor-upload-comment"),
-				ignorewarnings: false,
+				ignorewarnings: false
 			})
 			.then(
-				(result) => {
+				result => {
 					// existing files give a Warning result for users with reupload rights
 					if (result.upload && result.upload.result === "Warning") {
 						if (attempt < 5) {
-							candidate =
-								base + " " + ++attempt + "." + extension;
+							candidate
+								= base + " " + ++attempt + "." + extension;
 							return tryUpload();
 						}
 						onError(mw.msg("inaps-editor-upload-exists"));
@@ -140,25 +140,25 @@ function uploadFile(api, file, onDone, onError) {
 						return tryUpload();
 					}
 					onError(
-						(result && result.error && result.error.info) || code,
+						(result && result.error && result.error.info) || code
 					);
-				},
+				}
 			);
 	tryUpload();
 }
 
 function pickFile(api, onSelect) {
-	const dialog = element("dialog", "ext-datamaps-inaps-editor-filepicker"),
+	const dialog = element("dialog", "ext-interactivenaps-inaps-editor-filepicker"),
 		heading = element("h2", null, mw.msg("inaps-editor-file-picker")),
 		search = element("input"),
 		results = element(
 			"div",
-			"ext-datamaps-inaps-editor-filepicker-results",
+			"ext-interactivenaps-inaps-editor-filepicker-results"
 		),
 		uploadInput = element("input"),
 		uploadLabel = button(mw.msg("inaps-editor-file-upload")),
 		status = element("small"),
-		actions = element("div", "ext-datamaps-inaps-editor-dialog-actions"),
+		actions = element("div", "ext-interactivenaps-inaps-editor-dialog-actions"),
 		cancel = button(mw.msg("inaps-editor-cancel"));
 	search.placeholder = mw.msg("inaps-editor-file-search");
 	search.addEventListener("input", () => {
@@ -166,22 +166,22 @@ function pickFile(api, onSelect) {
 		search.timer = setTimeout(() => {
 			status.textContent = "";
 			searchFiles(api, search.value).then(
-				(names) => {
+				names => {
 					results.replaceChildren();
 					if (!names.length) {
 						results.appendChild(
 							element(
 								"p",
 								null,
-								mw.msg("inaps-editor-file-no-results"),
-							),
+								mw.msg("inaps-editor-file-no-results")
+							)
 						);
 						return;
 					}
-					names.forEach((name) => {
+					names.forEach(name => {
 						const row = button(
 							name,
-							"ext-datamaps-inaps-editor-filepicker-entry",
+							"ext-interactivenaps-inaps-editor-filepicker-entry"
 						);
 						row.addEventListener("click", () => {
 							dialog.close();
@@ -192,18 +192,18 @@ function pickFile(api, onSelect) {
 				},
 				() => {
 					status.textContent = mw.msg("inaps-editor-save-failed");
-				},
+				}
 			);
 		}, 300);
 	});
 	uploadInput.type = "file";
 	uploadInput.accept = ALLOWED_EXTENSIONS.map(
-		(extension) => "." + extension,
+		extension => "." + extension
 	).join(",");
 	uploadInput.hidden = true;
 	uploadLabel.addEventListener("click", () => uploadInput.click());
 	uploadInput.addEventListener("change", () => {
-		const file = uploadInput.files[0];
+		const file = uploadInput.files[ 0 ];
 		if (!file) {
 			return;
 		}
@@ -212,14 +212,14 @@ function pickFile(api, onSelect) {
 		uploadFile(
 			api,
 			file,
-			(name) => {
+			name => {
 				dialog.close();
 				onSelect(name);
 			},
-			(message) => {
+			message => {
 				uploadLabel.disabled = false;
 				status.textContent = message;
-			},
+			}
 		);
 	});
 	cancel.addEventListener("click", () => dialog.close());
@@ -238,5 +238,5 @@ module.exports = {
 	resolveImages,
 	searchFiles,
 	uploadFile,
-	validateFileName,
+	validateFileName
 };

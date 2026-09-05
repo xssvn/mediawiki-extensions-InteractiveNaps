@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\SpecialPage\SpecialPage;
@@ -101,13 +101,13 @@ class SpecialAllMaps extends SpecialPage
 			->from("page")
 			->leftJoin("page_props", null, [
 				"pp_page = page_id",
-				"pp_propname" => "datamap:image",
+				"pp_propname" => "interactivenap:image",
 			])
 			->where([
 				"page_namespace" => $namespace,
 				"page_content_model" => [
-					CONTENT_MODEL_DATAMAPS,
-					CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT,
+					CONTENT_MODEL_INTERACTIVENAPS,
+					CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT,
 				],
 			])
 			->orderBy("page_title")
@@ -134,7 +134,7 @@ class SpecialAllMaps extends SpecialPage
 					"placeholder" => $this->msg("newpage")->text(),
 					"aria-label" => $this->msg("newpage")->text(),
 				]) .
-				Html::submitButton($this->msg("datamap-vec-title")->text(), [
+				Html::submitButton($this->msg("interactivenap-vec-title")->text(), [
 					"class" => "mw-ui-button mw-ui-progressive",
 				]),
 		);
@@ -145,7 +145,7 @@ class SpecialAllMaps extends SpecialPage
 		$title = Title::makeTitle((int) $row->page_namespace, $row->page_title);
 		$thumbnail = "";
 		if ($row->pp_value) {
-			$image = DataMapFileUtils::transformScaledImage($row->pp_value, [
+			$image = InteractiveNapFileUtils::transformScaledImage($row->pp_value, [
 				"width" => 260,
 			]);
 			if (

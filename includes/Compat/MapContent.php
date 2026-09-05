@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
-use MediaWiki\Extension\DataMaps\Content\DataMapContent;
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderer;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderer;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
@@ -13,14 +13,14 @@ use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use stdClass;
 
-class MapContent extends DataMapContent
+class MapContent extends InteractiveNapContent
 {
 	private ?Status $validationStatus = null;
-	private ?DataMapSpec $model = null;
+	private ?InteractiveNapSpec $model = null;
 
 	public function __construct(
 		$text,
-		$modelId = CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT,
+		$modelId = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT,
 	) {
 		parent::__construct($text, $modelId);
 	}
@@ -35,7 +35,7 @@ class MapContent extends DataMapContent
 		return $this->validationStatus ??= new MapValidator()->validate($this);
 	}
 
-	public function asModel(): DataMapSpec
+	public function asModel(): InteractiveNapSpec
 	{
 		if ($this->model === null) {
 			$converter = MediaWikiServices::getInstance()->getService(
@@ -43,7 +43,7 @@ class MapContent extends DataMapContent
 			);
 			$data = $converter->convert($this->getMapData());
 			self::removeMissingOptionalFiles($data);
-			$this->model = new DataMapSpec($data);
+			$this->model = new InteractiveNapSpec($data);
 		}
 		return $this->model;
 	}
@@ -68,7 +68,7 @@ class MapContent extends DataMapContent
 	{
 		foreach ($data->groups as $group) {
 			$file = isset($group->icon)
-				? DataMapFileUtils::getFile($group->icon)
+				? InteractiveNapFileUtils::getFile($group->icon)
 				: null;
 			if (isset($group->icon) && (!$file || !$file->exists())) {
 				unset($group->icon);
@@ -80,7 +80,7 @@ class MapContent extends DataMapContent
 			foreach ($markers as $marker) {
 				foreach (["icon", "image"] as $property) {
 					$file = isset($marker->$property)
-						? DataMapFileUtils::getFile($marker->$property)
+						? InteractiveNapFileUtils::getFile($marker->$property)
 						: null;
 					if (
 						isset($marker->$property) &&

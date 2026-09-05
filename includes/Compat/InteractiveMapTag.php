@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\ParserFunctions\CommonUtilities;
-use MediaWiki\Extension\DataMaps\ParserFunctions\MapEmbedder;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ParserFunctions\CommonUtilities;
+use MediaWiki\Extension\InteractiveNaps\ParserFunctions\MapEmbedder;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
@@ -28,7 +28,7 @@ final class InteractiveMapTag
 		$title = Title::makeTitleSafe($config->getNamespaceId(), $name);
 		if (!$title || $name === "") {
 			return CommonUtilities::wrapError(
-				"datamap-error-pf-invalid-title",
+				"interactivenap-error-pf-invalid-title",
 			)[0];
 		}
 
@@ -36,29 +36,29 @@ final class InteractiveMapTag
 		$height = self::parseHeight($args["height"] ?? null);
 		if ($width === false || $height === false) {
 			return CommonUtilities::wrapError(
-				"datamap-error-pf-max-width-invalid",
+				"interactivenap-error-pf-max-width-invalid",
 			)[0];
 		}
 
 		$options = new EmbedRenderOptions();
-		$classes = ["ext-datamaps-interactive-map"];
+		$classes = ["ext-interactivenaps-interactive-map"];
 		$alignment = isset($args["left"])
 			? "left"
 			: (isset($args["right"])
 				? "right"
 				: null);
 		if ($alignment) {
-			$classes[] = "ext-datamaps-interactive-map-" . $alignment;
+			$classes[] = "ext-interactivenaps-interactive-map-" . $alignment;
 			$width ??= "50%";
 		} else {
 			$width ??= "100%";
 		}
 		$height ??= "400px";
 		if (isset($args["hide-filters"])) {
-			$classes[] = "ext-datamaps-legend-is-hidden";
+			$classes[] = "ext-interactivenaps-legend-is-hidden";
 		}
 		if (self::isSmall($width, $height)) {
-			$classes[] = "ext-datamaps-small-embed";
+			$classes[] = "ext-interactivenaps-small-embed";
 			$options->miniStyle = true;
 		}
 
@@ -95,28 +95,28 @@ final class InteractiveMapTag
 		}
 
 		$caption = $args["caption"] ?? $input;
-		$id = "ext-datamaps-interactive-map-" . ++self::$instance;
+		$id = "ext-interactivenaps-interactive-map-" . ++self::$instance;
 		$content = $result[0];
 		if ($height) {
 			$content =
 				Html::rawElement(
 					"style",
 					[],
-					"#$id .ext-datamaps-container-leaflet{height:$height;min-height:$height}",
+					"#$id .ext-interactivenaps-container-leaflet{height:$height;min-height:$height}",
 				) . $content;
 		}
 		$html = Html::rawElement(
 			"div",
 			[
 				"id" => $id,
-				"class" => "ext-datamaps-interactive-map-frame",
+				"class" => "ext-interactivenaps-interactive-map-frame",
 				"style" => implode(";", $style),
 			],
 			$content .
 				($caption !== null && trim($caption) !== ""
 					? Html::rawElement(
 						"div",
-						["class" => "ext-datamaps-interactive-map-caption"],
+						["class" => "ext-interactivenaps-interactive-map-caption"],
 						$parser->recursiveTagParseFully($caption, $frame),
 					)
 					: ""),

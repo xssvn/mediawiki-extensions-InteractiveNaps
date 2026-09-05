@@ -1,13 +1,13 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Utils\UrlUtils;
 
 class SchemaProvider {
-    public const SERVICE_NAME = 'DataMaps.SchemaProvider';
+    public const SERVICE_NAME = 'InteractiveNaps.SchemaProvider';
 
     public const MAX_VALIDATION_ERROR_COUNT = 40;
 

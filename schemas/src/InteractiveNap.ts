@@ -6,7 +6,7 @@ import { MapBackground } from "./MapBackground";
 import { MapSettings } from "./MapSettings";
 
 
-export type DataMap = {
+export type InteractiveNap = {
     /**
      * Indicates whether this is a fragment meant to be included in actual maps.
      *

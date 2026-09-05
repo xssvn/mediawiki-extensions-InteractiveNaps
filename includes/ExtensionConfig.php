@@ -1,11 +1,11 @@
 <?php
-namespace MediaWiki\Extension\DataMaps;
+namespace MediaWiki\Extension\InteractiveNaps;
 
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 
 class ExtensionConfig {
-    public const SERVICE_NAME = 'DataMaps.Config';
+    public const SERVICE_NAME = 'InteractiveNaps.Config';
 
     /**
      * @internal Use only in ServiceWiring
@@ -13,7 +13,7 @@ class ExtensionConfig {
     public const CONSTRUCTOR_OPTIONS = [
         // MW
         MainConfigNames::ExtensionAssetsPath,
-        // DataMaps
+        // InteractiveNaps
         ConfigNames::NamespaceId,
         ConfigNames::ApiCacheSettings,
         ConfigNames::ReportTimingInfo,
@@ -108,7 +108,7 @@ class ExtensionConfig {
         $retval = $this->options->get( ConfigNames::PublicSchemaPath );
         if ( !$retval ) {
             $extensionAssetsPath = $this->options->get( MainConfigNames::ExtensionAssetsPath );
-            $retval = "$extensionAssetsPath/DataMaps";
+            $retval = "$extensionAssetsPath/InteractiveNaps";
         }
         return $retval;
     }

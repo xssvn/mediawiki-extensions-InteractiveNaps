@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use JsonSchema\Exception\ResourceNotFoundException;
 use JsonSchema\SchemaStorage;
 use JsonSchema\Uri\Retrievers\PredefinedArray;
 use JsonSchema\Uri\UriRetriever;
 use JsonSchema\Validator;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Language\RawMessage;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Status\Status;
@@ -16,17 +16,17 @@ class MapContentValidator {
     private const MAX_VALIDATION_ERROR_COUNT = 40;
 
     private const ERROR_MESSAGE_MAP = [
-        'required' => 'datamap-validate-constraint-required',
-        'oneOf' => 'datamap-validate-constraint-type',
-        'anyOf' => 'datamap-validate-constraint-type',
-        'additionalProp' => 'datamap-validate-constraint-unexpected',
-        'pattern' => 'datamap-validate-constraint-regex',
-        'minLengthEmpty' => 'datamap-validate-constraint-empty',
-        'minLength' => 'datamap-validate-constraint-minlength',
-        'exclusiveMinimum' => 'datamap-validate-constraint-minimum',
-        'exclusiveMaximum' => 'datamap-validate-constraint-maximum',
+        'required' => 'interactivenap-validate-constraint-required',
+        'oneOf' => 'interactivenap-validate-constraint-type',
+        'anyOf' => 'interactivenap-validate-constraint-type',
+        'additionalProp' => 'interactivenap-validate-constraint-unexpected',
+        'pattern' => 'interactivenap-validate-constraint-regex',
+        'minLengthEmpty' => 'interactivenap-validate-constraint-empty',
+        'minLength' => 'interactivenap-validate-constraint-minlength',
+        'exclusiveMinimum' => 'interactivenap-validate-constraint-minimum',
+        'exclusiveMaximum' => 'interactivenap-validate-constraint-maximum',
     ];
-    private const UNKNOWN_ERROR_MESSAGE = 'datamap-validate-constraint-fallback';
+    private const UNKNOWN_ERROR_MESSAGE = 'interactivenap-validate-constraint-fallback';
 
     /** @var SchemaProvider */
     private SchemaProvider $schemaProvider;
@@ -83,22 +83,22 @@ class MapContentValidator {
      *
      * This is fairly expensive: fragments will be expanded which may cause plenty of page lookups.
      *
-     * @param DataMapContent $content
+     * @param InteractiveNapContent $content
      * @return Status
      */
-    public function validate( DataMapContent $content ): Status {
+    public function validate( InteractiveNapContent $content ): Status {
         $result = new Status();
         $contentStatus = $content->getData();
 
         // Short-circuit if the JSON is known bad
         if ( !$contentStatus->isGood() ) {
-            $result->fatal( 'datamap-error-validate-invalid-json' );
+            $result->fatal( 'interactivenap-error-validate-invalid-json' );
             return $result;
         }
 
         $isFragment = $content->isFragment();
         if ( $isFragment && isset( $contentStatus->getValue()->include ) ) {
-            $result->fatal( 'datamap-error-validatespec-map-mixin-with-mixins' );
+            $result->fatal( 'interactivenap-error-validatespec-map-mixin-with-mixins' );
             return $result;
         }
 
@@ -131,11 +131,11 @@ class MapContentValidator {
                 $title = Title::newFromText( $fragmentName );
                 $fragmentPage = -1;
                 if ( $title->getNamespace() === $config->getNamespaceId() ) {
-                    $fragmentPage = DataMapContent::loadPage( $title );
+                    $fragmentPage = InteractiveNapContent::loadPage( $title );
                 }
 
                 if ( is_numeric( $fragmentPage ) || $fragmentPage->getData()->getValue() === null ) {
-                    $status->fatal( 'datamap-error-validatespec-map-bad-mixin', wfEscapeWikiText( $fragmentName ) );
+                    $status->fatal( 'interactivenap-error-validatespec-map-bad-mixin', wfEscapeWikiText( $fragmentName ) );
                     $result = false;
                 }
             }
@@ -171,7 +171,7 @@ class MapContentValidator {
                     SchemaRevision::SUPPORTED_REVISIONS
                 )
             );
-            $result->fatal( 'datamap-validate-bad-schema', new RawMessage( $formatted ) );
+            $result->fatal( 'interactivenap-validate-bad-schema', new RawMessage( $formatted ) );
             return false;
         }
 

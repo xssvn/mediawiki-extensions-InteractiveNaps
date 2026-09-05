@@ -1,15 +1,15 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
-use MediaWiki\Extension\DataMaps\Content\StatusUtils;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\StatusUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Title\Title;
 use stdClass;
 
 class RequiredFilesConstraint extends DataConstraint {
-    private const MESSAGE = 'datamap-validate-constraint-requiredfile';
+    private const MESSAGE = 'interactivenap-validate-constraint-requiredfile';
 
     public function getDependencies(): array {
         return [];
@@ -83,7 +83,7 @@ class RequiredFilesConstraint extends DataConstraint {
     }
 
     private function checkFile( $fileName ): bool {
-        $file = DataMapFileUtils::getFile( $fileName );
+        $file = InteractiveNapFileUtils::getFile( $fileName );
         return $file && $file->exists();
     }
 

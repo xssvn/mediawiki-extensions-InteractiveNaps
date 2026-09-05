@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 final class MapVersionInfo {
     public function __construct(

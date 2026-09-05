@@ -1,11 +1,11 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
 use stdClass;
 
 class AssociationStringGroupExistsConstraint extends DataConstraint {
-    private const MESSAGE = 'datamap-validate-constraint-groupexists';
+    private const MESSAGE = 'interactivenap-validate-constraint-groupexists';
 
     public function getDependencies(): array {
         return [];

@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapColourUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapColourUtils;
 use stdclass;
 
 class MarkerGroupSpec extends DataModel {
@@ -90,16 +90,16 @@ class MarkerGroupSpec extends DataModel {
     }
 
     public function getFillColour(): array {
-        return DataMapColourUtils::decode4( $this->getRawFillColour() );
+        return InteractiveNapColourUtils::decode4( $this->getRawFillColour() );
     }
 
     public function getPinColour(): array {
-        return DataMapColourUtils::decode4( $this->getRawPinColour() );
+        return InteractiveNapColourUtils::decode4( $this->getRawPinColour() );
     }
 
     public function getStrokeColour(): array {
         if ( $this->getRawStrokeColour() != null ) {
-            return DataMapColourUtils::decode4( $this->getRawStrokeColour() );
+            return InteractiveNapColourUtils::decode4( $this->getRawStrokeColour() );
         }
 
         return $this->getFillColour();

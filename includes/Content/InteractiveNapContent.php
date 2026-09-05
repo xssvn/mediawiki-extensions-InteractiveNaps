@@ -1,11 +1,11 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use MediaWiki\Content\JsonContent;
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\Data\DataModelMixinTransformer;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderer;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\DataModelMixinTransformer;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderer;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
@@ -15,9 +15,9 @@ use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use stdClass;
 
-class DataMapContent extends JsonContent {
+class InteractiveNapContent extends JsonContent {
     public const LERR_NOT_FOUND = 1;
-    public const LERR_NOT_DATAMAP = 2;
+    public const LERR_NOT_INTERACTIVENAP = 2;
 
     # Reduce 2-12 numbers in an array onto a single line
     private const JOIN_MULTIPLE_NUMBERS_RE = '/(\n\s+)([+-]?\d+(\.\d+)?([eE][-+]?\d+)?|true|false),(?:\n\s+(?:[+-]?\d+(\.\d+)?([eE][-+]?\d+)?|true|false|null|"[^"\n\t]*"),?){1,12}/';
@@ -47,9 +47,9 @@ class DataMapContent extends JsonContent {
         'y|x',
     ];
 
-    private ?DataMapSpec $modelCached = null;
+    private ?InteractiveNapSpec $modelCached = null;
 
-    public function __construct( $text, $modelId = CONTENT_MODEL_DATAMAPS ) {
+    public function __construct( $text, $modelId = CONTENT_MODEL_INTERACTIVENAPS ) {
         parent::__construct( $text, $modelId );
     }
 
@@ -84,8 +84,8 @@ class DataMapContent extends JsonContent {
         $mapPage = MediaWikiServices::getInstance()->getWikiPageFactory()->newFromTitle( $title );
         $content = $mapPage->getContent( RevisionRecord::RAW );
 
-        if ( !( $content instanceof DataMapContent ) ) {
-            return self::LERR_NOT_DATAMAP;
+        if ( !( $content instanceof InteractiveNapContent ) ) {
+            return self::LERR_NOT_INTERACTIVENAP;
         }
 
         return $content;
@@ -104,7 +104,7 @@ class DataMapContent extends JsonContent {
     }
 
     public function isFragment(): bool {
-        return DataMapSpec::staticIsFragment( $this->getData()->getValue() );
+        return InteractiveNapSpec::staticIsFragment( $this->getData()->getValue() );
     }
 
     private function mergeFragments( stdClass $main ) {
@@ -158,9 +158,9 @@ class DataMapContent extends JsonContent {
         return $this->mergeFragments( $this->getData()->getValue() );
     }
 
-    public function asModel(): DataMapSpec {
+    public function asModel(): InteractiveNapSpec {
         if ( $this->modelCached === null ) {
-            $this->modelCached = new DataMapSpec( $this->mergeFragments( $this->getData()->getValue() ) );
+            $this->modelCached = new InteractiveNapSpec( $this->mergeFragments( $this->getData()->getValue() ) );
         }
         return $this->modelCached;
     }

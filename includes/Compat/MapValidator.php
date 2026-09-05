@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use JsonSchema\Validator;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Language\RawMessage;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
@@ -48,7 +48,7 @@ class MapValidator
 		$status = new Status();
 		$dataStatus = $content->getData();
 		if (!$dataStatus->isGood()) {
-			$status->fatal("datamap-error-validate-invalid-json");
+			$status->fatal("interactivenap-error-validate-invalid-json");
 			return $status;
 		}
 
@@ -90,7 +90,7 @@ class MapValidator
 			);
 			return;
 		}
-		$file = DataMapFileUtils::getFile($name);
+		$file = InteractiveNapFileUtils::getFile($name);
 		if (!$file || !$file->exists()) {
 			self::fatal($status, "Background file does not exist: $name");
 		}
@@ -312,7 +312,7 @@ class MapValidator
 
 	private function fileExists(string $name): bool
 	{
-		$file = DataMapFileUtils::getFile($name);
+		$file = InteractiveNapFileUtils::getFile($name);
 		return $file && $file->exists();
 	}
 

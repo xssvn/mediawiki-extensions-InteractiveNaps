@@ -1,4 +1,4 @@
-const { DataMap, MapFlags, Util } = require("ext.datamaps.core"),
+const { InteractiveNap, MapFlags, Util } = require("ext.interactivenaps.core"),
 	converter = require("./converter.js"),
 	uploads = require("./uploads.js"),
 	DragMarkers = require("./tools/DragMarkers.js"),
@@ -12,7 +12,7 @@ const COLLECTIBLE_INDIVIDUAL = 1 << 3, // MarkerGroupFlags.Collectible_Individua
 		"origin",
 		"coordinateOrder",
 		"markerProgress",
-		"useMarkerClustering",
+		"useMarkerClustering"
 	];
 
 // keep in sync with EmbedConfigGenerator::getMarkerGroupConfig()
@@ -76,17 +76,17 @@ class MapPreview {
 		}
 		for (const key of Object.keys(spec.groups)) {
 			applyGroupConfig(
-				config.groups[key],
-				spec.groups[key],
-				spec.groups[key].icon
-					? uploads.findResult(files, spec.groups[key].icon)
-					: null,
+				config.groups[ key ],
+				spec.groups[ key ],
+				spec.groups[ key ].icon
+					? uploads.findResult(files, spec.groups[ key ].icon)
+					: null
 			);
 		}
 		if (spec.background) {
 			const info = uploads.findResult(files, spec.background);
 			if (!info.error) {
-				config.backgrounds[0].image = info.url;
+				config.backgrounds[ 0 ].image = info.url;
 			}
 		}
 		this.mount(config, spec);
@@ -95,13 +95,13 @@ class MapPreview {
 	buildConfig(spec) {
 		const { order, topLeft, bottomRight } = spec.crs,
 			cOrder = order === "xy" ? 1 : 0,
-			box =
-				cOrder === 1
+			box
+				= cOrder === 1
 					? [
-							[topLeft[1], topLeft[0]],
-							[bottomRight[1], bottomRight[0]],
-						]
-					: [topLeft, bottomRight],
+						[ topLeft[ 1 ], topLeft[ 0 ] ],
+						[ bottomRight[ 1 ], bottomRight[ 0 ] ]
+					]
+					: [ topLeft, bottomRight ],
 			config = {
 				cOrder,
 				crs: box,
@@ -111,20 +111,20 @@ class MapPreview {
 					auto: true,
 					min: -16,
 					max: 6,
-					scrollSpeed: 1,
+					scrollSpeed: 1
 				},
-				backgrounds: [{}],
+				backgrounds: [ {} ],
 				groups: {},
 				layers: {},
-				flags: EDITOR_FLAGS,
+				flags: EDITOR_FLAGS
 			};
 		if (spec.settings.enableMarkerClustering) {
 			config.enableMarkerClustering = true;
 		}
 		for (const key of Object.keys(spec.groups)) {
-			config.groups[key] = {
-				name: spec.groups[key].name,
-				size: [spec.groups[key].size, spec.groups[key].size],
+			config.groups[ key ] = {
+				name: spec.groups[ key ].name,
+				size: [ spec.groups[ key ].size, spec.groups[ key ].size ]
 			};
 		}
 		return config;
@@ -148,11 +148,11 @@ class MapPreview {
 			}
 		}
 		const results = await uploads.resolveImages(this.api, wanted);
-		for (const [name, kind] of wanted) {
+		for (const [ name, kind ] of wanted) {
 			this.cacheResolution(name, kind, uploads.findResult(results, name));
 		}
 		const problems = new Set();
-		for (const [name, info] of results) {
+		for (const [ name, info ] of results) {
 			if (info && info.error) {
 				problems.add(this.describeFileError(info.error, name));
 			}
@@ -186,8 +186,8 @@ class MapPreview {
 			this.fileCache.set(
 				key,
 				uploads
-					.resolveImages(this.api, new Map([[clean, kind]]))
-					.then((results) => uploads.findResult(results, clean)),
+					.resolveImages(this.api, new Map([ [ clean, kind ] ]))
+					.then(results => uploads.findResult(results, clean))
 			);
 		}
 		return this.fileCache.get(key);
@@ -197,13 +197,13 @@ class MapPreview {
 		this.buildEmbedDom();
 		const gen = this.gen,
 			id = parseInt(mw.config.get("wgArticleId"), 10) || 0;
-		this.map = new DataMap(id, this.root, config, {});
+		this.map = new InteractiveNap(id, this.root, config, {});
 		this.map.on("leafletLoaded", () => {
 			if (gen !== this.gen || !this.map) {
 				return;
 			}
 			this.map.setStatusOverlay(null);
-			this.getLeaflet().on("click", (event) => {
+			this.getLeaflet().on("click", event => {
 				if (this.onPlace) {
 					this.onPlace(event.latlng);
 				}
@@ -213,14 +213,14 @@ class MapPreview {
 	}
 
 	buildEmbedDom() {
-		const content = element("div", "ext-datamaps-container-content"),
-			leaflet = element("div", "ext-datamaps-container-leaflet"),
-			status = element("div", "ext-datamaps-container-status");
+		const content = element("div", "ext-interactivenaps-container-content"),
+			leaflet = element("div", "ext-interactivenaps-container-leaflet"),
+			status = element("div", "ext-interactivenaps-container-status");
 		status.appendChild(element("div"));
 		status.appendChild(element("div"));
 		leaflet.appendChild(status);
 		content.appendChild(leaflet);
-		this.root = element("div", "ext-datamaps-container");
+		this.root = element("div", "ext-interactivenaps-container");
 		this.root.appendChild(content);
 		this.element.replaceChildren(this.root);
 	}
@@ -232,19 +232,19 @@ class MapPreview {
 
 	toXy(position) {
 		return this.order === "yx"
-			? [position[1], position[0]]
-			: [position[0], position[1]];
+			? [ position[ 1 ], position[ 0 ] ]
+			: [ position[ 0 ], position[ 1 ] ];
 	}
 
 	toDocumentPosition(latlng) {
 		const point = this.map.crs.fromLeaflet(latlng, true);
-		return this.order === "yx" ? [point[1], point[0]] : point;
+		return this.order === "yx" ? [ point[ 1 ], point[ 0 ] ] : point;
 	}
 
 
 	addAllMarkers(spec) {
 		for (const key of Object.keys(spec.markers)) {
-			for (const marker of spec.markers[key]) {
+			for (const marker of spec.markers[ key ]) {
 				this.addSpecMarker(marker, key);
 			}
 		}
@@ -257,13 +257,13 @@ class MapPreview {
 				id: docMarker.id,
 				x:
 					this.order === "xy"
-						? docMarker.position[0]
-						: docMarker.position[1],
+						? docMarker.position[ 0 ]
+						: docMarker.position[ 1 ],
 				y:
 					this.order === "xy"
-						? docMarker.position[1]
-						: docMarker.position[0],
-				name: popup.title,
+						? docMarker.position[ 1 ]
+						: docMarker.position[ 0 ],
+				name: popup.title
 			};
 		if (popup.description) {
 			out.description = popup.description;
@@ -293,11 +293,11 @@ class MapPreview {
 			return;
 		}
 		const leafletMarker = this.map.createMarker(
-			[key],
-			[specMarker.x, specMarker.y],
-			this.markerState(specMarker),
+			[ key ],
+			[ specMarker.x, specMarker.y ],
+			this.markerState(specMarker)
 		);
-		this.markers[String(specMarker.id)] = leafletMarker;
+		this.markers[ String(specMarker.id) ] = leafletMarker;
 		this.attachEditorBehavior(leafletMarker, specMarker);
 	}
 
@@ -308,14 +308,14 @@ class MapPreview {
 		if (leafletMarker.dragging) {
 			leafletMarker.dragging.enable();
 		}
-		leafletMarker.on("click", (event) => {
+		leafletMarker.on("click", event => {
 			Util.getLeaflet().DomEvent.stopPropagation(event);
 			this.onSelect(id);
 		});
-		DragMarkers.bind(leafletMarker, (latlng) => {
+		DragMarkers.bind(leafletMarker, latlng => {
 			this.state.moveMarker(
 				specMarker.id,
-				this.toDocumentPosition(latlng),
+				this.toDocumentPosition(latlng)
 			);
 		});
 		this.resolveMarkerIcon(leafletMarker, specMarker);
@@ -328,28 +328,28 @@ class MapPreview {
 		const gen = this.gen;
 		const info = await this.resolveFile(specMarker.icon, "icon");
 		if (
-			gen !== this.gen ||
-			!this.map ||
-			this.markers[String(specMarker.id)] !== leafletMarker
+			gen !== this.gen
+			|| !this.map
+			|| this.markers[ String(specMarker.id) ] !== leafletMarker
 		) {
 			return;
 		}
 		if (info && info.error) {
 			mw.notify(this.describeFileError(info.error, specMarker.icon), {
-				type: "error",
+				type: "error"
 			});
 			return;
 		}
-		leafletMarker.apiInstance[2].icon = info.url;
+		leafletMarker.apiInstance[ 2 ].icon = info.url;
 		leafletMarker.setIcon(this.makeFileIcon(info.url, leafletMarker));
 	}
 
 	makeFileIcon(url, leafletMarker) {
-		const group = this.map.config.groups[leafletMarker.attachedLayers[0]];
+		const group = this.map.config.groups[ leafletMarker.attachedLayers[ 0 ] ];
 		return new (Util.getLeaflet().Icon)({
 			iconUrl: url,
-			iconSize: group ? group.size : [32, 32],
-			useWithCanvas: this.map.shouldRenderIconsOnCanvas(),
+			iconSize: group ? group.size : [ 32, 32 ],
+			useWithCanvas: this.map.shouldRenderIconsOnCanvas()
 		});
 	}
 
@@ -392,82 +392,82 @@ class MapPreview {
 	addMarkerById(id) {
 		const docMarker = this.state
 			.getMarkers()
-			.find((marker) => String(marker.id) === String(id));
+			.find(marker => String(marker.id) === String(id));
 		if (!docMarker || !this.map) {
 			return;
 		}
 		const key = converter.categoryKey(docMarker.categoryId);
-		if (!this.map.config.groups[key]) {
+		if (!this.map.config.groups[ key ]) {
 			return;
 		}
 		this.addSpecMarker(this.specMarkerFromDoc(docMarker), key);
 	}
 
 	removeMarkerById(id) {
-		const leafletMarker = this.markers[String(id)];
+		const leafletMarker = this.markers[ String(id) ];
 		if (!leafletMarker || !this.map) {
 			return;
 		}
 		this.map.layerManager.removeMember(leafletMarker);
-		delete this.markers[String(id)];
+		delete this.markers[ String(id) ];
 	}
 
 	updateMarkerPosition(id) {
 		const docMarker = this.state
 				.getMarkers()
-				.find((marker) => String(marker.id) === String(id)),
-			leafletMarker = this.markers[String(id)];
+				.find(marker => String(marker.id) === String(id)),
+			leafletMarker = this.markers[ String(id) ];
 		if (!docMarker || !leafletMarker || !this.map) {
 			return;
 		}
 		const point = this.toXy(docMarker.position);
-		leafletMarker.apiInstance[0] = point[0];
-		leafletMarker.apiInstance[1] = point[1];
+		leafletMarker.apiInstance[ 0 ] = point[ 0 ];
+		leafletMarker.apiInstance[ 1 ] = point[ 1 ];
 		leafletMarker.setLatLng(this.map.crs.fromPoint(point));
 	}
 
 	updateMarkerContent(id) {
 		const docMarker = this.state
 				.getMarkers()
-				.find((marker) => String(marker.id) === String(id)),
-			leafletMarker = this.markers[String(id)];
+				.find(marker => String(marker.id) === String(id)),
+			leafletMarker = this.markers[ String(id) ];
 		if (!docMarker || !leafletMarker || !this.map) {
 			return;
 		}
 		if (
-			leafletMarker.attachedLayers[0] !==
-			converter.categoryKey(docMarker.categoryId)
+			leafletMarker.attachedLayers[ 0 ]
+			!== converter.categoryKey(docMarker.categoryId)
 		) {
 			this.removeMarkerById(id);
 			this.addMarkerById(id);
 			return;
 		}
 		const point = this.toXy(docMarker.position);
-		leafletMarker.apiInstance[0] = point[0];
-		leafletMarker.apiInstance[1] = point[1];
+		leafletMarker.apiInstance[ 0 ] = point[ 0 ];
+		leafletMarker.apiInstance[ 1 ] = point[ 1 ];
 		leafletMarker.setLatLng(this.map.crs.fromPoint(point));
-		const state = leafletMarker.apiInstance[2];
+		const state = leafletMarker.apiInstance[ 2 ];
 		delete state.label;
 		delete state.desc;
 		delete state.article;
 		Object.assign(
 			state,
-			this.markerState(this.specMarkerFromDoc(docMarker)),
+			this.markerState(this.specMarkerFromDoc(docMarker))
 		);
 		const resolvedIcon = leafletMarker._resolvedIconFile || null;
 		if (!docMarker.icon) {
 			if (resolvedIcon !== null) {
 				leafletMarker._resolvedIconFile = null;
-				delete leafletMarker.apiInstance[2].icon;
+				delete leafletMarker.apiInstance[ 2 ].icon;
 				leafletMarker.setIcon(
-					this.map.getIconFromLayers(leafletMarker.attachedLayers),
+					this.map.getIconFromLayers(leafletMarker.attachedLayers)
 				);
 			}
 		} else if (resolvedIcon !== docMarker.icon) {
 			leafletMarker._resolvedIconFile = docMarker.icon;
 			this.resolveMarkerIcon(
 				leafletMarker,
-				this.specMarkerFromDoc(docMarker),
+				this.specMarkerFromDoc(docMarker)
 			);
 		}
 	}
@@ -475,7 +475,7 @@ class MapPreview {
 	async addCategoryById(id) {
 		const category = this.state
 				.getCategories()
-				.find((item) => String(item.id) === String(id)),
+				.find(item => String(item.id) === String(id)),
 			markerProgress = !!this.state.getMapField("markerProgress");
 		if (!category || !this.map) {
 			return;
@@ -491,28 +491,28 @@ class MapPreview {
 		}
 		if (iconInfo && iconInfo.error) {
 			mw.notify(this.describeFileError(iconInfo.error, specGroup.icon), {
-				type: "error",
+				type: "error"
 			});
 		}
 		const configGroup = {
 			name: specGroup.name,
-			size: [specGroup.size, specGroup.size],
+			size: [ specGroup.size, specGroup.size ]
 		};
 		applyGroupConfig(configGroup, specGroup, iconInfo);
 		this.map.layerManager.register(key);
-		this.map.config.groups[key] = configGroup;
+		this.map.config.groups[ key ] = configGroup;
 	}
 
 	async updateCategoryStyle(id) {
 		const category = this.state
 				.getCategories()
-				.find((item) => String(item.id) === String(id)),
+				.find(item => String(item.id) === String(id)),
 			markerProgress = !!this.state.getMapField("markerProgress");
 		if (!category || !this.map) {
 			return;
 		}
 		const key = converter.categoryKey(id),
-			configGroup = this.map.config.groups[key];
+			configGroup = this.map.config.groups[ key ];
 		if (!configGroup) {
 			return;
 		}
@@ -526,7 +526,7 @@ class MapPreview {
 		}
 		if (iconInfo && iconInfo.error) {
 			mw.notify(this.describeFileError(iconInfo.error, specGroup.icon), {
-				type: "error",
+				type: "error"
 			});
 		}
 		applyGroupConfig(configGroup, specGroup, iconInfo);
@@ -534,11 +534,11 @@ class MapPreview {
 		this.map.markerFactory._iconCache = {};
 		for (const marker of Object.values(this.markers)) {
 			if (
-				marker.attachedLayers[0] === key &&
-				!marker.apiInstance[2].icon
+				marker.attachedLayers[ 0 ] === key
+				&& !marker.apiInstance[ 2 ].icon
 			) {
 				marker.setIcon(
-					this.map.getIconFromLayers(marker.attachedLayers),
+					this.map.getIconFromLayers(marker.attachedLayers)
 				);
 			}
 		}
@@ -549,20 +549,20 @@ class MapPreview {
 			return;
 		}
 		const key = converter.categoryKey(id);
-		for (const [markerId, leafletMarker] of Object.entries(this.markers)) {
-			if (leafletMarker.attachedLayers[0] === key) {
+		for (const [ markerId, leafletMarker ] of Object.entries(this.markers)) {
+			if (leafletMarker.attachedLayers[ 0 ] === key) {
 				this.map.layerManager.removeMember(leafletMarker);
-				delete this.markers[markerId];
+				delete this.markers[ markerId ];
 			}
 		}
 		this.map.layerManager.deregister(key);
-		delete this.map.config.groups[key];
+		delete this.map.config.groups[ key ];
 	}
 
 	setPlacementMode(active) {
 		this.element.classList.toggle(
-			"ext-datamaps-inaps-editor-placing",
-			active,
+			"ext-interactivenaps-inaps-editor-placing",
+			active
 		);
 	}
 }

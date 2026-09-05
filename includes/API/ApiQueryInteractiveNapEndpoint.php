@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\API;
+namespace MediaWiki\Extension\InteractiveNaps\API;
 
 use LogicException;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
-use MediaWiki\Extension\DataMaps\Content\DataMapContent;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\MarkerProcessorFactory;
+use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessorFactory;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
@@ -15,7 +15,7 @@ use ObjectCache;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\IntegerDef;
 
-class ApiQueryDataMapEndpoint extends ApiBase {
+class ApiQueryInteractiveNapEndpoint extends ApiBase {
     // This value is a part of every cache key produced by this endpoint. It should be raised only on API output changes and
     // cache management changes, including changes to the MarkerProcessor class.
     //
@@ -27,8 +27,8 @@ class ApiQueryDataMapEndpoint extends ApiBase {
     // - next two digits should be the minor version;
     // - next two digits should be the patch version, or two zeroes instead.
     public const GENERATION = 1711;
-    // Key prefix for every cache key produced by this endpoint. Prior to v0.12.0 this was 'ARKDataMapQuery'.
-    private const CACHE_NAMESPACE = 'ExtDataMap::Query';
+    // Key prefix for every cache key produced by this endpoint. Prior to v0.12.0 this was 'ARKInteractiveNapQuery'.
+    private const CACHE_NAMESPACE = 'ExtInteractiveNap::Query';
 
     /** @var Title */
     private ?Title $cachedTitle = null;
@@ -205,12 +205,12 @@ class ApiQueryDataMapEndpoint extends ApiBase {
         $content = $revision->getContent( SlotRecord::MAIN, RevisionRecord::FOR_PUBLIC, null );
 
         // Make sure the page is a data map
-        if ( !( $content instanceof DataMapContent ) ) {
+        if ( !( $content instanceof InteractiveNapContent ) ) {
             $this->dieWithError( [ 'contentmodel-mismatch', $content->getModel(), 'datamap' ] );
         }
 
         // Cast content to a data model
-        $dataMap = $content->asModel();
+        $interactiveNap = $content->asModel();
 
         // Response skeleton
         $response = [
@@ -219,7 +219,7 @@ class ApiQueryDataMapEndpoint extends ApiBase {
         ];
 
         // Have a MarkerProcessor convert the data and insert it into the response
-        $processor = $this->markerProcessorFactory->create( $title, $dataMap, null );
+        $processor = $this->markerProcessorFactory->create( $title, $interactiveNap, null );
         $response['markers'] = $processor->processAll();
 
         if ( $this->config->shouldApiReturnProcessingTime() ) {

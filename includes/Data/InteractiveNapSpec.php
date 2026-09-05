@@ -1,13 +1,13 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use stdClass;
 
-class DataMapSpec extends DataModel {
-    protected static string $publicName = 'DataMapSpec';
+class InteractiveNapSpec extends DataModel {
+    protected static string $publicName = 'InteractiveNapSpec';
 
     private ?array $cachedMarkerGroups = null;
     private ?array $cachedMarkerLayers = null;

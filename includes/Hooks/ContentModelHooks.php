@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Hooks;
+namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\InteractiveNaps\MapContentHandler;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Compat\MapContentHandler;
 use MediaWiki\Title\Title;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
@@ -16,19 +16,19 @@ final class ContentModelHooks implements
     }
 
     public static function onRegistration(): bool {
-        define( 'CONTENT_MODEL_DATAMAPS', 'datamap' );
-        define( 'CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT', 'interactivemap' );
+        define( 'CONTENT_MODEL_INTERACTIVENAPS', 'datamap' );
+        define( 'CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT', 'interactivemap' );
 
-        global $wgContentHandlers, $wgDataMapsEnableInteractiveNaps;
-        if ( $wgDataMapsEnableInteractiveNaps ) {
-            $wgContentHandlers[CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT] = MapContentHandler::class;
+        global $wgContentHandlers, $wgInteractiveNapsEnableInteractiveNaps;
+        if ( $wgInteractiveNapsEnableInteractiveNaps ) {
+            $wgContentHandlers[CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT] = MapContentHandler::class;
         }
 
         return true;
     }
 
     private static function isDocPage( Title $title ) {
-        $docPage = wfMessage( 'datamap-doc-page-suffix' )->inContentLanguage();
+        $docPage = wfMessage( 'interactivenap-doc-page-suffix' )->inContentLanguage();
         return !$docPage->isDisabled() && str_ends_with( $title->getPrefixedText(), $docPage->plain() );
     }
 
@@ -42,11 +42,11 @@ final class ContentModelHooks implements
      */
     public function onContentHandlerDefaultModelFor( $title, &$model ) {
         if ( $title->getNamespace() === $this->config->getNamespaceId() && !self::isDocPage( $title ) ) {
-            $prefix = wfMessage( 'datamap-standard-title-prefix' )->inContentLanguage();
+            $prefix = wfMessage( 'interactivenap-standard-title-prefix' )->inContentLanguage();
             if ( $prefix->plain() !== '-' && str_starts_with( $title->getText(), $prefix->plain() ) ) {
-                $model = CONTENT_MODEL_DATAMAPS;
+                $model = CONTENT_MODEL_INTERACTIVENAPS;
             } elseif ( $this->config->isInteractiveNapsEnabled() ) {
-                $model = CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT;
+                $model = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT;
             }
         }
     }
@@ -61,7 +61,7 @@ final class ContentModelHooks implements
     public function onCodeEditorGetPageLanguage( Title $title, &$languageCode ) {
         if ( $this->config->shouldUseCodeEditor() && in_array(
             $title->getContentModel(),
-            [ CONTENT_MODEL_DATAMAPS, CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT ],
+            [ CONTENT_MODEL_INTERACTIVENAPS, CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ],
             true
         ) ) {
             $languageCode = 'json';
@@ -77,7 +77,7 @@ final class ContentModelHooks implements
     public function onCodeMirrorGetMode( Title $title, ?string &$mode, string $model ): bool {
         if ( $this->config->shouldUseCodeMirror() && in_array(
             $model,
-            [ CONTENT_MODEL_DATAMAPS, CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT ],
+            [ CONTENT_MODEL_INTERACTIVENAPS, CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ],
             true
         ) ) {
             $mode = 'json';

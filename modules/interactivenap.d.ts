@@ -1,4 +1,4 @@
-declare namespace DataMaps {
+declare namespace InteractiveNaps {
     type PointTupleRepr = ApiMarkerInstance | LeafletModule.LatLngTuple;
 
     enum CoordinateOrder {
@@ -201,5 +201,5 @@ declare namespace DataMaps {
 
 
 declare namespace Internal {
-    export type Core = typeof DataMaps;
+    export type Core = typeof InteractiveNaps;
 }

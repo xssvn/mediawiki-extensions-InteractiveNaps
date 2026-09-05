@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use stdClass;
 
 class MapConverter {
-    public const SERVICE_NAME = 'DataMaps.InteractiveNapsConverter';
+    public const SERVICE_NAME = 'InteractiveNaps.Converter';
 
     public function convert( stdClass $fandomData ): stdClass {
         $order = $fandomData->coordinateOrder ?? 'xy';

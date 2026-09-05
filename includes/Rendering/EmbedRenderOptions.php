@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
 class EmbedRenderOptions {
     public ?array $displayGroups = null;

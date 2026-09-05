@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\JsonSchemaEx;
+namespace MediaWiki\Extension\InteractiveNaps\Content\JsonSchemaEx;
 
 use JsonSchema\Constraints\NumberConstraint;
 use JsonSchema\Entity\JsonPointer;

@@ -4,7 +4,7 @@
 @popup-spacing--tools-top: 12px;
 @popup-min-edge-spacing: 1px;
 
-.ext-datamaps-popup-buttons {
+.ext-interactivenaps-popup-buttons {
     position: absolute;
     top: 8px;
     right: 6px;
@@ -14,14 +14,14 @@
     text-align: center;
 }
 
-.ext-datamaps-popup-header {
-    .ext-datamaps-popup-title {
+.ext-interactivenaps-popup-header {
+    .ext-interactivenaps-popup-title {
         font-size: 16px;
         font-weight: 600;
         line-height: 1.25;
     }
 
-    .ext-datamaps-popup-subtitle {
+    .ext-interactivenaps-popup-subtitle {
         display: block;
         color: @color-base;
         font-size: 0.96em;
@@ -29,12 +29,12 @@
         line-height: 1.15;
     }
 
-    .ext-datamaps-popup-location {
+    .ext-interactivenaps-popup-location {
         color: @color-subtle;
     }
 }
 
-.ext-datamaps-popup {
+.ext-interactivenaps-popup {
     .leaflet-popup-content-wrapper,
     .leaflet-popup-tip {
         background: @background-color-interactive;
@@ -62,7 +62,7 @@
         transform: translateX( -50% ) translateY( -50% ) rotate( 225deg );
     }
 
-    .ext-datamaps-popup-image-container {
+    .ext-interactivenaps-popup-image-container {
         @margin: calc( -1 * @popup-padding--horizontal + @popup-min-edge-spacing );
         margin: 8px @margin 0 @margin;
 
@@ -77,7 +77,7 @@
         }
     }
 
-    .ext-datamaps-popup-description {
+    .ext-interactivenaps-popup-description {
         p:last-child {
             margin-bottom: 0;
         }
@@ -85,13 +85,13 @@
         ul {
             margin: 0.3em 0 0 1em;
 
-            & + .ext-datamaps-popup-image-container {
+            & + .ext-interactivenaps-popup-image-container {
                 margin-top: 0.5em;
             }
         }
     }
 
-    .ext-datamaps-popup-tools {
+    .ext-interactivenaps-popup-tools {
         display: flex;
         flex-wrap: wrap;
         margin: @popup-spacing--tools-top calc( @popup-padding--horizontal * -0.375 ) calc( @popup-spacing--tools-top * -0.5 );

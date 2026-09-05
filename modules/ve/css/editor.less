@@ -1,4 +1,4 @@
-.ext-datamaps-inaps-editor {
+.ext-interactivenaps-inaps-editor {
 	min-height: 70vh;
 	border: 1px solid #a2a9b1;
 	background: #fff;
@@ -26,7 +26,7 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-toolbar {
+.ext-interactivenaps-inaps-editor-toolbar {
 	display: flex;
 	z-index: 1001;
 	gap: 8px;
@@ -36,39 +36,39 @@
 	background: #fff;
 }
 
-.ext-datamaps-inaps-editor .ext-datamaps-inaps-editor-primary {
+.ext-interactivenaps-inaps-editor .ext-interactivenaps-inaps-editor-primary {
 	border-color: #36c;
 	background: #36c;
 	color: #fff;
 	font-weight: 700;
 }
 
-.ext-datamaps-inaps-editor-danger {
+.ext-interactivenaps-inaps-editor-danger {
 	color: #b32424;
 }
 
-.ext-datamaps-inaps-editor .ext-datamaps-inaps-editor-active {
+.ext-interactivenaps-inaps-editor .ext-interactivenaps-inaps-editor-active {
 	border-color: #36c;
 	background: #eaf3ff;
 }
 
-.ext-datamaps-inaps-editor-status {
+.ext-interactivenaps-inaps-editor-status {
 	flex: 1;
 	text-align: right;
 }
 
-.ext-datamaps-inaps-editor-error {
+.ext-interactivenaps-inaps-editor-error {
 	color: #b32424;
 	white-space: pre-line;
 }
 
-.ext-datamaps-inaps-editor-body {
+.ext-interactivenaps-inaps-editor-body {
 	display: grid;
 	grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
 	min-height: 65vh;
 }
 
-.ext-datamaps-inaps-editor-sidebar {
+.ext-interactivenaps-inaps-editor-sidebar {
 	z-index: 2;
 	max-height: 75vh;
 	overflow: auto;
@@ -76,7 +76,7 @@
 	background: #f8f9fa;
 }
 
-.ext-datamaps-inaps-editor-panel {
+.ext-interactivenaps-inaps-editor-panel {
 	padding: 12px;
 	border-bottom: 1px solid #c8ccd1;
 
@@ -86,21 +86,21 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-panel-heading,
-.ext-datamaps-inaps-editor-category-controls,
-.ext-datamaps-inaps-editor-dialog-actions {
+.ext-interactivenaps-inaps-editor-panel-heading,
+.ext-interactivenaps-inaps-editor-category-controls,
+.ext-interactivenaps-inaps-editor-dialog-actions {
 	display: flex;
 	gap: 6px;
 	align-items: center;
 	justify-content: space-between;
 }
 
-.ext-datamaps-inaps-editor-page {
+.ext-interactivenaps-inaps-editor-page {
 	margin-bottom: 10px;
 	color: #54595d;
 }
 
-.ext-datamaps-inaps-editor-field {
+.ext-interactivenaps-inaps-editor-field {
 	display: grid;
 	grid-template-columns: minmax(90px, 2fr) minmax(0, 3fr);
 	gap: 8px;
@@ -122,7 +122,7 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-input-row {
+.ext-interactivenaps-inaps-editor-input-row {
 	display: flex;
 	gap: 6px;
 
@@ -136,7 +136,7 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-preview {
+.ext-interactivenaps-inaps-editor-preview {
 	max-height: 200px;
 	overflow: auto;
 	padding: 4px 7px;
@@ -148,7 +148,7 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-category {
+.ext-interactivenaps-inaps-editor-category {
 	margin: 10px 0;
 	padding: 8px;
 	border: 1px solid #c8ccd1;
@@ -156,21 +156,21 @@
 	background: #fff;
 }
 
-.ext-datamaps-inaps-editor-category-header {
+.ext-interactivenaps-inaps-editor-category-header {
 	display: flex;
 	gap: 6px;
 	align-items: flex-start;
 
-	.ext-datamaps-inaps-editor-field {
+	.ext-interactivenaps-inaps-editor-field {
 		flex: 1;
 	}
 }
 
-.ext-datamaps-inaps-editor-category-controls {
+.ext-interactivenaps-inaps-editor-category-controls {
 	justify-content: flex-end;
 }
 
-.ext-datamaps-inaps-editor-category-handle {
+.ext-interactivenaps-inaps-editor-category-handle {
 	display: flex;
 	gap: 2px;
 	align-items: center;
@@ -181,16 +181,16 @@
 	user-select: none;
 }
 
-.ext-datamaps-inaps-editor-category.ext-datamaps-inaps-editor-dragging {
+.ext-interactivenaps-inaps-editor-category.ext-interactivenaps-inaps-editor-dragging {
 	opacity: 0.4;
 }
 
-.ext-datamaps-inaps-editor-category.ext-datamaps-inaps-editor-dragover {
+.ext-interactivenaps-inaps-editor-category.ext-interactivenaps-inaps-editor-dragover {
 	border-color: #36c;
 	border-style: dashed;
 }
 
-.ext-datamaps-inaps-editor-category-style {
+.ext-interactivenaps-inaps-editor-category-style {
 	margin-top: 8px;
 	padding: 6px 8px;
 	border: 1px solid #eaecf0;
@@ -202,24 +202,24 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-map {
+.ext-interactivenaps-inaps-editor-map {
 	min-height: 65vh;
 	background: #eaecf0;
 
-	.ext-datamaps-container-leaflet {
+	.ext-interactivenaps-container-leaflet {
 		height: 65vh;
 		min-height: 300px;
 	}
 }
 
-.ext-datamaps-inaps-editor-placing {
-	.ext-datamaps-container-leaflet,
+.ext-interactivenaps-inaps-editor-placing {
+	.ext-interactivenaps-container-leaflet,
 	.leaflet-grab {
 		cursor: crosshair;
 	}
 }
 
-.ext-datamaps-inaps-editor-menu {
+.ext-interactivenaps-inaps-editor-menu {
 	position: relative;
 
 	summary {
@@ -246,7 +246,7 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-dialog {
+.ext-interactivenaps-inaps-editor-dialog {
 	width: min( 480px, 90vw );
 	padding: 20px;
 	border: 1px solid #a2a9b1;
@@ -260,11 +260,11 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-dialog-error {
+.ext-interactivenaps-inaps-editor-dialog-error {
 	margin: 8px 0;
 }
 
-.ext-datamaps-inaps-editor-filepicker {
+.ext-interactivenaps-inaps-editor-filepicker {
 	width: min( 480px, 90vw );
 	padding: 20px;
 	border: 1px solid #a2a9b1;
@@ -285,14 +285,14 @@
 	}
 }
 
-.ext-datamaps-inaps-editor-filepicker-results {
+.ext-interactivenaps-inaps-editor-filepicker-results {
 	max-height: 40vh;
 	overflow: auto;
 	margin: 10px 0;
 	border: 1px solid #c8ccd1;
 }
 
-.ext-datamaps-inaps-editor-filepicker-entry {
+.ext-interactivenaps-inaps-editor-filepicker-entry {
 	display: block;
 	width: 100%;
 	text-align: left;
@@ -307,21 +307,21 @@
 }
 
 @media ( max-width: 720px ) {
-	.ext-datamaps-inaps-editor-body {
+	.ext-interactivenaps-inaps-editor-body {
 		display: flex;
 		flex-direction: column-reverse;
 	}
 
-	.ext-datamaps-inaps-editor-sidebar {
+	.ext-interactivenaps-inaps-editor-sidebar {
 		max-height: none;
 		border-top: 1px solid #a2a9b1;
 		border-right: 0;
 	}
 
-	.ext-datamaps-inaps-editor-map {
+	.ext-interactivenaps-inaps-editor-map {
 		min-height: 55vh;
 
-		.ext-datamaps-container-leaflet {
+		.ext-interactivenaps-container-leaflet {
 			height: 55vh;
 		}
 	}

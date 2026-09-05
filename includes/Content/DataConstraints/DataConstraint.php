@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
 use MediaWiki\Status\Status;
 use stdClass;
 

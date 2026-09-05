@@ -1,4 +1,4 @@
-import InternalExtensionTypes = DataMaps;
+import InternalExtensionTypes = InteractiveNaps;
 
 
 declare namespace LeafletModule {

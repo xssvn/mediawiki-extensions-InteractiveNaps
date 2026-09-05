@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use MediaWiki\Language\RawMessage;
 

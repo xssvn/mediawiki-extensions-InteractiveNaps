@@ -356,7 +356,7 @@ class MarkerGroupCollection(BaseModelEx):
 
 
 ##% Main
-class DataMap(BaseModelEx):
+class InteractiveNap(BaseModelEx):
     #if FRAGMENT:
     isFragment: bool = Field(False, alias='$fragment')
     #if not FRAGMENT:
@@ -404,7 +404,7 @@ def clean_schema_dict_text(d):
 
 
 ##% Write to file
-schema = DataMap.model_json_schema()
+schema = InteractiveNap.model_json_schema()
 clean_schema_dict_text(schema)
 with open(OUTPUT, 'wt') as fp:
     json.dump(schema, fp, indent="\t")

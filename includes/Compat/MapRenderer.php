@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use MediaWiki\Content\Renderer\ContentParseParams;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOutput;
@@ -26,13 +26,13 @@ class MapRenderer
 				->getTrackingCategories()
 				->addTrackingCategory(
 					$parserOutput,
-					"datamap-category-maps-failing-validation",
+					"interactivenap-category-maps-failing-validation",
 					$page,
 				);
 			if ($generateHtml) {
 				$html = Html::errorBox(
 					$status
-						->getMessage(false, "datamap-mapsrcinfo-heading-errors")
+						->getMessage(false, "interactivenap-mapsrcinfo-heading-errors")
 						->parse(),
 				);
 			}
@@ -48,7 +48,7 @@ class MapRenderer
 		if ($sort !== "") {
 			$parserOutput->setPageProperty("defaultsort", $sort);
 		}
-		$parserOutput->setPageProperty("datamap:image", $data->mapImage);
+		$parserOutput->setPageProperty("interactivenap:image", $data->mapImage);
 
 		$title = Title::castFromPageReference($page);
 		$parser = MediaWikiServices::getInstance()->getParser();
@@ -75,7 +75,7 @@ class MapRenderer
 		$embed->prepareOutput();
 		if ($generateHtml) {
 			$renderOptions = new EmbedRenderOptions();
-			$renderOptions->classes = ["ext-datamaps-interactivenaps"];
+			$renderOptions->classes = ["ext-interactivenaps-interactivenaps"];
 			$html .= $embed->getHtml($renderOptions);
 		}
 		$parserOutput->setContentHolderText($html);

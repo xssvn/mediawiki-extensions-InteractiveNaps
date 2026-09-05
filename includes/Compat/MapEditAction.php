@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use FormlessAction;
 use MediaWiki\Html\Html;
@@ -58,8 +58,8 @@ class MapEditAction extends FormlessAction
 
 		$status = $content->getValidationStatus();
 		if (!$status->isOk()) {
-			$out->addWikiMsg('datamap-ve-error-cannot-open-validation-errors', $status->getMessage(false, false));
-			$out->addWikiMsg('datamap-ve-needs-fallback-to-source', $title->getFullURL([
+			$out->addWikiMsg('interactivenap-ve-error-cannot-open-validation-errors', $status->getMessage(false, false));
+			$out->addWikiMsg('interactivenap-ve-needs-fallback-to-source', $title->getFullURL([
 				'action' => 'edit'
 			]));
 			return;
@@ -69,13 +69,13 @@ class MapEditAction extends FormlessAction
 
 		$out->addHTML(Html::rawElement(
 			'div',
-			['id' => 'ext-datamaps-inaps-editor'],
-			Html::element('p', ['class' => 'ext-datamaps-inaps-editor-loading'], wfMessage('inaps-editor-loading')->text())
+			['id' => 'ext-interactivenaps-inaps-editor'],
+			Html::element('p', ['class' => 'ext-interactivenaps-inaps-editor-loading'], wfMessage('inaps-editor-loading')->text())
 		));
 
 		$watchlistManager = MediaWikiServices::getInstance()->getWatchlistManager();
 		$out->addJsConfigVars([
-			'wgDataMapsInapsEditor' => [
+			'wgInteractiveNapsEditor' => [
 				'title' => $title->getPrefixedDBkey(),
 				'content' => $content->getMapData(),
 				'basetimestamp' => $revision->getTimestamp(),
@@ -92,6 +92,6 @@ class MapEditAction extends FormlessAction
 			],
 		]);
 
-		$out->addModules(['ext.datamaps.inaps.editor']);
+		$out->addModules(['ext.interactivenaps.inaps.editor']);
 	}
 }

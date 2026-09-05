@@ -1,9 +1,9 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
 use MapCacheLRU;
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Languages\LanguageConverterFactory;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserFactory;
@@ -11,7 +11,7 @@ use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Title\Title;
 
 final class MarkerProcessorFactory {
-    public const SERVICE_NAME = 'DataMaps.MarkerProcessorFactory';
+    public const SERVICE_NAME = 'InteractiveNaps.MarkerProcessorFactory';
 
     private const MAX_LRU_SIZE = 128;
 
@@ -47,14 +47,14 @@ final class MarkerProcessorFactory {
      *
      * @param Parser $parser Wikitext parser to use.
      * @param Title $title Page reference to the map.
-     * @param DataMapSpec $dataMap Map to process.
+     * @param InteractiveNapSpec $interactiveNap Map to process.
      * @param array|null $filter Layers to render.
      * @return MarkerProcessor
      */
     public function createUsingParser(
         Parser $parser,
         Title $title,
-        DataMapSpec $dataMap,
+        InteractiveNapSpec $interactiveNap,
         ?array $filter
     ): MarkerProcessor {
         $lru = null;
@@ -68,7 +68,7 @@ final class MarkerProcessorFactory {
             $this->config,
             $lru,
             $title,
-            $dataMap,
+            $interactiveNap,
             $filter,
             $this->languageConverterFactory->getLanguageConverter(),
         );
@@ -78,19 +78,19 @@ final class MarkerProcessorFactory {
      * Creates a processor instance with a parser instance acquired from the factory.
      *
      * @param Title $title Page reference to the map.
-     * @param DataMapSpec $dataMap Map to process.
+     * @param InteractiveNapSpec $interactiveNap Map to process.
      * @param array|null $filter Layers to render.
      * @return MarkerProcessor
      */
     public function create(
         Title $title,
-        DataMapSpec $dataMap,
+        InteractiveNapSpec $interactiveNap,
         ?array $filter
     ): MarkerProcessor {
         return $this->createUsingParser(
             $this->parserFactory->create(),
             $title,
-            $dataMap,
+            $interactiveNap,
             $filter
         );
     }

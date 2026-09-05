@@ -5,15 +5,15 @@
 			"Luca.favorido"
 		]
 	},
-	"datamap-vec-title": "Crea una mappa",
-	"datamap-ve-skip": "Salta",
-	"datamap-vec-crs-top-left": "In alto a sinistra",
-	"datamap-vec-crs-bottom-left": "In basso a sinistra",
-	"datamap-vec-select-crs": "Sistema di coordinate",
-	"datamap-vec-crs-percent": "Percentuale (0-100%)",
-	"datamap-vec-select-background": "Immagine di sfondo",
-	"datamap-vec-note-image-size": "Dimensioni: $1 × $2",
-	"datamap-vec-extra-options": "Opzioni aggiuntive",
-	"datamap-vec-submit": "Procedi",
-	"datamap-vec-example-group-id": "esempio"
+	"interactivenap-vec-title": "Crea una mappa",
+	"interactivenap-ve-skip": "Salta",
+	"interactivenap-vec-crs-top-left": "In alto a sinistra",
+	"interactivenap-vec-crs-bottom-left": "In basso a sinistra",
+	"interactivenap-vec-select-crs": "Sistema di coordinate",
+	"interactivenap-vec-crs-percent": "Percentuale (0-100%)",
+	"interactivenap-vec-select-background": "Immagine di sfondo",
+	"interactivenap-vec-note-image-size": "Dimensioni: $1 × $2",
+	"interactivenap-vec-extra-options": "Opzioni aggiuntive",
+	"interactivenap-vec-submit": "Procedi",
+	"interactivenap-vec-example-group-id": "esempio"
 }

@@ -1,58 +1,78 @@
 {
 	"root": true,
 
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-        "ecmaVersion": 6,
-        "project": "./tsconfig.json"
-    },
-    "settings": {
-        "jsdoc": {
-            "mode": "typescript"
-        }
-    },
+	"parser": "@typescript-eslint/parser",
+	"parserOptions": {
+		"ecmaVersion": 2017,
+		"project": "./tsconfig.json"
+	},
+	"settings": {
+		"jsdoc": {
+			"mode": "typescript"
+		}
+	},
 	"extends": [
-		"wikimedia/client",
+		"wikimedia/client-es6",
 		"wikimedia/mediawiki",
-        "wikimedia/jquery"
+		"wikimedia/jquery"
 	],
-    "plugins": [
-        "deprecation",
-        "@typescript-eslint"
-    ],
+	"plugins": ["deprecation", "@typescript-eslint"],
 	"globals": {
 		"require": "readonly",
 		"module": "readonly"
 	},
 	"rules": {
-        "arrow-parens": [ "error", "as-needed" ],
-        "deprecation/deprecation": "warn",
-        "es-x/no-object-values": "off",
-		"indent": [ "error", 4, {
-            "SwitchCase": 1
-        } ],
-		"max-len": [ "warn", {
-			"code": 129
-        } ],
-        "no-bitwise": "off",
+		"arrow-parens": ["error", "as-needed"],
+		"deprecation/deprecation": "warn",
+		// ResourceLoader allows ES2017 syntax
+		// client-es6 only allows ES2015
+		"es-x/no-array-prototype-includes": "off",
+		"es-x/no-async-functions": "off",
+		"es-x/no-atomics": "off",
+		"es-x/no-exponential-operators": "off",
+		"es-x/no-object-entries": "off",
+		"es-x/no-object-getownpropertydescriptors": "off",
+		"es-x/no-object-values": "off",
+		"es-x/no-shared-array-buffer": "off",
+		"es-x/no-string-prototype-padstart-padend": "off",
+		"es-x/no-trailing-function-commas": "off",
+		"quotes": ["error", "double"],
+		"space-in-parens": ["error", "never"],
+		"indent": [
+			"error",
+			"tab",
+			{
+				"SwitchCase": 1
+			}
+		],
+		"max-len": [
+			"warn",
+			{
+				"code": 129
+			}
+		],
+		"no-bitwise": "off",
 		"no-implicit-globals": "off",
-        "no-multiple-empty-lines": [ "error", {
-            "max": 2
-        } ],
-        "no-underscore-dangle": [
-            "off",
-            "Private/internal/protected methods."
-        ],
-		"operator-linebreak": [ "error", "before" ],
+		"no-multiple-empty-lines": [
+			"error",
+			{
+				"max": 2
+			}
+		],
+		"no-underscore-dangle": ["off", "Private/internal/protected methods."],
+		"operator-linebreak": ["error", "before"],
 		"one-var": "off",
-        "one-var-declaration-per-line": [ "error", "initializations" ],
-        "jsdoc/no-undefined-types": [ "error", {
-            "definedTypes": [
-                "LeafletModule",
-                "DataMaps",
-                "jQuerySVG",
-                "JQuery"
-            ]
-        } ]
+		"one-var-declaration-per-line": ["error", "initializations"],
+		"jsdoc/no-undefined-types": [
+			"error",
+			{
+				"definedTypes": [
+					"LeafletModule",
+					"InteractiveNaps",
+					"jQuerySVG",
+					"JQuery"
+				]
+			}
+		]
 	}
 }

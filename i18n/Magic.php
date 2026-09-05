@@ -1,13 +1,13 @@
 <?php
 /**
- * Internationalisation file for extension DataMaps.
+ * Internationalisation file for extension InteractiveNaps.
  */
 
 $magicWords = [];
 
 $magicWords['en'] = [
-    'displaydatamap'        => [ 1, 'DataMap' ],
-    'datamaplink'           => [ 1, 'MapLink' ],
+    'displayinteractivenap'        => [ 1, 'InteractiveNap' ],
+    'interactivenaplink'           => [ 1, 'MapLink' ],
     // This word should match the namespace's name
-    'displaydatamap_short'  => [ 1, 'Map' ],
+    'displayinteractivenap_short'  => [ 1, 'Map' ],
 ];

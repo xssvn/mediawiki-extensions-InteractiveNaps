@@ -9,7 +9,7 @@ class MapDisplayPanel {
 		this.state = state;
 		this.config = config;
 		this.api = api;
-		this.element = element("section", "ext-datamaps-inaps-editor-panel");
+		this.element = element("section", "ext-interactivenaps-inaps-editor-panel");
 		this.render();
 	}
 
@@ -17,15 +17,15 @@ class MapDisplayPanel {
 		const title = element("h2", null, mw.msg("inaps-editor-map-settings")),
 			page = element(
 				"div",
-				"ext-datamaps-inaps-editor-page",
-				this.config.title,
+				"ext-interactivenaps-inaps-editor-page",
+				this.config.title
 			),
 			image = element("input"),
 			imagePick = button(mw.msg("inaps-editor-file-browse")),
-			imageRow = element("div", "ext-datamaps-inaps-editor-input-row"),
+			imageRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
 			description = element("textarea"),
 			counter = element("small"),
-			preview = element("div", "ext-datamaps-inaps-editor-preview"),
+			preview = element("div", "ext-interactivenaps-inaps-editor-preview"),
 			progress = element("input"),
 			clustering = element("input");
 		this.element.replaceChildren(title, page);
@@ -39,10 +39,10 @@ class MapDisplayPanel {
 		image.placeholder = mw.msg("inaps-editor-file-placeholder");
 		image.addEventListener("change", () => this.setImage(image.value));
 		imagePick.addEventListener("click", () =>
-			uploads.pickFile(this.api, (name) => {
+			uploads.pickFile(this.api, name => {
 				image.value = name;
 				this.setImage(name);
-			}),
+			})
 		);
 		imageRow.append(image, imagePick);
 		description.value = this.state.getMapField("description") || "";
@@ -51,44 +51,44 @@ class MapDisplayPanel {
 			counter.textContent = mw.msg(
 				"inaps-editor-character-count",
 				description.value.length,
-				DESCRIPTION_LIMIT,
+				DESCRIPTION_LIMIT
 			);
 		};
 		updateCounter();
 		description.addEventListener("input", updateCounter);
 		description.addEventListener("change", () =>
-			this.state.setMapField("description", description.value),
+			this.state.setMapField("description", description.value)
 		);
 		const wikitextPreview = new WikitextPreview(this.api, preview);
 		description.addEventListener("input", () =>
-			wikitextPreview.update(description.value),
+			wikitextPreview.update(description.value)
 		);
 		wikitextPreview.update(description.value);
 		progress.type = "checkbox";
 		progress.checked = !!this.state.getMapField("markerProgress");
 		progress.addEventListener("change", () =>
-			this.state.setMapField("markerProgress", progress.checked),
+			this.state.setMapField("markerProgress", progress.checked)
 		);
 		clustering.type = "checkbox";
 		clustering.checked = !!this.state.getMapField("useMarkerClustering");
 		clustering.addEventListener("change", () =>
-			this.state.setMapField("useMarkerClustering", clustering.checked),
+			this.state.setMapField("useMarkerClustering", clustering.checked)
 		);
 		this.element.appendChild(
-			field(mw.msg("inaps-editor-map-image"), imageRow),
+			field(mw.msg("inaps-editor-map-image"), imageRow)
 		);
 		this.element.appendChild(
-			field(mw.msg("inaps-editor-description"), description),
+			field(mw.msg("inaps-editor-description"), description)
 		);
 		this.element.appendChild(counter);
 		this.element.appendChild(
-			field(mw.msg("inaps-editor-preview-label"), preview),
+			field(mw.msg("inaps-editor-preview-label"), preview)
 		);
 		this.element.appendChild(
-			field(mw.msg("inaps-editor-marker-progress"), progress),
+			field(mw.msg("inaps-editor-marker-progress"), progress)
 		);
 		this.element.appendChild(
-			field(mw.msg("inaps-editor-marker-clustering"), clustering),
+			field(mw.msg("inaps-editor-marker-clustering"), clustering)
 		);
 	}
 

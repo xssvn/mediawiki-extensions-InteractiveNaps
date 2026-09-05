@@ -1,14 +1,14 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
-use MediaWiki\Extension\DataMaps\Content\StatusUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\StatusUtils;
 use stdClass;
 
 class LayerIdNoOverlapConstraint extends DataConstraint {
-    private const DECLARATION_OVERLAP_MESSAGE = 'datamap-validate-constraint-layerdecloverlap';
-    private const MARKER_OVERLAP_MESSAGE = 'datamap-validate-constraint-assocgroupoverlap';
-    private const MARKER_NONUNIQUE_MESSAGE = 'datamap-validate-constraint-assocnonuniqoverlap';
+    private const DECLARATION_OVERLAP_MESSAGE = 'interactivenap-validate-constraint-layerdecloverlap';
+    private const MARKER_OVERLAP_MESSAGE = 'interactivenap-validate-constraint-assocgroupoverlap';
+    private const MARKER_NONUNIQUE_MESSAGE = 'interactivenap-validate-constraint-assocnonuniqoverlap';
 
     public function getDependencies(): array {
         return [];

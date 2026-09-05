@@ -1,8 +1,8 @@
 const EditorController = require("./EditorController.js");
 
 function boot() {
-	const config = mw.config.get("wgDataMapsInapsEditor"),
-		root = document.getElementById("ext-datamaps-inaps-editor");
+	const config = mw.config.get("wgInteractiveNapsEditor"),
+		root = document.getElementById("ext-interactivenaps-inaps-editor");
 	if (!config || !config.title || !config.content || !root) {
 		mw.notify(mw.msg("inaps-editor-invalid-config"), { type: "error" });
 		return;

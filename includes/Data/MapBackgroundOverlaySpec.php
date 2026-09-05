@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapColourUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapColourUtils;
 
 // TODO: this is kind of a mess, needs a rewrite
 
@@ -54,7 +54,7 @@ class MapBackgroundOverlaySpec extends DataModel {
     }
 
     public function getFillColour(): ?array {
-        return DataMapColourUtils::decode4( $this->getRawFillColour() );
+        return InteractiveNapColourUtils::decode4( $this->getRawFillColour() );
     }
 
     public function getPolylineThickness(): ?float {
@@ -66,6 +66,6 @@ class MapBackgroundOverlaySpec extends DataModel {
     }
 
     public function getRectStrokeColour(): ?array {
-        return DataMapColourUtils::decode( $this->getRawRectStrokeColour() );
+        return InteractiveNapColourUtils::decode( $this->getRawRectStrokeColour() );
     }
 }

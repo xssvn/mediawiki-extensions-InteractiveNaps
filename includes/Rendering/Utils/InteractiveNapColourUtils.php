@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering\Utils;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering\Utils;
 
-class DataMapColourUtils {
+class InteractiveNapColourUtils {
     public static function decode( /*string|array*/ $input ): ?array {
         if (
             is_array( $input ) && count( $input ) == 3 && is_numeric( $input[0] ) && is_numeric( $input[1] )

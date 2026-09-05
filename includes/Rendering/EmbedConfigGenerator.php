@@ -1,17 +1,17 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
 use InvalidArgumentException;
-use MediaWiki\Extension\DataMaps\Data\CoordinateSystem;
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\Data\MapBackgroundOverlaySpec;
-use MediaWiki\Extension\DataMaps\Data\MapBackgroundSpec;
-use MediaWiki\Extension\DataMaps\Data\MapBackgroundTileSpec;
-use MediaWiki\Extension\DataMaps\Data\MapSettingsSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerGroupSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerLayerSpec;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapColourUtils;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Data\CoordinateSystem;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapBackgroundOverlaySpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapBackgroundSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapBackgroundTileSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapSettingsSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerGroupSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerLayerSpec;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapColourUtils;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Html\Html;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\Language\ILanguageConverter;
@@ -29,7 +29,7 @@ class EmbedConfigGenerator {
 
     public function __construct(
         private readonly Title $title,
-        public readonly DataMapSpec $data,
+        public readonly InteractiveNapSpec $data,
         array $options,
         private readonly ILanguageConverter $languageConverter,
     ) {
@@ -51,7 +51,7 @@ class EmbedConfigGenerator {
         return Html::element(
             'script',
             [
-                'type' => 'application/datamap+json',
+                'type' => 'application/interactivenap+json',
                 'data-purpose' => 'config'
             ],
             FormatJson::encode( $this->makeArray(), false, FormatJson::UTF8_OK )
@@ -90,7 +90,7 @@ class EmbedConfigGenerator {
         }
         // Backdrop colour
         if ( $this->data->getSettings()->getBackdropColour() !== null ) {
-            $out['backdrop'] = DataMapColourUtils::asHex( $this->data->getSettings()->getBackdropColour() );
+            $out['backdrop'] = InteractiveNapColourUtils::asHex( $this->data->getSettings()->getBackdropColour() );
         }
         // Zoom settings
         $zoom = $this->data->getSettings()->getZoomSettings();
@@ -178,7 +178,7 @@ class EmbedConfigGenerator {
     private function getBackgroundConfig( MapBackgroundSpec $spec, int $coordOrder ): array {
         $out = [];
         if ( !$spec->hasTiles() ) {
-            $out['image'] = DataMapFileUtils::getRequiredFile( $spec->getImageName() )->getURL();
+            $out['image'] = InteractiveNapFileUtils::getRequiredFile( $spec->getImageName() )->getURL();
         }
         $name = $spec->getName();
         if ( $name ) {
@@ -226,7 +226,7 @@ class EmbedConfigGenerator {
             $result['name'] = $this->languageConvert( $spec->getName() );
         }
         if ( $spec->getImageName() != null ) {
-            $image = DataMapFileUtils::getRequiredFile( $spec->getImageName() );
+            $image = InteractiveNapFileUtils::getRequiredFile( $spec->getImageName() );
             $result['image'] = $image->getURL();
 
             if ( $spec->wantsImageGapWorkaround() ) {
@@ -244,13 +244,13 @@ class EmbedConfigGenerator {
 
         if ( $spec->supportsDrawProperties() ) {
             if ( $spec->getRawFillColour() !== null ) {
-                $result['colour'] = DataMapColourUtils::asHex( $spec->getFillColour() );
+                $result['colour'] = InteractiveNapColourUtils::asHex( $spec->getFillColour() );
             }
             if ( $spec->getPolylineThickness() !== null ) {
                 $result['thickness'] = $spec->getPolylineThickness();
             }
             if ( $spec->getRawRectStrokeColour() !== null ) {
-                $result['strokeColour'] = DataMapColourUtils::asHex( $spec->getRectStrokeColour() );
+                $result['strokeColour'] = InteractiveNapColourUtils::asHex( $spec->getRectStrokeColour() );
             }
         }
 
@@ -264,7 +264,7 @@ class EmbedConfigGenerator {
     ) {
         $result = [];
 
-        $result['image'] = DataMapFileUtils::getRequiredFile( $spec->getImageName() )->getURL();
+        $result['image'] = InteractiveNapFileUtils::getRequiredFile( $spec->getImageName() )->getURL();
         $result['position'] = CoordinateSystem::normalisePoint( $spec->getPlacementLocation(), $coordOrder );
         $result['aa'] = 1;
         if ( $pixelated ) {
@@ -312,35 +312,35 @@ class EmbedConfigGenerator {
 
         switch ( $spec->getDisplayMode() ) {
             case MarkerGroupSpec::DM_CIRCLE:
-                $out['fillColor'] = DataMapColourUtils::asHex( $spec->getFillColour() );
+                $out['fillColor'] = InteractiveNapColourUtils::asHex( $spec->getFillColour() );
 
                 if ( $spec->getExtraMinZoomSize() != null ) {
                     $out['zoomScaleFactor'] = $spec->getExtraMinZoomSize();
                 }
                 break;
             case MarkerGroupSpec::DM_ICON:
-                $out['markerIcon'] = DataMapFileUtils::getMarkerIconUrl( $spec->getIcon(), $out['size'][0] );
+                $out['markerIcon'] = InteractiveNapFileUtils::getMarkerIconUrl( $spec->getIcon(), $out['size'][0] );
                 break;
             case MarkerGroupSpec::DM_PIN:
-                $out['pinColor'] = DataMapColourUtils::asHex( $spec->getPinColour() );
+                $out['pinColor'] = InteractiveNapColourUtils::asHex( $spec->getPinColour() );
                 if ( $spec->getPinSymbol() !== null ) {
                     $out['pinSymbol'] = $spec->getPinSymbol();
                 }
                 $symbolColour = $spec->getRawPinSymbolColour();
                 if ( $symbolColour !== null ) {
                     $out['pinSymbolColor'] = is_array( $symbolColour )
-                        ? DataMapColourUtils::asHex( DataMapColourUtils::decode( $symbolColour ) )
+                        ? InteractiveNapColourUtils::asHex( InteractiveNapColourUtils::decode( $symbolColour ) )
                         : $symbolColour;
                 }
                 break;
             default:
-                throw new InvalidArgumentException( wfMessage( 'datamap-error-render-unsupported-displaymode',
+                throw new InvalidArgumentException( wfMessage( 'interactivenap-error-render-unsupported-displaymode',
                     $spec->getDisplayMode() ) );
         }
 
         if ( in_array( $spec->getDisplayMode(), [ MarkerGroupSpec::DM_PIN, MarkerGroupSpec::DM_CIRCLE ] ) ) {
             if ( $spec->getRawStrokeColour() != null ) {
-                $out['strokeColor'] = DataMapColourUtils::asHex( $spec->getStrokeColour() );
+                $out['strokeColor'] = InteractiveNapColourUtils::asHex( $spec->getStrokeColour() );
             }
 
             if ( $spec->getStrokeWidth() != MarkerGroupSpec::DEFAULT_VECTOR_STROKE_WIDTH ) {
@@ -349,7 +349,7 @@ class EmbedConfigGenerator {
         }
 
         if ( $spec->getIcon() !== null ) {
-            $out['legendIcon'] = DataMapFileUtils::getFileUrl( $spec->getIcon(), self::LEGEND_ICON_WIDTH );
+            $out['legendIcon'] = InteractiveNapFileUtils::getFileUrl( $spec->getIcon(), self::LEGEND_ICON_WIDTH );
         }
 
         if ( $spec->getSharedRelatedArticle() !== null ) {
@@ -371,7 +371,7 @@ class EmbedConfigGenerator {
         }
 
         if ( $spec->getIconOverride() !== null ) {
-            $out['markerIcon'] = DataMapFileUtils::getMarkerIconUrl( $spec->getIconOverride(),
+            $out['markerIcon'] = InteractiveNapFileUtils::getMarkerIconUrl( $spec->getIconOverride(),
                 MarkerGroupSpec::DEFAULT_ICON_SIZE[0] );
         }
 

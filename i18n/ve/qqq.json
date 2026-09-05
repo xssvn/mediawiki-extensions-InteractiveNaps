@@ -4,7 +4,7 @@
 			"Amire80"
 		]
 	},
-	"datamap-ve-to-load": "Message shown over the map while visual editor's scripts are not loaded yet.",
-	"datamap-ve-workflow-marker-field-x": "{{optional}}",
-	"datamap-ve-workflow-marker-field-y": "{{optional}}"
+	"interactivenap-ve-to-load": "Message shown over the map while visual editor's scripts are not loaded yet.",
+	"interactivenap-ve-workflow-marker-field-x": "{{optional}}",
+	"interactivenap-ve-workflow-marker-field-y": "{{optional}}"
 }

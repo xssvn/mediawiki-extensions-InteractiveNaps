@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Data;
+namespace MediaWiki\Extension\InteractiveNaps\Data;
 
 class MapBackgroundTileSpec extends DataModel {
     protected static string $publicName = 'MapBackgroundTileSpec';

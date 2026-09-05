@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 // Sub-revision constants should be indented below the latest constant.
 // phpcs:disable Generic.WhiteSpace.ScopeIndent

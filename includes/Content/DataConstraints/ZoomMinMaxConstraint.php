@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
-use MediaWiki\Extension\DataMaps\Data\ZoomSettingsSpec;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Data\ZoomSettingsSpec;
 use stdClass;
 
 class ZoomMinMaxConstraint extends DataConstraint {
-    private const MESSAGE = 'datamap-validate-constraint-zoomminmax';
+    private const MESSAGE = 'interactivenap-validate-constraint-zoomminmax';
 
     public function getDependencies(): array {
         return [];

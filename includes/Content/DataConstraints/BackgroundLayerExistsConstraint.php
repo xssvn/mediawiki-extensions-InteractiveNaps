@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
-use MediaWiki\Extension\DataMaps\Content\StatusUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\StatusUtils;
 use stdClass;
 
 class BackgroundLayerExistsConstraint extends DataConstraint {
-    private const MESSAGE = 'datamap-validate-constraint-bglayerexists';
+    private const MESSAGE = 'interactivenap-validate-constraint-bglayerexists';
 
     public function getDependencies(): array {
         return [];

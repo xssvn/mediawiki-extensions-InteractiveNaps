@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps;
+namespace MediaWiki\Extension\InteractiveNaps;
 
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Extension\DataMaps\Content\SchemaRevision;
-use MediaWiki\Extension\DataMaps\Rendering\MarkerProcessor;
+use MediaWiki\Extension\InteractiveNaps\Content\SchemaRevision;
+use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessor;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
@@ -38,22 +38,22 @@ final class HookHandler implements
      */
     public function onParserFirstCallInit( $parser ) {
         $parser->setFunctionHook(
-            'displaydatamap', [ ParserFunctions\EmbedMapFunction::class, 'run' ],
+            'displayinteractivenap', [ ParserFunctions\EmbedMapFunction::class, 'run' ],
             Parser::SFH_NO_HASH | Parser::SFH_OBJECT_ARGS
         );
         if ( $this->config->isTransclusionAliasEnabled() ) {
             $parser->setFunctionHook(
-                'displaydatamap_short', [ ParserFunctions\EmbedMapFunction::class, 'run' ],
+                'displayinteractivenap_short', [ ParserFunctions\EmbedMapFunction::class, 'run' ],
                 Parser::SFH_NO_HASH | Parser::SFH_OBJECT_ARGS
             );
         }
         $parser->setFunctionHook(
-            'datamaplink', [ ParserFunctions\MapLinkFunction::class, 'run' ],
+            'interactivenaplink', [ ParserFunctions\MapLinkFunction::class, 'run' ],
             Parser::SFH_OBJECT_ARGS
         );
         if ( $this->config->isInteractiveNapsEnabled() ) {
             $parser->setHook( 'interactive-map', [
-                InteractiveNaps\InteractiveMapTag::class,
+                Compat\InteractiveMapTag::class,
                 'render'
             ] );
         }
@@ -66,7 +66,7 @@ final class HookHandler implements
      * @return void
      */
     public function onListDefinedTags( &$tags ) {
-        $tags[] = 'datamaps-visualeditor';
+        $tags[] = 'interactivenaps-visualeditor';
     }
 
     /**
@@ -76,7 +76,7 @@ final class HookHandler implements
      * @return void
      */
     public function onChangeTagsListActive( &$tags ) {
-        $tags[] = 'datamaps-visualeditor';
+        $tags[] = 'interactivenaps-visualeditor';
     }
 
     /**
@@ -87,8 +87,8 @@ final class HookHandler implements
      */
     public function onRecentChange_save( $rc ) {
         $request = RequestContext::getMain()->getRequest();
-        if ( $request->getBool( 'isdatamapsve' ) ) {
-            $rc->addTags( 'datamaps-visualeditor' );
+        if ( $request->getBool( 'isinteractivenapsve' ) ) {
+            $rc->addTags( 'interactivenaps-visualeditor' );
         }
     }
 
@@ -103,12 +103,12 @@ final class HookHandler implements
         if ( $this->config->isVisualEditorEnabled() ) {
             $preferences[Constants::PREFERENCE_ENABLE_VE__FUTURE] = [
                 'type' => 'toggle',
-                'label-message' => 'datamap-userpref-enable-ve',
+                'label-message' => 'interactivenap-userpref-enable-ve',
                 'section' => 'editing/editor'
             ];
             $preferences[Constants::PREFERENCE_ENABLE_VE] = [
                 'type' => 'toggle',
-                'label-message' => 'datamap-userpref-enable-ve-beta',
+                'label-message' => 'interactivenap-userpref-enable-ve-beta',
                 'section' => 'editing/editor'
             ];
         }
@@ -116,15 +116,15 @@ final class HookHandler implements
             'type' => $this->config->isLoadMapButtonEnabled()
                 ? 'select'
                 : 'hidden',
-            'label-message' => 'datamap-userpref-load-map',
+            'label-message' => 'interactivenap-userpref-load-map',
             'options-messages' => [
-                'datamap-userpref-load-map-always' => 'always',
-                'datamap-userpref-load-map-auto' => 'auto',
-                'datamap-userpref-load-map-never' => 'never'
+                'interactivenap-userpref-load-map-always' => 'always',
+                'interactivenap-userpref-load-map-auto' => 'auto',
+                'interactivenap-userpref-load-map-never' => 'never'
             ],
             // The following message is generated upstrem:
-            // * prefs-datamaps
-            'section' => 'rendering/datamaps',
+            // * prefs-interactivenaps
+            'section' => 'rendering/interactivenaps',
         ];
     }
 
@@ -151,19 +151,19 @@ final class HookHandler implements
             return false;
         }
 
-        if ( $config->isVisualEditorEnabled() && $title->hasContentModel( CONTENT_MODEL_DATAMAPS ) ) {
+        if ( $config->isVisualEditorEnabled() && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS ) ) {
             return true;
         }
 
         return $config->isInteractiveNapsEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT );
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT );
     }
 
     private function canCreateMapWithGui( Title $title ): bool {
         $isNative = $this->config->isCreateMapEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS );
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS );
         $isInteractiveNaps = $this->config->isInteractiveNapsEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT );
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT );
 
         return ( $isNative || $isInteractiveNaps )
             && $title->getNamespace() === $this->config->getNamespaceId()
@@ -193,16 +193,16 @@ final class HookHandler implements
         // the visual=1 query parameter into the "Edit" link, and add an "Edit source" link right after it.
         if ( self::canCreateMapWithGui( $title ) ) {
             $skinTemplate->getOutput()->addModules( [
-                'ext.datamaps.createMapLazy'
+                'ext.interactivenaps.createMapLazy'
             ] );
         } elseif ( self::canUseVE( $skinTemplate->getAuthority()->getUser(), $title ) ) {
-            $editAction = $title->hasContentModel( CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT )
+            $editAction = $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT )
                 ? 'mapedit'
                 : 'editmap';
             $links['views']['edit']['href'] = $title->getLocalURL( [ 'action' => $editAction ] + $skinTemplate->editUrlOptions() );
             $links['views'] = array_slice( $links['views'], 0, 2, true ) + [
                 'editsource' => [
-                    'text' => wfMessage( 'datamap-ve-edit-source-action' )->text(),
+                    'text' => wfMessage( 'interactivenap-ve-edit-source-action' )->text(),
                     'href' => $title->getLocalURL( $skinTemplate->editUrlOptions() )
                 ]
             ] + array_slice( $links['views'], 2, null, true );
@@ -221,14 +221,14 @@ final class HookHandler implements
     public function onRevisionDataUpdates( $title, $renderedRevision, &$updates ) {
         if ( $this->config->shouldLinksUpdatesUseMarkers()
             && $title->getNamespace() === $this->config->getNamespaceId()
-            && $title->hasContentModel( CONTENT_MODEL_DATAMAPS ) ) {
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS ) ) {
             foreach ( $updates as &$updater ) {
                 if ( $updater instanceof \MediaWiki\Deferred\LinksUpdate\LinksUpdate ) {
                     $parserOutput = $updater->getParserOutput();
                     $revision = $renderedRevision->getRevision();
                     $content = $revision->getContent( SlotRecord::MAIN, RevisionRecord::FOR_PUBLIC, null );
                     // Cast content to a data model
-                    $dataMap = $content->asModel();
+                    $interactiveNap = $content->asModel();
                     // Prepare a parser
                     $parser = MediaWikiServices::getInstance()->getParser();
                     $parserOptions = \ParserOptions::newFromAnon();
@@ -241,7 +241,7 @@ final class HookHandler implements
                     $budget = $this->config->getLinksUpdateBudget();
                     $startTime = microtime( true );
 
-                    $dataMap->iterateRawMarkerMap( static function ( string $_, array $rawCollection )
+                    $interactiveNap->iterateRawMarkerMap( static function ( string $_, array $rawCollection )
                         use ( &$parser, &$title, &$parserOptions, &$marker, &$budget, &$startTime ) {
                         // Parse labels and descriptions of each marker, and drop the text. We only care about the metadata here.
                         foreach ( $rawCollection as &$rawMarker ) {

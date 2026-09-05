@@ -1,10 +1,10 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
 use FormlessAction;
-use MediaWiki\Extension\DataMaps\Constants;
-use MediaWiki\Extension\DataMaps\HookHandler;
-use MediaWiki\Extension\DataMaps\Rendering\EmbedRenderOptions;
+use MediaWiki\Extension\InteractiveNaps\Constants;
+use MediaWiki\Extension\InteractiveNaps\HookHandler;
+use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOptions;
@@ -54,10 +54,10 @@ class EditMapAction extends FormlessAction {
             // Add an extra message if the page is a mix-in - these cannot be edited in the visual editor at the moment
             $pageProps = MediaWikiServices::getInstance()->getPageProps();
             if ( count( $pageProps->getProperties( $article->getTitle(), Constants::PAGEPROP_IS_MIXIN ) ) > 0 ) {
-                $out->addWikiMsg( 'datamap-ve-cannot-edit-mixins' );
+                $out->addWikiMsg( 'interactivenap-ve-cannot-edit-mixins' );
             }
 
-            $out->addWikiMsg( 'datamap-ve-needs-fallback-to-source', $this->getArticle()->getTitle()->getFullURL( [
+            $out->addWikiMsg( 'interactivenap-ve-needs-fallback-to-source', $this->getArticle()->getTitle()->getFullURL( [
                 'action' => 'edit'
             ] ) );
             return;
@@ -72,15 +72,15 @@ class EditMapAction extends FormlessAction {
         }
 
         // Fetch the content object
-        /** @var DataMapContent */
+        /** @var InteractiveNapContent */
         $content = $article->fetchRevisionRecord()->getContent( SlotRecord::MAIN, RevisionRecord::FOR_THIS_USER,
             $this->getAuthority() );
 
         // Run validation as the visual editor cannot handle source-level errors
         $status = $content->getValidationStatus();
         if ( !$status->isOk() ) {
-            $out->addWikiMsg( 'datamap-ve-cannot-edit-validation-errors', $status->getMessage( false, false ) );
-            $out->addWikiMsg( 'datamap-ve-needs-fallback-to-source', $this->getArticle()->getTitle()->getFullURL( [
+            $out->addWikiMsg( 'interactivenap-ve-cannot-edit-validation-errors', $status->getMessage( false, false ) );
+            $out->addWikiMsg( 'interactivenap-ve-needs-fallback-to-source', $this->getArticle()->getTitle()->getFullURL( [
                 'action' => 'edit'
             ] ) );
             return;
@@ -93,9 +93,9 @@ class EditMapAction extends FormlessAction {
         // Render a placeholder message for the editor
         $out->addHTML( Html::rawElement( 'div',
             [
-                'class' => 'ext-datamaps-ve-load-placeholder'
+                'class' => 'ext-interactivenaps-ve-load-placeholder'
             ],
-            Html::element( 'p', [], $this->msg( 'datamap-ve-to-load' ) )
+            Html::element( 'p', [], $this->msg( 'interactivenap-ve-to-load' ) )
             . ( new ProgressBarWidget( [ 'progress' => false ] ) )->toString()
         ) );
 
@@ -118,7 +118,7 @@ class EditMapAction extends FormlessAction {
 
         // Inject the JavaScript module
         $out->addModules( [
-            'ext.datamaps.ve'
+            'ext.interactivenaps.ve'
         ] );
     }
 }

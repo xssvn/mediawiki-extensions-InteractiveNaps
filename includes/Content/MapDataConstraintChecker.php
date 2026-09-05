@@ -1,16 +1,16 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content;
+namespace MediaWiki\Extension\InteractiveNaps\Content;
 
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\AssociationStringGroupExistsConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\BackgroundLayerExistsConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\CollectibleDependentPropertiesConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\DataConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\DeprecationConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\LayerIdNoOverlapConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\MarkerUidNoOverlapConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\RequiredFilesConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\SearchDependentPropertiesConstraint;
-use MediaWiki\Extension\DataMaps\Content\DataConstraints\ZoomMinMaxConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\AssociationStringGroupExistsConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\BackgroundLayerExistsConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\CollectibleDependentPropertiesConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\DataConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\DeprecationConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\LayerIdNoOverlapConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\MarkerUidNoOverlapConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\RequiredFilesConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\SearchDependentPropertiesConstraint;
+use MediaWiki\Extension\InteractiveNaps\Content\DataConstraints\ZoomMinMaxConstraint;
 use MediaWiki\Status\Status;
 use stdClass;
 

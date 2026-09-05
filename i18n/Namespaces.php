@@ -1,6 +1,6 @@
 <?php
 /**
- * Internationalisation file for extension DataMaps.
+ * Internationalisation file for extension InteractiveNaps.
  */
 
 $namespaceNames = [];

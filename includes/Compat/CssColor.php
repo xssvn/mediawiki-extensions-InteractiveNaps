@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 final class CssColor {
     private const NAMED = [

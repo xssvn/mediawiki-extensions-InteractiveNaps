@@ -1,6 +1,6 @@
 {
 	"@metadata": {
-		"authors": ["DataMaps contributors"]
+		"authors": ["InteractiveNaps contributors"]
 	},
 	"inaps-editor-map-settings": "Heading for general map settings.",
 	"inaps-editor-map-image": "Label for the background map image file name.",

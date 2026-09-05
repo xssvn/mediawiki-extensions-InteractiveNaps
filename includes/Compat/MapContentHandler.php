@@ -1,18 +1,18 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\InteractiveNaps;
+namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use MediaWiki\Content\Content;
 use MediaWiki\Content\JsonContentHandler;
 use MediaWiki\Content\Renderer\ContentParseParams;
 use MediaWiki\Content\ValidationParams;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Title\Title;
 
 class MapContentHandler extends JsonContentHandler
 {
-	public function __construct($modelId = CONTENT_MODEL_DATAMAPS_FANDOM_COMPAT)
+	public function __construct($modelId = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT)
 	{
 		parent::__construct($modelId);
 	}

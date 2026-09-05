@@ -1,11 +1,11 @@
 {
-	"name": "DataMaps",
+	"name": "InteractiveNaps",
 	"private": true,
 	"scripts": {
 		"test": "npm run lint:js && npm run lint:styles",
 		"lint:js": "eslint --cache --max-warnings 0 .",
 		"lint:styles": "stylelint --cache \"**/*.{less,css}\"",
-		"schema": "ts-json-schema-generator --path \"schemas/src/**/*.ts\" --strict-tuples --type DataMap -o schemas/generated.json"
+		"schema": "ts-json-schema-generator --path \"schemas/src/**/*.ts\" --strict-tuples --type InteractiveNap -o schemas/generated.json"
 	},
 	"devDependencies": {
 		"@types/oojs-ui": "^0.46.0",

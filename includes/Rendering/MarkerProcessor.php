@@ -1,13 +1,13 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
 use MapCacheLRU;
-use MediaWiki\Extension\DataMaps\Data\DataMapSpec;
-use MediaWiki\Extension\DataMaps\Data\MapSettingsSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerGroupSpec;
-use MediaWiki\Extension\DataMaps\Data\MarkerSpec;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\Rendering\Utils\DataMapFileUtils;
+use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MapSettingsSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerGroupSpec;
+use MediaWiki\Extension\InteractiveNaps\Data\MarkerSpec;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Language\ILanguageConverter;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOptions;
@@ -30,11 +30,11 @@ class MarkerProcessor {
         private readonly ExtensionConfig $config,
         private readonly ?MapCacheLRU $localParserCache,
         private readonly Title $title,
-        private readonly DataMapSpec $dataMap,
+        private readonly InteractiveNapSpec $interactiveNap,
         private readonly ?array $filter,
         private readonly ILanguageConverter $languageConverter,
     ) {
-        $this->isSearchEnabled = $this->dataMap->getSettings()->getSearchMode() !== MapSettingsSpec::SM_NONE;
+        $this->isSearchEnabled = $this->interactiveNap->getSettings()->getSearchMode() !== MapSettingsSpec::SM_NONE;
     }
 
     public function processAll(): array {
@@ -44,7 +44,7 @@ class MarkerProcessor {
         // creating thousands of small, very short-lived (only one at a time) objects
         $marker = new MarkerSpec( new \stdclass() );
 
-        $this->dataMap->iterateRawMarkerMap( function ( string $layers, array $rawCollection ) use ( &$results, &$marker ) {
+        $this->interactiveNap->iterateRawMarkerMap( function ( string $layers, array $rawCollection ) use ( &$results, &$marker ) {
             // If filters were specified, check if there is any overlap between the filters list and skip the marker set
             if ( $this->filter !== null && empty( array_intersect( $this->filter, explode( ' ', $layers ) ) ) ) {
                 return;
@@ -102,13 +102,13 @@ class MarkerProcessor {
         // Icon override
         if ( $marker->getCustomIcon() !== null ) {
             // TODO: needs to be group aware so size can be chosen properly
-            $slots['icon'] = DataMapFileUtils::getMarkerIconUrl( $marker->getCustomIcon(),
+            $slots['icon'] = InteractiveNapFileUtils::getMarkerIconUrl( $marker->getCustomIcon(),
                 MarkerGroupSpec::DEFAULT_ICON_SIZE[ 0 ] );
         }
 
         // Popup image thumbnail link
         if ( $marker->getPopupImage() != null ) {
-            $thumb = DataMapFileUtils::transformScaledImage( $marker->getPopupImage(), [
+            $thumb = InteractiveNapFileUtils::transformScaledImage( $marker->getPopupImage(), [
                 'width' => self::POPUP_IMAGE_WIDTH,
                 'height' => self::POPUP_IMAGE_HEIGHT_MAX,
             ] );

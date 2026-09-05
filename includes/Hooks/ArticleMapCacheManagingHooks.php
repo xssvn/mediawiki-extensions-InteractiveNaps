@@ -1,8 +1,8 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Hooks;
+namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
-use MediaWiki\Extension\DataMaps\API\ApiQueryDataMapEndpoint;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\API\ApiQueryInteractiveNapEndpoint;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use ObjectCache;
 use WikiPage;
 
@@ -32,7 +32,7 @@ final class ArticleMapCacheManagingHooks implements
         }
 
         $cache = ObjectCache::getInstance( $this->config->getApiCacheType() );
-        $cacheKey = ApiQueryDataMapEndpoint::makeKey( $title, $revision->getId() );
+        $cacheKey = ApiQueryInteractiveNapEndpoint::makeKey( $title, $revision->getId() );
         $cache->delete( $cacheKey );
     }
 }

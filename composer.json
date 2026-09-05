@@ -1,11 +1,11 @@
 {
-	"name": "mediawiki/datamaps",
+	"name": "mediawiki/interactivenaps",
 	"description": "Allows embedding of interactive maps into wiki pages.",
 	"type": "mediawiki-extension",
 	"keywords": [
 		"MediaWiki"
 	],
-	"homepage": "https://github.com/alex4401/mediawiki-extensions-DataMaps",
+	"homepage": "https://github.com/alex4401/mediawiki-extensions-InteractiveNaps",
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{

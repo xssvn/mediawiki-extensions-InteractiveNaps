@@ -1,12 +1,12 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Content\DataConstraints;
+namespace MediaWiki\Extension\InteractiveNaps\Content\DataConstraints;
 
-use MediaWiki\Extension\DataMaps\Content\MapVersionInfo;
-use MediaWiki\Extension\DataMaps\Content\StatusUtils;
+use MediaWiki\Extension\InteractiveNaps\Content\MapVersionInfo;
+use MediaWiki\Extension\InteractiveNaps\Content\StatusUtils;
 use stdClass;
 
 class CollectibleDependentPropertiesConstraint extends DataConstraint {
-    private const MESSAGE = 'datamap-validate-constraint-notcollectible';
+    private const MESSAGE = 'interactivenap-validate-constraint-notcollectible';
 
     public function getDependencies(): array {
         return [];

@@ -1,10 +1,10 @@
 <?php
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Extension\DataMaps\Content\SchemaProvider;
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
-use MediaWiki\Extension\DataMaps\InteractiveNaps\MapConverter;
-use MediaWiki\Extension\DataMaps\Rendering\MarkerProcessorFactory;
+use MediaWiki\Extension\InteractiveNaps\Content\SchemaProvider;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\Compat\MapConverter;
+use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessorFactory;
 use MediaWiki\MediaWikiServices;
 
 return [

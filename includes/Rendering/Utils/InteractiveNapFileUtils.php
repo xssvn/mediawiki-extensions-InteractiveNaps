@@ -1,5 +1,5 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Rendering\Utils;
+namespace MediaWiki\Extension\InteractiveNaps\Rendering\Utils;
 
 use File;
 use InvalidArgumentException;
@@ -8,7 +8,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOutput;
 use ThumbnailImage;
 
-class DataMapFileUtils {
+class InteractiveNapFileUtils {
     public const SCALING_THRESHOLD = 64;
 
     protected static function cleanName( string $title ): string {

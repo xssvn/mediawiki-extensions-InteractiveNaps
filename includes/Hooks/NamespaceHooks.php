@@ -1,7 +1,7 @@
 <?php
-namespace MediaWiki\Extension\DataMaps\Hooks;
+namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
-use MediaWiki\Extension\DataMaps\ExtensionConfig;
+use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
 
@@ -25,7 +25,7 @@ final class NamespaceHooks implements
             $namespaces[NS_MAP_TALK] = 'Map_talk';
         }
 
-        // If our default namespace ID is used (because some earlier wiki.gg DataMaps deployments had to define their own
+        // If our default namespace ID is used (because some earlier wiki.gg InteractiveNaps deployments had to define their own
         // namespace as we didn't manage any back then) set the robot policy to disallow indexing if it hasn't been specified by
         // local sysadmins.
         //

@@ -5,20 +5,20 @@ class AddMarkerTool {
 		this.state = state;
 		this.onCreated = onCreated;
 		this.active = false;
-		this.onKeyDown = (event) => {
+		this.onKeyDown = event => {
 			if (event.key === "Escape") {
 				this.toggle(false);
 			}
 		};
 		button.addEventListener("click", () => this.toggle());
-		preview.onPlace = (latlng) => this.place(latlng);
+		preview.onPlace = latlng => this.place(latlng);
 	}
 
 	toggle(active) {
 		this.active = active === undefined ? !this.active : active;
 		this.button.classList.toggle(
-			"ext-datamaps-inaps-editor-active",
-			this.active,
+			"ext-interactivenaps-inaps-editor-active",
+			this.active
 		);
 		this.preview.setPlacementMode(this.active);
 		if (this.active) {
@@ -34,8 +34,8 @@ class AddMarkerTool {
 			return;
 		}
 		const id = this.state.addMarker(
-			categories[0].id,
-			this.preview.toDocumentPosition(latlng),
+			categories[ 0 ].id,
+			this.preview.toDocumentPosition(latlng)
 		);
 		this.toggle(false);
 		this.onCreated(id);

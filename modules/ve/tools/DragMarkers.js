@@ -1,7 +1,7 @@
 module.exports = {
 	bind(marker, onDragEnd) {
-		marker.on("dragend", (event) => {
+		marker.on("dragend", event => {
 			onDragEnd(event.target.getLatLng());
 		});
-	},
+	}
 };

@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
- namespace MediaWiki\Extension\DataMaps\Content\JsonSchemaEx;
+ namespace MediaWiki\Extension\InteractiveNaps\Content\JsonSchemaEx;
 
 use JsonSchema\Constraints\UndefinedConstraint;
 use JsonSchema\Entity\JsonPointer;

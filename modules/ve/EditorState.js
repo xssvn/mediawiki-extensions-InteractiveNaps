@@ -7,8 +7,8 @@ function clone(value) {
 }
 
 function nextId(items) {
-	const ids = items.map((item) =>
-		/^\d+$/.test(String(item.id)) ? Number(item.id) : 0,
+	const ids = items.map(item =>
+		/^\d+$/.test(String(item.id)) ? Number(item.id) : 0
 	);
 	return String(Math.max(0, ...ids) + 1);
 }
@@ -29,7 +29,7 @@ class EditorState {
 	}
 
 	getMapField(key) {
-		return this.document[key];
+		return this.document[ key ];
 	}
 
 	getCategories() {
@@ -47,12 +47,12 @@ class EditorState {
 	onChange(listener) {
 		this.listeners.push(listener);
 		return () => {
-			this.listeners = this.listeners.filter((item) => item !== listener);
+			this.listeners = this.listeners.filter(item => item !== listener);
 		};
 	}
 
 	emit(change) {
-		this.listeners.forEach((listener) => listener(change, this.document));
+		this.listeners.forEach(listener => listener(change, this.document));
 	}
 
 	commit(change, mutate) {
@@ -70,8 +70,8 @@ class EditorState {
 	}
 
 	setMapField(key, value) {
-		this.commit({ type: "map", key }, (document) => {
-			document[key] = value;
+		this.commit({ type: "map", key }, document => {
+			document[ key ] = value;
 		});
 	}
 
@@ -80,28 +80,28 @@ class EditorState {
 			id: nextId(this.document.categories),
 			listId: this.document.categories.length + 1,
 			name: mw.msg("inaps-editor-new-category"),
-			color: "#3366cc",
+			color: "#3366cc"
 		};
-		this.commit({ type: "category-add", id: category.id }, (document) => {
+		this.commit({ type: "category-add", id: category.id }, document => {
 			document.categories.push(category);
 		});
 		return category.id;
 	}
 
 	updateCategory(id, patch) {
-		this.commit({ type: "category-update", id }, (document) => {
+		this.commit({ type: "category-update", id }, document => {
 			Object.assign(
 				document.categories.find(
-					(category) => String(category.id) === String(id),
+					category => String(category.id) === String(id)
 				),
-				patch,
+				patch
 			);
 		});
 	}
 
 	moveCategory(id, offset) {
 		const index = this.document.categories.findIndex(
-			(category) => String(category.id) === String(id),
+			category => String(category.id) === String(id)
 		);
 		if (index >= 0) {
 			this.reorderCategory(id, index + offset);
@@ -110,17 +110,17 @@ class EditorState {
 
 	reorderCategory(id, targetIndex) {
 		const index = this.document.categories.findIndex(
-			(category) => String(category.id) === String(id),
+			category => String(category.id) === String(id)
 		);
 		if (index < 0 || targetIndex === index) {
 			return;
 		}
-		this.commit({ type: "category-order", id }, (document) => {
-			const category = document.categories.splice(index, 1)[0];
+		this.commit({ type: "category-order", id }, document => {
+			const category = document.categories.splice(index, 1)[ 0 ];
 			document.categories.splice(
 				Math.max(0, Math.min(targetIndex, document.categories.length)),
 				0,
-				category,
+				category
 			);
 			document.categories.forEach((item, itemIndex) => {
 				item.listId = itemIndex + 1;
@@ -129,12 +129,12 @@ class EditorState {
 	}
 
 	removeCategory(id) {
-		this.commit({ type: "category-delete", id }, (document) => {
+		this.commit({ type: "category-delete", id }, document => {
 			document.categories = document.categories.filter(
-				(category) => String(category.id) !== String(id),
+				category => String(category.id) !== String(id)
 			);
 			document.markers = document.markers.filter(
-				(marker) => String(marker.categoryId) !== String(id),
+				marker => String(marker.categoryId) !== String(id)
 			);
 			document.categories.forEach((category, index) => {
 				category.listId = index + 1;
@@ -149,43 +149,43 @@ class EditorState {
 			popup: {
 				title: mw.msg("inaps-editor-new-marker"),
 				description: "",
-				link: { url: "", label: "" },
+				link: { url: "", label: "" }
 			},
-			id: nextId(this.document.markers),
+			id: nextId(this.document.markers)
 		};
-		this.commit({ type: "marker-add", id: marker.id }, (document) => {
+		this.commit({ type: "marker-add", id: marker.id }, document => {
 			document.markers.push(marker);
 		});
 		return marker.id;
 	}
 
 	updateMarker(id, patch) {
-		this.commit({ type: "marker-update", id }, (document) => {
+		this.commit({ type: "marker-update", id }, document => {
 			const marker = document.markers.find(
-				(item) => String(item.id) === String(id),
+				item => String(item.id) === String(id)
 			);
-			Object.keys(patch).forEach((key) => {
+			Object.keys(patch).forEach(key => {
 				if (key === "popup") {
 					marker.popup = Object.assign({}, marker.popup, patch.popup);
 				} else {
-					marker[key] = patch[key];
+					marker[ key ] = patch[ key ];
 				}
 			});
 		});
 	}
 
 	moveMarker(id, position) {
-		this.commit({ type: "marker-move", id }, (document) => {
+		this.commit({ type: "marker-move", id }, document => {
 			document.markers.find(
-				(marker) => String(marker.id) === String(id),
+				marker => String(marker.id) === String(id)
 			).position = position;
 		});
 	}
 
 	removeMarker(id) {
-		this.commit({ type: "marker-delete", id }, (document) => {
+		this.commit({ type: "marker-delete", id }, document => {
 			document.markers = document.markers.filter(
-				(marker) => String(marker.id) !== String(id),
+				marker => String(marker.id) !== String(id)
 			);
 		});
 	}
