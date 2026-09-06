@@ -2,14 +2,25 @@
 const CssColor = require("./CssColor.js");
 
 function isEmpty(value) {
-	return value === null || value === undefined || value === false || value === "" || value === 0 || value === "0"
-		|| (Array.isArray(value) && value.length === 0)
-		|| (typeof value === "object" && Object.keys(value).length === 0);
+	return (
+		value === null ||
+		value === undefined ||
+		value === false ||
+		value === "" ||
+		value === 0 ||
+		value === "0" ||
+		(Array.isArray(value) && value.length === 0) ||
+		(typeof value === "object" && Object.keys(value).length === 0)
+	);
 }
 
 function isNumeric(value) {
-	return (typeof value === "number" && isFinite(value))
-		|| (typeof value === "string" && value.trim() !== "" && !isNaN(Number(value)));
+	return (
+		(typeof value === "number" && isFinite(value)) ||
+		(typeof value === "string" &&
+			value.trim() !== "" &&
+			!isNaN(Number(value)))
+	);
 }
 
 // same as sprintf( '%.14g' ) in php
@@ -38,7 +49,10 @@ function base64UrlEncode(value) {
 	for (const byte of bytes) {
 		binary += String.fromCharCode(byte);
 	}
-	return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+	return btoa(binary)
+		.replace(/\+/g, "-")
+		.replace(/\//g, "_")
+		.replace(/=+$/, "");
 }
 
 function categoryKey(id) {
@@ -54,7 +68,7 @@ function buildGroup(category, markerProgress) {
 	const color = CssColor.normalize(category.color);
 	const group = {
 		name: category.name,
-		size: 30
+		size: 100,
 	};
 	if (!isEmpty(category.icon)) {
 		group.icon = cleanFileName(category.icon);
@@ -76,28 +90,28 @@ function convert(fandomData) {
 	const order = fandomData.coordinateOrder ?? "xy";
 	let bounds = fandomData.mapBounds;
 	if ((fandomData.origin ?? "bottom-left") === "bottom-left") {
-		bounds = [ bounds[ 1 ], bounds[ 0 ] ];
+		bounds = [bounds[1], bounds[0]];
 	}
 
 	const data = {
 		crs: {
 			order,
-			topLeft: bounds[ 0 ],
-			bottomRight: bounds[ 1 ]
+			topLeft: bounds[0],
+			bottomRight: bounds[1],
 		},
 		background: cleanFileName(fandomData.mapImage),
 		groups: {},
 		categories: {},
 		markers: {},
 		settings: {
-			enableMarkerClustering: fandomData.useMarkerClustering ?? false
-		}
+			enableMarkerClustering: fandomData.useMarkerClustering ?? false,
+		},
 	};
 
 	const categories = (fandomData.categories ?? []).map((category, index) => ({
 		data: category,
 		index,
-		order: category.listId ?? index
+		order: category.listId ?? index,
 	}));
 	categories.sort((a, b) => a.order - b.order || a.index - b.index);
 
@@ -105,25 +119,29 @@ function convert(fandomData) {
 	for (const item of categories) {
 		const category = item.data;
 		const key = categoryKey(category.id);
-		categoryMap[ idKey(category.id) ] = key;
-		data.groups[ key ] = buildGroup(category, fandomData.markerProgress ?? false);
-		data.markers[ key ] = [];
+		categoryMap[idKey(category.id)] = key;
+		data.groups[key] = buildGroup(
+			category,
+			fandomData.markerProgress ?? false,
+		);
+		data.markers[key] = [];
 	}
 
 	for (const marker of fandomData.markers ?? []) {
-		const key = categoryMap[ idKey(marker.categoryId) ];
+		const key = categoryMap[idKey(marker.categoryId)];
 		const position = marker.position;
 		const converted = {
 			id: marker.id,
-			x: order === "xy" ? position[ 0 ] : position[ 1 ],
-			y: order === "xy" ? position[ 1 ] : position[ 0 ],
-			name: marker.popup.title
+			x: order === "xy" ? position[0] : position[1],
+			y: order === "xy" ? position[1] : position[0],
+			name: marker.popup.title,
 		};
 		if (!isEmpty(marker.popup.description)) {
 			converted.description = marker.popup.description;
 		}
 		if (!isEmpty(marker.popup.link?.url)) {
-			converted.article = marker.popup.link.url + "|" + marker.popup.link.label;
+			converted.article =
+				marker.popup.link.url + "|" + marker.popup.link.label;
 		}
 		if (!isEmpty(marker.popup.image)) {
 			converted.image = cleanFileName(marker.popup.image);
@@ -131,7 +149,7 @@ function convert(fandomData) {
 		if (!isEmpty(marker.icon)) {
 			converted.icon = cleanFileName(marker.icon);
 		}
-		data.markers[ key ].push(converted);
+		data.markers[key].push(converted);
 	}
 
 	return data;
