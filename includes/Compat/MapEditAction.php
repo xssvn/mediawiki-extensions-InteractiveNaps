@@ -37,7 +37,7 @@ class MapEditAction extends FormlessAction
 
 		$out->setRobotPolicy('noindex,nofollow');
 		$out->disableClientCache();
-		$out->setPageTitle(wfMessage('editing', $title->getPrefixedText()));
+		$out->setPageTitle(wfMessage('editing', $title->getPrefixedText())->text());
 		$out->setRevisionId($req->getInt('oldid', $article->getRevIdFetched()));
 
 		$permManager = MediaWikiServices::getInstance()->getPermissionManager();
