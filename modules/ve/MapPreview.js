@@ -55,6 +55,9 @@ class MapPreview {
 		this.markers = {};
 		this.fileCache = new Map();
 		this.order = state.getMapField("coordinateOrder") || "xy";
+		this.selectedId = null;
+		this.editorForm = null;
+		this.placing = false;
 		this.gen = 0;
 		this.renderAll().catch(error => {
 			this.element.textContent = mw.msg(
@@ -210,11 +213,18 @@ class MapPreview {
 			}
 			this.map.setStatusOverlay(null);
 			this.getLeaflet().on("click", event => {
-				if (this.onPlace) {
+				if (this.placing && this.onPlace) {
 					this.onPlace(event.latlng);
+					return;
+				}
+				if (this.selectedId) {
+					this.onSelect(null);
 				}
 			});
 			this.addAllMarkers(spec);
+			if (this.selectedId && this.editorForm) {
+				this.showMarkerEditor(this.selectedId, this.editorForm);
+			}
 		});
 	}
 
@@ -316,6 +326,9 @@ class MapPreview {
 		}
 		leafletMarker.on("click", event => {
 			Util.getLeaflet().DomEvent.stopPropagation(event);
+			if (this.placing) {
+				return;
+			}
 			this.onSelect(id);
 		});
 		DragMarkers.bind(leafletMarker, latlng => {
@@ -446,6 +459,9 @@ class MapPreview {
 		) {
 			this.removeMarkerById(id);
 			this.addMarkerById(id);
+			if (this.selectedId === String(id) && this.editorForm) {
+				this.showMarkerEditor(id, this.editorForm);
+			}
 			return;
 		}
 		const point = this.toXy(docMarker.position);
@@ -566,10 +582,59 @@ class MapPreview {
 	}
 
 	setPlacementMode(active) {
+		this.placing = !!active;
 		this.element.classList.toggle(
 			"ext-interactivenaps-inaps-editor-placing",
-			active
+			this.placing
 		);
+		if (this.placing) {
+			this.clearSelection();
+		}
+	}
+
+	clearSelection() {
+		this.setSelected(null);
+		if (this.editorForm) {
+			this.editorForm.remove();
+			this.editorForm = null;
+		}
+	}
+
+	setSelected(id) {
+		if (this.selectedId) {
+			this.markSelected(this.selectedId, false);
+		}
+		this.selectedId = id ? String(id) : null;
+		if (this.selectedId) {
+			this.markSelected(this.selectedId, true);
+		}
+	}
+
+	markSelected(id, on) {
+		const marker = this.markers[ String(id) ];
+		if (!marker) {
+			return;
+		}
+		if (marker.setZIndexOffset) {
+			marker.setZIndexOffset(on ? 1007 : 0);
+		}
+		const node = marker.getElement && marker.getElement();
+		if (node) {
+			node.classList.toggle(
+				"ext-interactivenaps-inaps-editor-selected",
+				on
+			);
+		}
+	}
+
+	showMarkerEditor(id, formEl) {
+		if (!this.markers[ String(id) ]) {
+			return;
+		}
+		this.setSelected(id);
+		this.editorForm = formEl;
+		formEl.classList.add("ext-interactivenaps-inaps-editor-dock");
+		this.element.appendChild(formEl);
 	}
 }
 

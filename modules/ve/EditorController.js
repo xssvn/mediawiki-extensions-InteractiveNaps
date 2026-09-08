@@ -41,73 +41,75 @@ class EditorController {
 		this.undoButton.addEventListener("click", () => this.state.undo());
 		this.redoButton.addEventListener("click", () => this.state.redo());
 		this.saveButton.addEventListener("click", () => this.openSaveDialog());
+		this.hint = element("div", "ext-interactivenaps-inaps-editor-hint");
 		toolbar.append(
 			this.undoButton,
 			this.redoButton,
 			this.addMarkerButton,
-			this.makeMenu(),
 			this.status,
 			this.saveButton
 		);
 		this.root.classList.add("ext-interactivenaps-inaps-editor");
-		this.root.replaceChildren(toolbar, body);
+		this.root.replaceChildren(toolbar, this.hint, body);
 		body.append(sidebar, mapElement);
+		this.markerPanel = new MarkerEditPopup(this.state, this.api);
 		this.preview = new MapPreview(mapElement, this.state, this.api, id =>
-			this.markerPanel.select(id)
+			this.onMarkerSelect(id)
 		);
 		this.mapPanel = new MapDisplayPanel(this.state, this.config, this.api);
 		this.categoriesPanel = new CategoriesPanel(this.state, this.api);
-		this.markerPanel = new MarkerEditPopup(this.state, this.api);
-		sidebar.append(
-			this.mapPanel.element,
-			this.categoriesPanel.element,
-			this.markerPanel.element
-		);
+		sidebar.append(this.mapPanel.element, this.categoriesPanel.element);
 		this.addMarkerTool = new AddMarkerTool(
 			this.addMarkerButton,
 			this.preview,
 			this.state,
-			id => this.markerPanel.select(id)
+			id => this.onMarkerSelect(id),
+			active => this.updateHint(active)
 		);
 		this.state.onChange(change => this.onChange(change));
+		this.onKeyDown = event => this.handleKey(event);
+		document.addEventListener("keydown", this.onKeyDown);
 		this.updateToolbar();
+		this.updateHint(false);
 		window.addEventListener("beforeunload", this.beforeUnload);
 	}
 
-	makeMenu() {
-		const menu = element("details", "ext-interactivenaps-inaps-editor-menu"),
-			summary = element("summary", null, "⋮"),
-			list = element("div");
-		[
-			[
-				mw.msg("inaps-editor-edit-source"),
-				mw.util.getUrl(this.config.title, { action: "edit" })
-			],
-			[
-				mw.msg("inaps-editor-history"),
-				mw.util.getUrl(this.config.title, { action: "history" })
-			],
-			[
-				mw.msg("inaps-editor-move"),
-				this.config.actions && this.config.actions.move
-			],
-			[
-				mw.msg("inaps-editor-protect"),
-				this.config.actions && this.config.actions.protect
-			],
-			[
-				mw.msg("inaps-editor-delete"),
-				this.config.actions && this.config.actions.delete
-			]
-		].forEach(item => {
-			if (item[ 1 ]) {
-				const link = element("a", null, item[ 0 ]);
-				link.href = item[ 1 ];
-				list.appendChild(link);
+	onMarkerSelect(id) {
+		this.markerPanel.select(id);
+		if (id) {
+			this.preview.showMarkerEditor(id, this.markerPanel.element);
+			if (this.markerPanel.titleInput) {
+				this.markerPanel.titleInput.focus();
+				this.markerPanel.titleInput.select();
 			}
-		});
-		menu.append(summary, list);
-		return menu;
+		} else {
+			this.preview.clearSelection();
+		}
+	}
+
+	handleKey(event) {
+		const typing
+			= event.target
+			&& (event.target.matches("input, textarea, select")
+				|| event.target.isContentEditable);
+		if ((event.ctrlKey || event.metaKey) && event.key === "s") {
+			event.preventDefault();
+			if (!this.saveButton.disabled) {
+				this.openSaveDialog();
+			}
+			return;
+		}
+		if (typing) {
+			return;
+		}
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+			event.preventDefault();
+			if (event.shiftKey) {
+				this.state.redo();
+			} else {
+				this.state.undo();
+			}
+		}
 	}
 
 	onChange(change) {
@@ -115,8 +117,9 @@ class EditorController {
 		if (change.type.indexOf("category") === 0 || change.type === "reset") {
 			this.categoriesPanel.render();
 			this.markerPanel.render();
-		} else if (change.type.indexOf("marker") === 0) {
-			this.markerPanel.render();
+		} else if (change.type === "marker-delete") {
+			this.markerPanel.select(null);
+			this.preview.clearSelection();
 		}
 		if (change.type === "reset") {
 			this.mapPanel.render();
@@ -124,10 +127,15 @@ class EditorController {
 		this.updateToolbar();
 	}
 
+	updateHint(placing) {
+		this.hint.textContent = placing
+			? mw.msg("inaps-editor-hint-place")
+			: mw.msg("inaps-editor-hint-idle");
+	}
+
 	updateToolbar() {
 		this.undoButton.disabled = !this.state.undoStack.length;
 		this.redoButton.disabled = !this.state.redoStack.length;
-		this.addMarkerButton.disabled = !this.state.getCategories().length;
 		this.saveButton.disabled = !this.state.isDirty();
 		this.status.textContent = this.state.isDirty()
 			? mw.msg("inaps-editor-unsaved")

@@ -57,6 +57,20 @@
 	text-align: right;
 }
 
+.ext-interactivenaps-inaps-editor-hint {
+	padding: 6px 12px;
+	border-bottom: 1px solid #a2a9b1;
+	background: #f8f9fa;
+	color: #54595d;
+	font-size: 12px;
+}
+
+.ext-interactivenaps-inaps-editor-panel summary {
+	cursor: pointer;
+	font-size: 1.1em;
+	font-weight: 700;
+}
+
 .ext-interactivenaps-inaps-editor-error {
 	color: #b32424;
 	white-space: pre-line;
@@ -203,6 +217,7 @@
 }
 
 .ext-interactivenaps-inaps-editor-map {
+	position: relative;
 	min-height: 65vh;
 	background: #eaecf0;
 
@@ -219,31 +234,30 @@
 	}
 }
 
-.ext-interactivenaps-inaps-editor-menu {
-	position: relative;
+.ext-interactivenaps-inaps-editor-selected {
+	z-index: 1007 !important;
+	filter: drop-shadow( 0 0 2px #36c ) drop-shadow( 0 0 6px #36c );
+	outline: 2px solid #36c;
+	outline-offset: 2px;
+}
 
-	summary {
-		padding: 4px 10px;
-		cursor: pointer;
-		font-size: 1.4em;
-		list-style: none;
-	}
+.ext-interactivenaps-inaps-editor-dock {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 17;
+	width: 300px;
+	max-height: calc( 100% - 16px );
+	overflow: auto;
+	padding: 10px 12px;
+	border: 1px solid #a2a9b1;
+	background: #fff;
+	box-shadow: 0 2px 8px rgb( 0 0 0 / .2 );
+}
 
-	div {
-		position: absolute;
-		z-index: 1100;
-		top: 100%;
-		left: 0;
-		min-width: 140px;
-		border: 1px solid #a2a9b1;
-		background: #fff;
-		box-shadow: 0 2px 6px #0003;
-	}
-
-	a {
-		display: block;
-		padding: 8px 12px;
-	}
+.ext-interactivenaps-inaps-editor-dock.ext-interactivenaps-inaps-editor-marker-panel {
+	border: 1px solid #a2a9b1;
+	background: #fff;
 }
 
 .ext-interactivenaps-inaps-editor-dialog {

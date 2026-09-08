@@ -1,9 +1,10 @@
 class AddMarkerTool {
-	constructor(button, preview, state, onCreated) {
+	constructor(button, preview, state, onCreated, onToggle) {
 		this.button = button;
 		this.preview = preview;
 		this.state = state;
 		this.onCreated = onCreated;
+		this.onToggle = onToggle;
 		this.active = false;
 		this.onKeyDown = event => {
 			if (event.key === "Escape") {
@@ -15,7 +16,11 @@ class AddMarkerTool {
 	}
 
 	toggle(active) {
-		this.active = active === undefined ? !this.active : active;
+		const next = active === undefined ? !this.active : active;
+		if (next && !this.state.getCategories().length) {
+			this.state.addCategory();
+		}
+		this.active = next;
 		this.button.classList.toggle(
 			"ext-interactivenaps-inaps-editor-active",
 			this.active
@@ -25,6 +30,9 @@ class AddMarkerTool {
 			document.addEventListener("keydown", this.onKeyDown);
 		} else {
 			document.removeEventListener("keydown", this.onKeyDown);
+		}
+		if (this.onToggle) {
+			this.onToggle(this.active);
 		}
 	}
 

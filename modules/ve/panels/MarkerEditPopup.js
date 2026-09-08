@@ -18,11 +18,17 @@ class MarkerEditPopup {
 	}
 
 	select(id) {
+		const changed = String(this.id) !== String(id);
 		this.id = id;
 		this.render();
+		if (changed && this.titleInput) {
+			this.titleInput.focus();
+			this.titleInput.select();
+		}
 	}
 
 	render() {
+		this.titleInput = null;
 		this.element.replaceChildren(
 			element("h2", null, mw.msg("inaps-editor-marker"))
 		);
@@ -31,9 +37,6 @@ class MarkerEditPopup {
 			.find(item => String(item.id) === String(this.id));
 		if (!marker) {
 			this.id = null;
-			this.element.appendChild(
-				element("p", null, mw.msg("inaps-editor-select-marker"))
-			);
 			return;
 		}
 		const popup = marker.popup || {},
@@ -66,6 +69,7 @@ class MarkerEditPopup {
 		);
 		title.value = popup.title || "";
 		title.maxLength = TITLE_LIMIT;
+		this.titleInput = title;
 		title.addEventListener("change", () =>
 			this.updatePopup(marker.id, { title: title.value })
 		);

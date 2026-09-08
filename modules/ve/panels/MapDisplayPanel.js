@@ -14,12 +14,8 @@ class MapDisplayPanel {
 	}
 
 	render() {
-		const title = element("h2", null, mw.msg("inaps-editor-map-settings")),
-			page = element(
-				"div",
-				"ext-interactivenaps-inaps-editor-page",
-				this.config.title
-			),
+		const box = element("details"),
+			title = element("summary", null, mw.msg("inaps-editor-map-settings")),
 			image = element("input"),
 			imagePick = button(mw.msg("inaps-editor-file-browse")),
 			imageRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
@@ -28,13 +24,9 @@ class MapDisplayPanel {
 			preview = element("div", "ext-interactivenaps-inaps-editor-preview"),
 			progress = element("input"),
 			clustering = element("input");
-		this.element.replaceChildren(title, page);
-		if (this.config.actions && this.config.actions.move) {
-			const move = element("a", null, mw.msg("inaps-editor-move"));
-			move.href = this.config.actions.move;
-			page.appendChild(element("span", null, " — "));
-			page.appendChild(move);
-		}
+		box.open = !this.state.getMapField("mapImage");
+		box.appendChild(title);
+		this.element.replaceChildren(box);
 		image.value = this.state.getMapField("mapImage") || "";
 		image.placeholder = mw.msg("inaps-editor-file-placeholder");
 		image.addEventListener("change", () => this.setImage(image.value));
@@ -74,27 +66,18 @@ class MapDisplayPanel {
 		clustering.addEventListener("change", () =>
 			this.state.setMapField("useMarkerClustering", clustering.checked)
 		);
-		this.element.appendChild(
-			field(mw.msg("inaps-editor-map-image"), imageRow)
-		);
-		this.element.appendChild(
-			field(mw.msg("inaps-editor-description"), description)
-		);
-		this.element.appendChild(counter);
-		this.element.appendChild(
-			field(mw.msg("inaps-editor-preview-label"), preview)
-		);
-		this.element.appendChild(
-			field(mw.msg("inaps-editor-marker-progress"), progress)
-		);
-		this.element.appendChild(
+		box.append(
+			field(mw.msg("inaps-editor-map-image"), imageRow),
+			field(mw.msg("inaps-editor-description"), description),
+			counter,
+			field(mw.msg("inaps-editor-preview-label"), preview),
+			field(mw.msg("inaps-editor-marker-progress"), progress),
 			field(mw.msg("inaps-editor-marker-clustering"), clustering)
 		);
 	}
 
 	setImage(value) {
 		this.state.setMapField("mapImage", uploads.normalizeFileName(value));
-		mw.notify(mw.msg("inaps-editor-image-loaded"));
 	}
 }
 

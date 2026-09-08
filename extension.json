@@ -370,6 +370,8 @@
 				"inaps-editor-delete-marker",
 				"inaps-editor-delete-marker-confirm",
 				"inaps-editor-add-marker",
+				"inaps-editor-hint-idle",
+				"inaps-editor-hint-place",
 				"inaps-editor-undo",
 				"inaps-editor-redo",
 				"inaps-editor-save",
