@@ -148,8 +148,11 @@ function uploadFile(api, file, onDone, onError) {
 }
 
 function pickFile(api, onSelect) {
-	const dialog = element("dialog", "ext-interactivenaps-inaps-editor-filepicker"),
-		heading = element("h2", null, mw.msg("inaps-editor-file-picker")),
+	const overlay = element("div", "modal"),
+		dialog = element("div", "modal-dialog"),
+		head = element("header", "modal-head"),
+		heading = element("h1", null, mw.msg("inaps-editor-file-picker")),
+		close = element("button", "modal-close"),
 		search = element("input"),
 		results = element(
 			"div",
@@ -157,9 +160,37 @@ function pickFile(api, onSelect) {
 		),
 		uploadInput = element("input"),
 		uploadLabel = button(mw.msg("inaps-editor-file-upload")),
-		status = element("small"),
-		actions = element("div", "ext-interactivenaps-inaps-editor-dialog-actions"),
-		cancel = button(mw.msg("inaps-editor-cancel"));
+		status = element("small");
+	let closed = false;
+	const closePicker = () => {
+		if (closed) {
+			return;
+		}
+		closed = true;
+		document.removeEventListener("keydown", onKey);
+		overlay.remove();
+	};
+	const onKey = event => {
+		if (event.key === "Escape") {
+			closePicker();
+		}
+	};
+	heading.id = "inaps-filepicker-title";
+	dialog.setAttribute("role", "dialog");
+	dialog.setAttribute("aria-modal", "true");
+	dialog.setAttribute("aria-labelledby", heading.id);
+	close.type = "button";
+	close.setAttribute("aria-label", mw.msg("inaps-editor-cancel"));
+	close.appendChild(element("span", "cdx-icon close"));
+	close.addEventListener("click", closePicker);
+	overlay.addEventListener("click", event => {
+		if (event.target === overlay) {
+			closePicker();
+		}
+	});
+	document.addEventListener("keydown", onKey);
+	head.append(heading, close);
+	search.type = "text";
 	search.placeholder = mw.msg("inaps-editor-file-search");
 	search.addEventListener("input", () => {
 		clearTimeout(search.timer);
@@ -184,7 +215,7 @@ function pickFile(api, onSelect) {
 							"ext-interactivenaps-inaps-editor-filepicker-entry"
 						);
 						row.addEventListener("click", () => {
-							dialog.close();
+							closePicker();
 							onSelect(name);
 						});
 						results.appendChild(row);
@@ -213,7 +244,7 @@ function pickFile(api, onSelect) {
 			api,
 			file,
 			name => {
-				dialog.close();
+				closePicker();
 				onSelect(name);
 			},
 			message => {
@@ -222,12 +253,16 @@ function pickFile(api, onSelect) {
 			}
 		);
 	});
-	cancel.addEventListener("click", () => dialog.close());
-	actions.append(uploadLabel, cancel);
-	dialog.append(heading, search, results, status, actions);
-	dialog.addEventListener("close", () => dialog.remove());
-	document.body.appendChild(dialog);
-	dialog.showModal();
+	dialog.append(
+		head,
+		search,
+		results,
+		status,
+		uploadInput,
+		uploadLabel
+	);
+	overlay.appendChild(dialog);
+	document.body.appendChild(overlay);
 	search.focus();
 }
 
