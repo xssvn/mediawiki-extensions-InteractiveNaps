@@ -85,7 +85,7 @@
 	"interactivenap-control-reset-view": "既定の表示に戻す",
 	"interactivenap-control-centre-view": "現在のズームレベルで中央を表示",
 	"interactivenap-control-edit": "地図データを編集する",
-	"interactivenap-control-search": "マーカーを検索するにはここに入力してください…",
+	"interactivenap-control-search": "マーカーを検索するにはここに入力してください...",
 	"interactivenap-control-search-toggle-sharing": "全ての地図",
 	"interactivenap-control-search-no-results": "見つかりませんでした。",
 	"interactivenap-control-fullscreen": "全画面モードに切り替え"

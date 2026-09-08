@@ -1,8 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"McDutchie"
-		]
+		"authors": ["McDutchie"]
 	},
 	"interactivenap-desc": "Permitte le incorporation de cartas geographic interactive in paginas wiki.",
 	"content-model-datamap": "Carta interactive",
@@ -85,7 +83,7 @@
 	"interactivenap-control-reset-view": "Restaurar vista predefinite",
 	"interactivenap-control-centre-view": "Centrar le vista al nivello de zoom actual",
 	"interactivenap-control-edit": "Modificar datos cartographic",
-	"interactivenap-control-search": "Scribe hic pro cercar marcatores…",
+	"interactivenap-control-search": "Scribe hic pro cercar marcatores...",
 	"interactivenap-control-search-toggle-sharing": "Tote le cartas",
 	"interactivenap-control-search-no-results": "Nulle resultato trovate.",
 	"interactivenap-control-fullscreen": "Commutar modo de plen schermo",

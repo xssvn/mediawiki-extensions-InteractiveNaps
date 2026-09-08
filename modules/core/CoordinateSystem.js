@@ -3,6 +3,7 @@ const { CoordinateDisplayStyle, CRSOrigin } = require("./enums.js"),
 
 module.exports = class CoordinateSystem {
 	constructor(box, order, angle) {
+		angle = angle || 0;
 		this.topLeft = box[ 0 ];
 		this.bottomRight = box[ 1 ];
 		this.origin

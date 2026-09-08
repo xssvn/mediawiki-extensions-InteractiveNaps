@@ -1,9 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"McDutchie",
-			"Siebrand"
-		]
+		"authors": ["McDutchie", "Siebrand"]
 	},
 	"interactivenap-desc": "Maakt het insluiten van interactieve kaarten in wikipagina’s mogelijk.",
 	"content-model-datamap": "Interactieve kaart",
@@ -86,7 +83,7 @@
 	"interactivenap-control-reset-view": "Standaardweergave herstellen",
 	"interactivenap-control-centre-view": "Weergave centreren op huidig zoomniveau",
 	"interactivenap-control-edit": "Kaartgegevens bewerken",
-	"interactivenap-control-search": "Typ hier om markeringen te zoeken…",
+	"interactivenap-control-search": "Typ hier om markeringen te zoeken...",
 	"interactivenap-control-search-toggle-sharing": "Alle kaarten",
 	"interactivenap-control-search-no-results": "Geen resultaten gevonden.",
 	"interactivenap-control-fullscreen": "Modus volledig scherm omschakelen",

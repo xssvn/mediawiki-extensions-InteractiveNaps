@@ -1,10 +1,8 @@
 {
 	"@metadata": {
-		"authors": [
-			"McDutchie"
-		]
+		"authors": ["McDutchie"]
 	},
-	"interactivenap-ve-to-load": "Een ogenblik geduld terwijl de visuele editor wordt geladen…",
+	"interactivenap-ve-to-load": "Een ogenblik geduld terwijl de visuele editor wordt geladen...",
 	"interactivenap-ve-cannot-edit-mixins": "Mix-ins worden momenteel niet ondersteund door de visuele editor.",
 	"interactivenap-ve-error-cannot-open-validation-errors": "<b>De visuele editor is niet beschikbaar vanwege fouten in de broncode van de kaart:</b><br/>$1",
 	"interactivenap-ve-needs-fallback-to-source": "Deze kaartpagina kan niet worden bewerkt met de visuele editor. Gebruik in plaats daarvan de [$1 broncode-editor].",

@@ -1,8 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"Stefan2255"
-		]
+		"authors": ["Stefan2255"]
 	},
 	"interactivenap-desc": "Tillåter inbäddning av interaktiva kartor på wikisidor.",
 	"content-model-datamap": "Interaktiv karta",
@@ -85,7 +83,7 @@
 	"interactivenap-control-reset-view": "Återställ standardvyn",
 	"interactivenap-control-centre-view": "Centrera vyn vid aktuell zoomnivå",
 	"interactivenap-control-edit": "Redigera kartdata",
-	"interactivenap-control-search": "Skriv här för att söka efter markörer…",
+	"interactivenap-control-search": "Skriv här för att söka efter markörer...",
 	"interactivenap-control-search-toggle-sharing": "Alla kartor",
 	"interactivenap-control-search-no-results": "Inga resultat hittades.",
 	"interactivenap-control-fullscreen": "Växla helskärmsläge",

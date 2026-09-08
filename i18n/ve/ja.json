@@ -8,7 +8,7 @@
 			"Yukkuri Shambis"
 		]
 	},
-	"interactivenap-ve-to-load": "ビジュアルエディターを読み込んでいます。しばらくお待ちください…",
+	"interactivenap-ve-to-load": "ビジュアルエディターを読み込んでいます。しばらくお待ちください...",
 	"interactivenap-ve-cannot-edit-mixins": "Mix-inは現在、ビジュアルエディターに対応されていません。",
 	"interactivenap-ve-error-cannot-open-validation-errors": "<b>地図のソースコードのエラーがあるため、ビジュアルエディターは使用できません</b><br>$1",
 	"interactivenap-ve-needs-fallback-to-source": "この地図ページはビジュアルエディターで編集できません。[$1 ソースエディター]を使用してください。",

@@ -3,6 +3,7 @@ namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
 use FormlessAction;
 use MediaWiki\Html\Html;
+use MediaWiki\Json\FormatJson;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Revision\RevisionRecord;
@@ -67,6 +68,15 @@ class MapEditAction extends FormlessAction
 
 		$out->enableOOUI();
 
+		$mapData = FormatJson::encode($content->getMapData(), false, FormatJson::ALL_OK);
+		$out->addHTML(Html::rawElement(
+			'script',
+			[
+				'type' => 'application/json',
+				'id' => 'ext-interactivenaps-inaps-editor-data',
+			],
+			$mapData
+		));
 		$out->addHTML(Html::rawElement(
 			'div',
 			['id' => 'ext-interactivenaps-inaps-editor'],

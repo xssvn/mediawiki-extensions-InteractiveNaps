@@ -60,7 +60,7 @@ function categoryKey(id) {
 }
 
 function cleanFileName(name) {
-	name = name.trim();
+	name = String(name || "").trim();
 	return name.toLowerCase().startsWith("file:") ? name.slice(5) : name;
 }
 
@@ -89,6 +89,12 @@ function buildGroup(category, markerProgress) {
 function convert(fandomData) {
 	const order = fandomData.coordinateOrder ?? "xy";
 	let bounds = fandomData.mapBounds;
+	if (!Array.isArray(bounds) || bounds.length < 2) {
+		bounds = [
+			[0, 0],
+			[100, 100],
+		];
+	}
 	if ((fandomData.origin ?? "bottom-left") === "bottom-left") {
 		bounds = [bounds[1], bounds[0]];
 	}
@@ -108,7 +114,10 @@ function convert(fandomData) {
 		},
 	};
 
-	const categories = (fandomData.categories ?? []).map((category, index) => ({
+	const rawCategories = Array.isArray(fandomData.categories)
+		? fandomData.categories
+		: [];
+	const categories = rawCategories.map((category, index) => ({
 		data: category,
 		index,
 		order: category.listId ?? index,
@@ -127,24 +136,27 @@ function convert(fandomData) {
 		data.markers[key] = [];
 	}
 
-	for (const marker of fandomData.markers ?? []) {
+	for (const marker of Array.isArray(fandomData.markers) ? fandomData.markers : []) {
 		const key = categoryMap[idKey(marker.categoryId)];
+		if (!key || !Array.isArray(marker.position)) {
+			continue;
+		}
 		const position = marker.position;
+		const popup = marker.popup || {};
 		const converted = {
 			id: marker.id,
 			x: order === "xy" ? position[0] : position[1],
 			y: order === "xy" ? position[1] : position[0],
-			name: marker.popup.title,
+			name: popup.title || "",
 		};
-		if (!isEmpty(marker.popup.description)) {
-			converted.description = marker.popup.description;
+		if (!isEmpty(popup.description)) {
+			converted.description = popup.description;
 		}
-		if (!isEmpty(marker.popup.link?.url)) {
-			converted.article =
-				marker.popup.link.url + "|" + marker.popup.link.label;
+		if (!isEmpty(popup.link?.url)) {
+			converted.article = popup.link.url + "|" + (popup.link.label || "");
 		}
-		if (!isEmpty(marker.popup.image)) {
-			converted.image = cleanFileName(marker.popup.image);
+		if (!isEmpty(popup.image)) {
+			converted.image = cleanFileName(popup.image);
 		}
 		if (!isEmpty(marker.icon)) {
 			converted.icon = cleanFileName(marker.icon);

@@ -1,10 +1,8 @@
 {
 	"@metadata": {
-		"authors": [
-			"Kly"
-		]
+		"authors": ["Kly"]
 	},
-	"interactivenap-ve-to-load": "視覺化編輯器載入中，請稍後…",
+	"interactivenap-ve-to-load": "視覺化編輯器載入中，請稍後...",
 	"interactivenap-ve-cannot-edit-mixins": "視覺化編輯器目前不支援 Mix-ins。",
 	"interactivenap-ve-error-cannot-open-validation-errors": "<b>因地圖原始碼發生錯誤，視覺化編輯器不可用：</b><br/>$1",
 	"interactivenap-ve-needs-fallback-to-source": "無法以視覺化編輯器編輯地圖頁面。請改用[$1 原始碼編輯器]。",

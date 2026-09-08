@@ -58,8 +58,8 @@ function orderMarker(marker) {
 
 function orderDocument(document) {
 	return orderedObject(document, TOP_LEVEL_KEYS, {
-		categories: categories => categories.map(orderCategory),
-		markers: markers => markers.map(orderMarker)
+		categories: categories => (Array.isArray(categories) ? categories : []).map(orderCategory),
+		markers: markers => (Array.isArray(markers) ? markers : []).map(orderMarker)
 	});
 }
 

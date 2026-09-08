@@ -1,14 +1,8 @@
 {
 	"@metadata": {
-		"authors": [
-			"Darellur",
-			"Kaper365",
-			"PanWor",
-			"Rail",
-			"WaldiSt"
-		]
+		"authors": ["Darellur", "Kaper365", "PanWor", "Rail", "WaldiSt"]
 	},
-	"interactivenap-ve-to-load": "Proszę czekać, trwa ładowanie edytora wizualnego…",
+	"interactivenap-ve-to-load": "Proszę czekać, trwa ładowanie edytora wizualnego...",
 	"interactivenap-ve-cannot-edit-mixins": "Domieszki nie są obecnie obsługiwane przez edytor wizualny.",
 	"interactivenap-ve-experimental-content": "<p>W dowolnym momencie możesz zrezygnować z tej funkcji, przechodząc do swoich preferencji użytkownika MediaWiki w sekcji <i>Edycja</i>.</p>\n<p>Pamiętaj, że niektóre funkcje mogą być niedostępne, a błędy mogą się pojawić. Aby uzyskać więcej informacji lub zgłosić problem, odwiedź <a class=\"external\" href=\"https://github.com/alex4401/mediawiki-extensions-InteractiveNaps/issues/149\">zgłoszenie #149 w repozytorium InteractiveNaps na GitHubie</a>.</p>",
 	"interactivenap-ve-experimental-close": "Zamknij",

@@ -1,8 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"Bjankuloski06"
-		]
+		"authors": ["Bjankuloski06"]
 	},
 	"interactivenap-desc": "Овозможува вградување на интерактивни карти во викистраници.",
 	"content-model-datamap": "Интерактивна карта",
@@ -85,7 +83,7 @@
 	"interactivenap-control-reset-view": "Поврати основен поглед",
 	"interactivenap-control-centre-view": "Сосредоточи поглед со тековна приближеност",
 	"interactivenap-control-edit": "Уреди податоци на картата",
-	"interactivenap-control-search": "Тука пребарајте обележувачи…",
+	"interactivenap-control-search": "Тука пребарајте обележувачи...",
 	"interactivenap-control-search-toggle-sharing": "Сите карти",
 	"interactivenap-control-search-no-results": "Не пронајдов ништо.",
 	"interactivenap-control-fullscreen": "Полн/неполн екран",

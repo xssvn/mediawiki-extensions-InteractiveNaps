@@ -1,10 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"Eduardoaddad",
-			"Flaviane da Silva",
-			"Fúlvio"
-		]
+		"authors": ["Eduardoaddad", "Flaviane da Silva", "Fúlvio"]
 	},
 	"interactivenap-desc": "Permite embeber mapas interativos nas páginas da wiki.",
 	"content-model-datamap": "Mapa interativo",
@@ -61,7 +57,7 @@
 	"interactivenap-control-reset-view": "Restaurar visualização padrão",
 	"interactivenap-control-centre-view": "Centralizar a vizualização no nivel de amplicação atual",
 	"interactivenap-control-edit": "Editar dados do mapa",
-	"interactivenap-control-search": "Digite aqui para pesquisar marcadores…",
+	"interactivenap-control-search": "Digite aqui para pesquisar marcadores...",
 	"interactivenap-control-search-toggle-sharing": "Todos os mapas",
 	"interactivenap-control-search-no-results": "Nenhum resultado encontrado.",
 	"interactivenap-control-fullscreen": "Ativar ou desativar a tela cheia",

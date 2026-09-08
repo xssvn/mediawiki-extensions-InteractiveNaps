@@ -296,12 +296,13 @@
 		"ext.interactivenaps.inaps.editor": {
 			"es6": true,
 			"dependencies": [
+				"jquery",
+				"mediawiki.base",
 				"oojs-ui-core",
 				"oojs-ui-widgets",
 				"oojs-ui-windows",
 				"mediawiki.widgets",
 				"mediawiki.api",
-				"mediawiki.Uri",
 				"ext.interactivenaps.core",
 				"ext.interactivenaps.leaflet"
 			],

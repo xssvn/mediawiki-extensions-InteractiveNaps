@@ -1,10 +1,8 @@
 {
 	"@metadata": {
-		"authors": [
-			"Lakejason0"
-		]
+		"authors": ["Lakejason0"]
 	},
-	"interactivenap-ve-to-load": "请等待可视化编辑器加载完毕…",
+	"interactivenap-ve-to-load": "请等待可视化编辑器加载完毕...",
 	"interactivenap-ve-cannot-edit-mixins": "可视化编辑器目前不支持Mixin功能。",
 	"interactivenap-ve-error-cannot-open-validation-errors": "<b>由于地图源代码中的错误，可视化编辑器不可用：</b><br/>$1",
 	"interactivenap-ve-needs-fallback-to-source": "无法使用可视化编辑器编辑此地图页面。请改用 [$1 源代码编辑器]。",

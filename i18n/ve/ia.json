@@ -1,10 +1,8 @@
 {
 	"@metadata": {
-		"authors": [
-			"McDutchie"
-		]
+		"authors": ["McDutchie"]
 	},
-	"interactivenap-ve-to-load": "Un momento, le editor visual se carga…",
+	"interactivenap-ve-to-load": "Un momento, le editor visual se carga...",
 	"interactivenap-ve-cannot-edit-mixins": "Le editor visual non supporta actualmente le mix-ins.",
 	"interactivenap-ve-error-cannot-open-validation-errors": "<b>Le editor visual es indisponibile a causa de errores in le codice fonte del carta:</b><br/>$1",
 	"interactivenap-ve-needs-fallback-to-source": "Iste pagina cartographic non pote esser modificate con le editor visual. Per favor usa le [$1 editor de codice fonte] in su loco.",

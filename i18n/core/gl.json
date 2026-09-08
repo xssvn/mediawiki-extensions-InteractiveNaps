@@ -1,8 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"Toliño"
-		]
+		"authors": ["Toliño"]
 	},
 	"interactivenap-desc": "Permite a inserción de mapas interactivos en páxinas wiki.",
 	"content-model-datamap": "Mapa interactivo",
@@ -85,7 +83,7 @@
 	"interactivenap-control-reset-view": "Restablecer a vista predeterminada",
 	"interactivenap-control-centre-view": "Centrar a vista no nivel de zoom actual",
 	"interactivenap-control-edit": "Editar os datos do mapa",
-	"interactivenap-control-search": "Escribe aquí para buscar marcadores…",
+	"interactivenap-control-search": "Escribe aquí para buscar marcadores...",
 	"interactivenap-control-search-toggle-sharing": "Todos os mapas",
 	"interactivenap-control-search-no-results": "Non se atopou ningún resultado.",
 	"interactivenap-control-fullscreen": "Alternar o modo de pantalla completa",

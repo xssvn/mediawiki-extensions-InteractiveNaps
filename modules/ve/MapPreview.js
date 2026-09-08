@@ -56,7 +56,12 @@ class MapPreview {
 		this.fileCache = new Map();
 		this.order = state.getMapField("coordinateOrder") || "xy";
 		this.gen = 0;
-		this.renderAll();
+		this.renderAll().catch(error => {
+			this.element.textContent = mw.msg(
+				"inaps-editor-load-failed",
+				error.message
+			);
+		});
 	}
 
 
@@ -104,6 +109,7 @@ class MapPreview {
 					: [ topLeft, bottomRight ],
 			config = {
 				cOrder,
+				cRot: 0,
 				crs: box,
 				isINaps: true,
 				zoom: {

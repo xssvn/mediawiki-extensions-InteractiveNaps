@@ -1,8 +1,6 @@
 {
 	"@metadata": {
-		"authors": [
-			"Nokeoo"
-		]
+		"authors": ["Nokeoo"]
 	},
 	"interactivenap-desc": "Leidžia įterpti interaktyvius žemėlapius į viki puslapius.",
 	"content-model-datamap": "Interaktyvus duomenų žemėlapis",
@@ -67,7 +65,7 @@
 	"interactivenap-control-reset-view": "Atstatyti numatytąjį rodinį",
 	"interactivenap-control-centre-view": "Centrinis vaizdas dabartiniu mastelio lygiu",
 	"interactivenap-control-edit": "Redaguoti žemėlapio duomenis",
-	"interactivenap-control-search": "Įveskite čia norėdami ieškoti žymeklių…",
+	"interactivenap-control-search": "Įveskite čia norėdami ieškoti žymeklių...",
 	"interactivenap-control-search-toggle-sharing": "Visi žemėlapiai",
 	"interactivenap-control-search-no-results": "Rezultatų nerasta.",
 	"interactivenap-control-fullscreen": "Perjungti viso ekrano režimą"
