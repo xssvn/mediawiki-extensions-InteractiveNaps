@@ -52,7 +52,9 @@ class EditorController {
 		this.root.classList.add("ext-interactivenaps-inaps-editor");
 		this.root.replaceChildren(toolbar, this.hint, body);
 		body.append(sidebar, mapElement);
-		this.markerPanel = new MarkerEditPopup(this.state, this.api);
+		this.markerPanel = new MarkerEditPopup(this.state, this.api, id =>
+			this.onMarkerSelect(id)
+		);
 		this.preview = new MapPreview(mapElement, this.state, this.api, id =>
 			this.onMarkerSelect(id)
 		);

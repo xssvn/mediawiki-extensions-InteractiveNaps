@@ -44,6 +44,7 @@
 	"inaps-editor-link-page": "Linked page",
 	"inaps-editor-link-label": "Link label",
 	"inaps-editor-marker-icon": "Marker icon",
+	"inaps-editor-clone-marker": "Clone marker",
 	"inaps-editor-delete-marker": "Delete marker",
 	"inaps-editor-delete-marker-confirm": "Delete this marker?",
 	"inaps-editor-add-marker": "Place marker",

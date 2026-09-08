@@ -6,9 +6,10 @@ const TITLE_LIMIT = 50,
 	DESCRIPTION_LIMIT = 300;
 
 class MarkerEditPopup {
-	constructor(state, api) {
+	constructor(state, api, onSelect) {
 		this.state = state;
 		this.api = api;
+		this.onSelect = onSelect;
 		this.id = null;
 		this.element = element(
 			"section",
@@ -54,9 +55,14 @@ class MarkerEditPopup {
 			icon = element("input"),
 			iconPick = button(mw.msg("inaps-editor-file-browse")),
 			iconRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
+			cloneBtn = button(mw.msg("inaps-editor-clone-marker")),
 			remove = button(
 				mw.msg("inaps-editor-delete-marker"),
 				"ext-interactivenaps-inaps-editor-danger"
+			),
+			actions = element(
+				"div",
+				"ext-interactivenaps-inaps-editor-dialog-actions"
 			);
 		this.state.getCategories().forEach(item => {
 			const option = element("option", null, item.name);
@@ -126,12 +132,19 @@ class MarkerEditPopup {
 			})
 		);
 		iconRow.append(icon, iconPick);
+		cloneBtn.addEventListener("click", () => {
+			const id = this.state.cloneMarker(marker.id);
+			if (id && this.onSelect) {
+				this.onSelect(id);
+			}
+		});
 		remove.addEventListener("click", () => {
 			if (window.confirm(mw.msg("inaps-editor-delete-marker-confirm"))) {
 				this.state.removeMarker(marker.id);
 				this.select(null);
 			}
 		});
+		actions.append(cloneBtn, remove);
 		this.element.append(
 			field(mw.msg("inaps-editor-category"), category),
 			field(mw.msg("inaps-editor-marker-title"), title),
@@ -142,7 +155,7 @@ class MarkerEditPopup {
 			field(mw.msg("inaps-editor-link-page"), linkUrl.$element[ 0 ]),
 			field(mw.msg("inaps-editor-link-label"), linkLabel),
 			field(mw.msg("inaps-editor-marker-icon"), iconRow),
-			remove
+			actions
 		);
 	}
 

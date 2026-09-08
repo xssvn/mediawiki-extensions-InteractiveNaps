@@ -367,6 +367,7 @@
 				"inaps-editor-link-page",
 				"inaps-editor-link-label",
 				"inaps-editor-marker-icon",
+				"inaps-editor-clone-marker",
 				"inaps-editor-delete-marker",
 				"inaps-editor-delete-marker-confirm",
 				"inaps-editor-add-marker",

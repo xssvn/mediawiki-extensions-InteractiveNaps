@@ -44,6 +44,7 @@
 	"inaps-editor-link-page": "Label for the local wiki page linked by a marker.",
 	"inaps-editor-link-label": "Label for the text of a marker link.",
 	"inaps-editor-marker-icon": "Label for a per-marker icon file.",
+	"inaps-editor-clone-marker": "Button that duplicates the selected marker.",
 	"inaps-editor-delete-marker": "Button that deletes the selected marker.",
 	"inaps-editor-delete-marker-confirm": "Confirmation before deleting a marker.",
 	"inaps-editor-add-marker": "Toolbar button that enables marker placement mode.",

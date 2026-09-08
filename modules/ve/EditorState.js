@@ -159,6 +159,31 @@ class EditorState {
 		return marker.id;
 	}
 
+	cloneMarker(id) {
+		const source = this.document.markers.find(
+			marker => String(marker.id) === String(id)
+		);
+		if (!source || !Array.isArray(source.position)) {
+			return null;
+		}
+		const marker = clone(source);
+		marker.id = nextId(this.document.markers);
+		const bounds = this.document.mapBounds || [ [ 0, 0 ], [ 100, 100 ] ],
+			span = Math.max(
+				Math.abs(bounds[ 1 ][ 0 ] - bounds[ 0 ][ 0 ]),
+				Math.abs(bounds[ 1 ][ 1 ] - bounds[ 0 ][ 1 ])
+			),
+			nudge = Math.max(span * 0.02, 8);
+		marker.position = [
+			Number(source.position[ 0 ]) + nudge,
+			Number(source.position[ 1 ]) + nudge
+		];
+		this.commit({ type: "marker-add", id: marker.id }, document => {
+			document.markers.push(marker);
+		});
+		return marker.id;
+	}
+
 	updateMarker(id, patch) {
 		this.commit({ type: "marker-update", id }, document => {
 			const marker = document.markers.find(
