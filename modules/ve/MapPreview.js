@@ -247,14 +247,16 @@ class MapPreview {
 
 
 	toXy(position) {
-		return this.order === "yx"
+		return this.order === "xy"
 			? [ position[ 1 ], position[ 0 ] ]
 			: [ position[ 0 ], position[ 1 ] ];
 	}
 
 	toDocumentPosition(latlng) {
 		const point = this.map.crs.fromLeaflet(latlng, true);
-		return this.order === "yx" ? [ point[ 1 ], point[ 0 ] ] : point;
+		return this.order === "xy"
+			? [ point[ 1 ], point[ 0 ] ]
+			: [ point[ 0 ], point[ 1 ] ];
 	}
 
 
@@ -310,7 +312,7 @@ class MapPreview {
 		}
 		const leafletMarker = this.map.createMarker(
 			[ key ],
-			[ specMarker.x, specMarker.y ],
+			[ specMarker.y, specMarker.x ],
 			this.markerState(specMarker)
 		);
 		this.markers[ String(specMarker.id) ] = leafletMarker;
