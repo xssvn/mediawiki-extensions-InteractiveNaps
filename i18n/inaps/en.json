@@ -85,5 +85,6 @@
 	"map-marker-progress-completed-marker-popup": "Completed",
 	"map-marker-progress-filter-complete-label": "Complete",
 	"map-marker-progress-filter-incomplete-label": "Incomplete",
+	"all-maps-title": "All maps",
 	"all-maps-dashboard-description": "Explore all interactive maps on this wiki."
 }

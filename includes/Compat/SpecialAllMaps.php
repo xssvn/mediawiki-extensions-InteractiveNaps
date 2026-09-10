@@ -5,6 +5,7 @@ use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Message\Message;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Title\Title;
 use Wikimedia\HtmlArmor\HtmlArmor;
@@ -21,9 +22,9 @@ class SpecialAllMaps extends SpecialPage
 		parent::__construct("AllMaps", "", $config->isInteractiveNapsEnabled());
 	}
 
-	public function getDescription(): string
+	public function getDescription(): Message
 	{
-		return "All maps";
+		return $this->msg( 'all-maps-title' );
 	}
 
 	public function execute($subPage): void

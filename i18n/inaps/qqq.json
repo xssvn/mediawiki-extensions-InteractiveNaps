@@ -85,5 +85,6 @@
 	"map-marker-progress-completed-marker-popup": "Fandom-compatible completed-marker popup text. Keep this message key unchanged for on-wiki overrides.",
 	"map-marker-progress-filter-complete-label": "Fandom-compatible completed marker filter label. Keep this message key unchanged for on-wiki overrides.",
 	"map-marker-progress-filter-incomplete-label": "Fandom-compatible incomplete marker filter label. Keep this message key unchanged for on-wiki overrides.",
+	"all-maps-title": "Title of Special:AllMaps.",
 	"all-maps-dashboard-description": "Fandom-compatible description for Special:AllMaps. Keep this message key unchanged for on-wiki overrides."
 }
