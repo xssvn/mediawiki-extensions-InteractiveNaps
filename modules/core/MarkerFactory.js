@@ -168,6 +168,13 @@ class MarkerFactory extends EventEmitter {
 				};
 			this.fire("modifyMarkerOptions", Cls, instance, markerOptions);
 			leafletMarker = new Cls(position, markerOptions);
+			if (Cls === Leaflet.Marker) {
+				// pressing the mouse focuses the marker
+				// leaflet then pans the map before the click lands
+				leafletMarker.on("mousedown", event =>
+					event.originalEvent.preventDefault()
+				);
+			}
 		} else {
 			// Circular marker
 			const Cls = useStaticSize ? Leaflet.Circle : Leaflet.CircleMarker,
