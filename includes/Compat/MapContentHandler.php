@@ -15,6 +15,8 @@ class MapContentHandler extends JsonContentHandler
 	public function __construct($modelId = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT)
 	{
 		parent::__construct($modelId);
+		// fandom dumps declare text/plain
+		$this->mSupportedFormats[] = CONTENT_FORMAT_TEXT;
 	}
 
 	protected function getContentClass()
