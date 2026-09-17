@@ -112,8 +112,10 @@ class MapValidator
 			}
 			$categoryIds[$categoryKey] = true;
 			foreach (["color", "symbolColor"] as $property) {
+				// fandom stores unset colours as an empty string
 				if (
 					isset($category->$property) &&
+					$category->$property !== "" &&
 					CssColor::normalize($category->$property) === null
 				) {
 					self::fatal(
@@ -241,12 +243,12 @@ class MapValidator
 		}
 		$url = trim($popup->link->url ?? "");
 		$label = trim($popup->link->label ?? "");
+		// fandom accepts links with only a url or only a label
 		if (($url === "") !== ($label === "")) {
-			self::fatal(
+			self::warning(
 				$status,
-				"markers/$index/popup/link requires both url and label, or neither.",
+				"markers/$index/popup/link should set both url and label, or neither.",
 			);
-			return;
 		}
 		if ($url !== "") {
 			$title = Title::newFromText($url);
