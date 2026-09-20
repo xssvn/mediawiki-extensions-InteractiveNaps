@@ -19,6 +19,8 @@ class SchemaProvider {
         MainConfigNames::CanonicalServer,
     ];
 
+    private ?MapContentValidator $validator = null;
+
     public function __construct(
         private readonly ServiceOptions $options,
         private readonly UrlUtils $urlUtils,
@@ -124,7 +126,7 @@ class SchemaProvider {
 
     public function makeValidator(): MapContentValidator {
         // TODO: convert to "supported sources"
-        return new MapContentValidator(
+        return $this->validator ??= new MapContentValidator(
             $this,
             $this->getLocalStorePath(),
             $this->getBaseExternalPath(),

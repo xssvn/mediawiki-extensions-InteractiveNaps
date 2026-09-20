@@ -239,12 +239,12 @@ final class HookHandler implements
                     $marker = new Data\MarkerSpec( new \stdclass() );
                     // The budget controls remaining time we may spend on parsing wikitext in the markers
                     $budget = $this->config->getLinksUpdateBudget();
-                    $startTime = microtime( true );
 
                     $interactiveNap->iterateRawMarkerMap( static function ( string $_, array $rawCollection )
                         use ( &$parser, &$title, &$parserOptions, &$marker, &$budget, &$startTime ) {
                         // Parse labels and descriptions of each marker, and drop the text. We only care about the metadata here.
                         foreach ( $rawCollection as &$rawMarker ) {
+                            $startTime = microtime( true );
                             $marker->reassignTo( $rawMarker );
                             if ( $marker->getLabel() !== null
                                 && MarkerProcessor::shouldParseString( $marker, $marker->getLabel() ) ) {

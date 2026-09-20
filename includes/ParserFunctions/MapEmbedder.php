@@ -6,9 +6,9 @@ use MediaWiki\Extension\InteractiveNaps\Compat\MapContent;
 use MediaWiki\Extension\InteractiveNaps\Compat\MapConverter;
 use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
 
 final class MapEmbedder
@@ -38,10 +38,7 @@ final class MapEmbedder
 			);
 		}
 
-		$content = MediaWikiServices::getInstance()
-			->getWikiPageFactory()
-			->newFromTitle($title)
-			->getContent(RevisionRecord::RAW);
+		$content = $revision?->getContent(SlotRecord::MAIN, RevisionRecord::RAW);
 		if (!($content instanceof InteractiveNapContent)) {
 			return CommonUtilities::wrapError(
 				"interactivenap-error-pf-page-invalid-content-model",

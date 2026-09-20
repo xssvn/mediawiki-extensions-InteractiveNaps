@@ -49,6 +49,8 @@ class InteractiveNapContent extends JsonContent {
 
     private ?InteractiveNapSpec $modelCached = null;
 
+    private ?Status $validationStatus = null;
+
     public function __construct( $text, $modelId = CONTENT_MODEL_INTERACTIVENAPS ) {
         parent::__construct( $text, $modelId );
     }
@@ -76,9 +78,18 @@ class InteractiveNapContent extends JsonContent {
         return $out;
     }
 
+    private static array $pageCache = [];
+
+    private const PAGE_CACHE_LIMIT = 100;
+
     public static function loadPage( Title $title ) {
         if ( !$title || !$title->exists() ) {
             return self::LERR_NOT_FOUND;
+        }
+
+        $key = $title->getPrefixedDBkey();
+        if ( isset( self::$pageCache[$key] ) ) {
+            return self::$pageCache[$key];
         }
 
         $mapPage = MediaWikiServices::getInstance()->getWikiPageFactory()->newFromTitle( $title );
@@ -87,6 +98,11 @@ class InteractiveNapContent extends JsonContent {
         if ( !( $content instanceof InteractiveNapContent ) ) {
             return self::LERR_NOT_INTERACTIVENAP;
         }
+
+        if ( count( self::$pageCache ) >= self::PAGE_CACHE_LIMIT ) {
+            array_shift( self::$pageCache );
+        }
+        self::$pageCache[$key] = $content;
 
         return $content;
     }
@@ -179,7 +195,10 @@ class InteractiveNapContent extends JsonContent {
     }
 
     public function getValidationStatus(): Status {
-        $schemaProvider = MediaWikiServices::getInstance()->getService( SchemaProvider::SERVICE_NAME );
-        return $schemaProvider->makeValidator()->validate( $this );
+        if ( $this->validationStatus === null ) {
+            $schemaProvider = MediaWikiServices::getInstance()->getService( SchemaProvider::SERVICE_NAME );
+            $this->validationStatus = $schemaProvider->makeValidator()->validate( $this );
+        }
+        return $this->validationStatus;
     }
 }
