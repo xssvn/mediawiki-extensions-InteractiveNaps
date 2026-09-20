@@ -144,7 +144,40 @@ class ApiQueryInteractiveNapEndpoint extends ApiBase {
     public static function makeKey( Title $title, int $revid = -1, string|null $langCode = null ): string {
         $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
         return ObjectCache::getInstance( $config->getApiCacheType() )
-            ->makeKey( self::CACHE_NAMESPACE, self::GENERATION, $title->getId(), $revid, $langCode );
+            ->makeKey(
+                self::CACHE_NAMESPACE,
+                self::GENERATION,
+                self::getPurgeGeneration( $title->getId() ),
+                $title->getId(),
+                $revid,
+                $langCode
+            );
+    }
+
+    private static function generationKey( int $pageId ): string {
+        $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
+        return ObjectCache::getInstance( $config->getApiCacheType() )
+            ->makeKey( self::CACHE_NAMESPACE, 'purge-generation', $pageId );
+    }
+
+    private static function getPurgeGeneration( int $pageId ): int {
+        static $memo = [];
+        if ( !isset( $memo[$pageId] ) ) {
+            $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
+            $value = ObjectCache::getInstance( $config->getApiCacheType() )
+                ->get( self::generationKey( $pageId ) );
+            $memo[$pageId] = is_numeric( $value ) ? (int)$value : 0;
+        }
+        return $memo[$pageId];
+    }
+
+    public static function bumpPurgeGeneration( Title $title ): void {
+        $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
+        $cache = ObjectCache::getInstance( $config->getApiCacheType() );
+        $key = self::generationKey( $title->getId() );
+        if ( $cache->incr( $key, 1 ) === false ) {
+            $cache->set( $key, 1 );
+        }
     }
 
     private function doProcessingCached( $params ): array {

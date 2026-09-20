@@ -3,7 +3,6 @@ namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
 use MediaWiki\Extension\InteractiveNaps\API\ApiQueryInteractiveNapEndpoint;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
-use ObjectCache;
 use WikiPage;
 
 final class ArticleMapCacheManagingHooks implements
@@ -31,8 +30,8 @@ final class ArticleMapCacheManagingHooks implements
             return;
         }
 
-        $cache = ObjectCache::getInstance( $this->config->getApiCacheType() );
-        $cacheKey = ApiQueryInteractiveNapEndpoint::makeKey( $title, $revision->getId() );
-        $cache->delete( $cacheKey );
+        // responses are cached per language
+        // deleting one key would miss the rest
+        ApiQueryInteractiveNapEndpoint::bumpPurgeGeneration( $title );
     }
 }
