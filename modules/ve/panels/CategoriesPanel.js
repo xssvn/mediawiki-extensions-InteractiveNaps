@@ -29,7 +29,10 @@ class CategoriesPanel {
 				"ext-interactivenaps-inaps-editor-panel-heading"
 			),
 			title = element("h2", null, mw.msg("inaps-editor-categories")),
-			add = button(mw.msg("inaps-editor-add-category"));
+			add = button(
+				mw.msg("inaps-editor-add-category"),
+				"wds-is-secondary"
+			);
 		add.addEventListener("click", () => this.state.addCategory());
 		heading.append(title, add);
 		this.element.replaceChildren(heading);
@@ -56,11 +59,11 @@ class CategoriesPanel {
 				"ext-interactivenaps-inaps-editor-category-controls"
 			),
 			name = element("input"),
-			up = button("↑", null),
-			down = button("↓", null),
+			up = button("↑", "wds-is-secondary"),
+			down = button("↓", "wds-is-secondary"),
 			remove = button(
 				mw.msg("inaps-editor-delete"),
-				"ext-interactivenaps-inaps-editor-danger"
+				"ext-interactivenaps-inaps-editor-danger wds-is-secondary"
 			);
 		row.draggable = true;
 		row.addEventListener("dragstart", event => {
@@ -146,7 +149,10 @@ class CategoriesPanel {
 				mw.msg("inaps-editor-symbol-color-auto")
 			),
 			icon = element("input"),
-			iconPick = button(mw.msg("inaps-editor-file-browse")),
+			iconPick = button(
+				mw.msg("inaps-editor-file-browse"),
+				"wds-is-secondary"
+			),
 			iconRow = element("div", "ext-interactivenaps-inaps-editor-input-row");
 		color.type = "color";
 		hex.maxLength = 7;

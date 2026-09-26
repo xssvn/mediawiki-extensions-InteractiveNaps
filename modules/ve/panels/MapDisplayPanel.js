@@ -17,7 +17,10 @@ class MapDisplayPanel {
 		const box = element("details"),
 			title = element("summary", null, mw.msg("inaps-editor-map-settings")),
 			image = element("input"),
-			imagePick = button(mw.msg("inaps-editor-file-browse")),
+			imagePick = button(
+				mw.msg("inaps-editor-file-browse"),
+				"wds-is-secondary"
+			),
 			imageRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
 			description = element("textarea"),
 			counter = element("small"),

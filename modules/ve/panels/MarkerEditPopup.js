@@ -48,17 +48,26 @@ class MarkerEditPopup {
 			counter = element("small"),
 			preview = element("div", "ext-interactivenaps-inaps-editor-preview"),
 			image = element("input"),
-			imagePick = button(mw.msg("inaps-editor-file-browse")),
+			imagePick = button(
+				mw.msg("inaps-editor-file-browse"),
+				"wds-is-secondary"
+			),
 			imageRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
 			linkUrl = new mw.widgets.TitleInputWidget({ $overlay: true }),
 			linkLabel = element("input"),
 			icon = element("input"),
-			iconPick = button(mw.msg("inaps-editor-file-browse")),
+			iconPick = button(
+				mw.msg("inaps-editor-file-browse"),
+				"wds-is-secondary"
+			),
 			iconRow = element("div", "ext-interactivenaps-inaps-editor-input-row"),
-			cloneBtn = button(mw.msg("inaps-editor-clone-marker")),
+			cloneBtn = button(
+				mw.msg("inaps-editor-clone-marker"),
+				"wds-is-secondary"
+			),
 			remove = button(
 				mw.msg("inaps-editor-delete-marker"),
-				"ext-interactivenaps-inaps-editor-danger"
+				"ext-interactivenaps-inaps-editor-danger wds-is-secondary"
 			),
 			actions = element(
 				"div",

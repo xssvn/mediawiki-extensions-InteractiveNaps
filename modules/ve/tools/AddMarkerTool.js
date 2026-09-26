@@ -21,10 +21,7 @@ class AddMarkerTool {
 			this.state.addCategory();
 		}
 		this.active = next;
-		this.button.classList.toggle(
-			"ext-interactivenaps-inaps-editor-active",
-			this.active
-		);
+		this.button.classList.toggle("wds-is-secondary", !this.active);
 		this.preview.setPlacementMode(this.active);
 		if (this.active) {
 			document.addEventListener("keydown", this.onKeyDown);

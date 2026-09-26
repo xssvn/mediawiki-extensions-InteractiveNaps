@@ -18,7 +18,11 @@ function field(label, input) {
 }
 
 function button(label, className) {
-	const node = element("button", className, label);
+	const node = element(
+		"button",
+		className ? `wds-button ${className}` : "wds-button",
+		label
+	);
 	node.type = "button";
 	return node;
 }

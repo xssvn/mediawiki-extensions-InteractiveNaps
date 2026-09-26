@@ -4,7 +4,7 @@
 	background: #fff;
 	color: #202122;
 
-	button,
+	button:not( .wds-button ),
 	input,
 	select,
 	textarea {
@@ -12,17 +12,17 @@
 		font: inherit;
 	}
 
-	button {
+	button:not( .wds-button ) {
 		padding: 6px 10px;
 		border: 1px solid #a2a9b1;
 		border-radius: 2px;
 		background: #f8f9fa;
 		cursor: pointer;
-	}
 
-	button:disabled {
-		cursor: default;
-		opacity: 0.5;
+		&:disabled {
+			cursor: default;
+			opacity: 0.5;
+		}
 	}
 }
 
@@ -36,20 +36,9 @@
 	background: #fff;
 }
 
-.ext-interactivenaps-inaps-editor .ext-interactivenaps-inaps-editor-primary {
-	border-color: #36c;
-	background: #36c;
-	color: #fff;
-	font-weight: 700;
-}
-
-.ext-interactivenaps-inaps-editor-danger {
-	color: #b32424;
-}
-
-.ext-interactivenaps-inaps-editor .ext-interactivenaps-inaps-editor-active {
-	border-color: #36c;
-	background: #eaf3ff;
+.ext-interactivenaps-inaps-editor .wds-button.ext-interactivenaps-inaps-editor-danger {
+	// wds uses !important on secondary buttons
+	color: var(--RedThemePrimary, #b32424) !important;
 }
 
 .ext-interactivenaps-inaps-editor-status {

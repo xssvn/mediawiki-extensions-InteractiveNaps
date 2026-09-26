@@ -30,16 +30,21 @@ class EditorController {
 			body = element("div", "ext-interactivenaps-inaps-editor-body"),
 			sidebar = element("aside", "ext-interactivenaps-inaps-editor-sidebar"),
 			mapElement = element("div", "ext-interactivenaps-inaps-editor-map");
-		this.undoButton = button(mw.msg("inaps-editor-undo"));
-		this.redoButton = button(mw.msg("inaps-editor-redo"));
-		this.addMarkerButton = button(mw.msg("inaps-editor-add-marker"));
-		this.saveButton = button(
-			mw.msg("inaps-editor-save"),
-			"ext-interactivenaps-inaps-editor-primary"
+		this.undoButton = button(mw.msg("inaps-editor-undo"), "wds-is-secondary");
+		this.redoButton = button(mw.msg("inaps-editor-redo"), "wds-is-secondary");
+		this.addMarkerButton = button(
+			mw.msg("inaps-editor-add-marker"),
+			"wds-is-secondary"
 		);
+		this.exitButton = button(
+			mw.msg("inaps-editor-exit"),
+			"wds-is-secondary"
+		);
+		this.saveButton = button(mw.msg("inaps-editor-save"));
 		this.status = element("div", "ext-interactivenaps-inaps-editor-status");
 		this.undoButton.addEventListener("click", () => this.state.undo());
 		this.redoButton.addEventListener("click", () => this.state.redo());
+		this.exitButton.addEventListener("click", () => this.exitEditor());
 		this.saveButton.addEventListener("click", () => this.openSaveDialog());
 		this.hint = element("div", "ext-interactivenaps-inaps-editor-hint");
 		toolbar.append(
@@ -47,6 +52,7 @@ class EditorController {
 			this.redoButton,
 			this.addMarkerButton,
 			this.status,
+			this.exitButton,
 			this.saveButton
 		);
 		this.root.classList.add("ext-interactivenaps-inaps-editor");
@@ -186,6 +192,24 @@ class EditorController {
 		return errors;
 	}
 
+	exitEditor() {
+		const leave = () => {
+			window.removeEventListener("beforeunload", this.beforeUnload);
+			window.location.assign(
+				this.config.returnUrl || mw.util.getUrl(this.config.title)
+			);
+		};
+		if (!this.state.isDirty()) {
+			leave();
+			return;
+		}
+		OO.ui.confirm(mw.msg("inaps-editor-exit-confirm")).then(result => {
+			if (result) {
+				leave();
+			}
+		});
+	}
+
 	openSaveDialog() {
 		const errors = this.validate();
 		if (errors.length) {
@@ -205,11 +229,8 @@ class EditorController {
 				"div",
 				"ext-interactivenaps-inaps-editor-dialog-actions"
 			),
-			cancel = button(mw.msg("inaps-editor-cancel")),
-			submit = button(
-				mw.msg("inaps-editor-publish"),
-				"ext-interactivenaps-inaps-editor-primary"
-			);
+			cancel = button(mw.msg("inaps-editor-cancel"), "wds-is-secondary"),
+			submit = button(mw.msg("inaps-editor-publish"));
 		error.hidden = true;
 		summary.maxLength = 255;
 		summary.placeholder = mw.msg("inaps-editor-summary-placeholder");

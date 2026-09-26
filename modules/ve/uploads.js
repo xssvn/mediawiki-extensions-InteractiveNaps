@@ -159,7 +159,10 @@ function pickFile(api, onSelect) {
 			"ext-interactivenaps-inaps-editor-filepicker-results"
 		),
 		uploadInput = element("input"),
-		uploadLabel = button(mw.msg("inaps-editor-file-upload")),
+		uploadLabel = button(
+			mw.msg("inaps-editor-file-upload"),
+			"wds-is-secondary"
+		),
 		status = element("small");
 	let closed = false;
 	const closePicker = () => {
@@ -210,10 +213,12 @@ function pickFile(api, onSelect) {
 						return;
 					}
 					names.forEach(name => {
-						const row = button(
-							name,
-							"ext-interactivenaps-inaps-editor-filepicker-entry"
+						const row = element(
+							"button",
+							"ext-interactivenaps-inaps-editor-filepicker-entry",
+							name
 						);
+						row.type = "button";
 						row.addEventListener("click", () => {
 							closePicker();
 							onSelect(name);

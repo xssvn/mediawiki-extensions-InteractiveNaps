@@ -55,6 +55,8 @@
 	"inaps-editor-save": "Toolbar save button.",
 	"inaps-editor-saved": "Status shown when the document has no unsaved changes.",
 	"inaps-editor-unsaved": "Status shown when the document has unsaved changes.",
+	"inaps-editor-exit": "Toolbar button that leaves the editor and returns to the map page.",
+	"inaps-editor-exit-confirm": "Confirmation shown when leaving the editor with unsaved changes.",
 	"inaps-editor-edit-source": "Menu link to edit the JSON source.",
 	"inaps-editor-history": "Menu link to page history.",
 	"inaps-editor-move": "Menu link to move the map page.",

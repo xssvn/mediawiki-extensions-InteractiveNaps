@@ -314,6 +314,8 @@
 				"inaps-editor-save",
 				"inaps-editor-saved",
 				"inaps-editor-unsaved",
+				"inaps-editor-exit",
+				"inaps-editor-exit-confirm",
 				"inaps-editor-edit-source",
 				"inaps-editor-history",
 				"inaps-editor-move",

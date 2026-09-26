@@ -55,6 +55,8 @@
 	"inaps-editor-save": "Save",
 	"inaps-editor-saved": "All changes saved",
 	"inaps-editor-unsaved": "Unsaved changes",
+	"inaps-editor-exit": "Exit editor",
+	"inaps-editor-exit-confirm": "You have unsaved changes. Leave the editor anyway?",
 	"inaps-editor-edit-source": "Edit source",
 	"inaps-editor-history": "History",
 	"inaps-editor-move": "Move",
