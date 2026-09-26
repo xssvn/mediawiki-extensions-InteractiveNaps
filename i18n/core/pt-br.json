@@ -3,7 +3,7 @@
 		"authors": ["Eduardoaddad", "Flaviane da Silva", "Fúlvio"]
 	},
 	"interactivenap-desc": "Permite embeber mapas interativos nas páginas da wiki.",
-	"content-model-datamap": "Mapa interativo",
+	"content-model-interactivemap": "Mapa interativo",
 	"interactivenap-doc-page-does-not-exist": "\"Documentação para esse mapa pode ser criado em [[$1]]\"",
 	"interactivenap-doc-page-header": "'''Essa é a documentação para a página [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Páginas que incluem mapas interativos",

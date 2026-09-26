@@ -13,8 +13,6 @@ declare namespace InteractiveNaps {
 
 
     interface IExposedServerSettings {
-        IsBleedingEdge: boolean;
-        IsVisualEditorEnabled: boolean;
         TabberNeueModule: string;
         CanAnonsEdit: boolean;
     }

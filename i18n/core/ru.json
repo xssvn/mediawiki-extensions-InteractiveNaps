@@ -11,7 +11,7 @@
 		]
 	},
 	"interactivenap-desc": "Позволяет встраивать интерактивные карты в вики-страницы.",
-	"content-model-datamap": "Интерактивная карта",
+	"content-model-interactivemap": "Интерактивная карта",
 	"interactivenap-doc-page-does-not-exist": "''Документация для этой страницы данных может быть создана на [[$1]]''",
 	"interactivenap-doc-page-header": "'''Это страница документации для [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Страницы, включающие интерактивные карты",
@@ -51,7 +51,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Другие фрагменты не могут быть упомянуты во фрагменте.",
 	"interactivenap-error-render-unsupported-displaymode": "Для маркера был указан режим отображения $1, но для него отсутствует поддержка. Это ошибка в коде расширения.",
 	"interactivenap-error-pf-page-does-not-exist": "Исходный код страницы карты «[[$1]]» не существует.",
-	"interactivenap-error-pf-page-invalid-content-model": "Страница «[[$1]]» должна иметь модель содержимого <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Страница «[[$1]]» должна иметь модель содержимого <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Значение максимальной ширины встраиваемой карты должно быть целым положительным числом.",
 	"interactivenap-error-pf-invalid-title": "Не указано (или недействительно) название карты.",
 	"interactivenap-error-map-validation-fail": "[[$1|Исходный код карты]] больше не проходит проверку данных. Пожалуйста, исправьте ошибки.",

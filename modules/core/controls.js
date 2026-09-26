@@ -1,6 +1,5 @@
 /** @typedef {import( './InteractiveNap.js' )} InteractiveNap */
 const {
-	isVisualEditorEnabled,
 	createDomElement,
 	createCdxIconElement,
 	getNonNull,
@@ -271,9 +270,7 @@ class EditButton extends MapControl {
 			clickHandler: () => {
 				// @ts-ignore: wrong type signature for wikiScript in the package, argument is optional
 				location.href
-					= `${mw.util.wikiScript()}?curid=${this.map.id}&action=`
-					+ (this.map.config.isINaps ? "mapedit"
-						: (isVisualEditorEnabled ? "editmap" : "edit"));
+					= `${mw.util.wikiScript()}?curid=${this.map.id}&action=mapedit`;
 			}
 		});
 	}

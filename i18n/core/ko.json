@@ -3,7 +3,7 @@
 		"authors": ["*Youngjin", "Ykhwong"]
 	},
 	"interactivenap-desc": "위키 문서에 대화형 지도를 추가할 수 있게 허용합니다.",
-	"content-model-datamap": "대화형 데이터 지도",
+	"content-model-interactivemap": "대화형 데이터 지도",
 	"interactivenap-doc-page-does-not-exist": "이 지도의 설명문서는 [[$1]]에서 만들 수 있습니다",
 	"interactivenap-doc-page-header": "'''이 문서는 [[$1]]에 대한 설명문서입니다.'''",
 	"interactivenap-category-pages-including-maps": "데이터 맵을 포함하는 문서",

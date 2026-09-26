@@ -12,7 +12,7 @@ use MediaWiki\Title\Title;
 
 class MapContentHandler extends JsonContentHandler
 {
-	public function __construct($modelId = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT)
+	public function __construct($modelId = CONTENT_MODEL_INTERACTIVENAPS)
 	{
 		parent::__construct($modelId);
 		// fandom dumps declare text/plain

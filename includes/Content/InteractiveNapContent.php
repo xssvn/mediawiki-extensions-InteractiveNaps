@@ -11,7 +11,6 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use stdClass;
 
@@ -48,8 +47,6 @@ class InteractiveNapContent extends JsonContent {
     ];
 
     private ?InteractiveNapSpec $modelCached = null;
-
-    private ?Status $validationStatus = null;
 
     public function __construct( $text, $modelId = CONTENT_MODEL_INTERACTIVENAPS ) {
         parent::__construct( $text, $modelId );
@@ -192,13 +189,5 @@ class InteractiveNapContent extends JsonContent {
 
     public function beautifyJSON() {
         return self::toJSON( $this->getData()->getValue() );
-    }
-
-    public function getValidationStatus(): Status {
-        if ( $this->validationStatus === null ) {
-            $schemaProvider = MediaWikiServices::getInstance()->getService( SchemaProvider::SERVICE_NAME );
-            $this->validationStatus = $schemaProvider->makeValidator()->validate( $this );
-        }
-        return $this->validationStatus;
     }
 }

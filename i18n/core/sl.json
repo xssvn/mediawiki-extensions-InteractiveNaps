@@ -5,7 +5,7 @@
 		]
 	},
 	"interactivenap-desc": "Omogoča vdelavo interaktivnih zemljevidov v viki strani.",
-	"content-model-datamap": "Interaktivna karta",
+	"content-model-interactivemap": "Interaktivna karta",
 	"interactivenap-doc-page-does-not-exist": "''Dokumentacijo za to karto lahko ustvarite na strani [[$1]].''",
 	"interactivenap-doc-page-header": "'''To je dokumentacijska stran za [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Strani, vključno z interaktivnimi kartami",
@@ -45,7 +45,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "V fragmentu ne smejo biti sklici na druge fragmente.",
 	"interactivenap-error-render-unsupported-displaymode": "Za označevalec je bil sporočen način prikaza $1, vendar zanj manjka podpora. To je napaka v kodi razširitve.",
 	"interactivenap-error-pf-page-does-not-exist": "Stran »[[$1]]« izvorne kode karte ne obstaja.",
-	"interactivenap-error-pf-page-invalid-content-model": "Stran »[[$1]]« mora imeti vsebinski model <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Stran »[[$1]]« mora imeti vsebinski model <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Največja širina vdelane karte mora biti celo število, večje od nič.",
 	"interactivenap-error-pf-invalid-title": "Naslov karte ni podan (ali pa je neveljaven).",
 	"interactivenap-error-map-validation-fail": "[[$1|Izvorna koda podatkovne karte]] ne prestane več preverjanja podatkov. Odpravite napake.",

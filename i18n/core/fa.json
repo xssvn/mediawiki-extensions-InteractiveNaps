@@ -6,7 +6,7 @@
 		]
 	},
 	"interactivenap-desc": "امکان جاسازی نقشه‌های تعاملی را در صفحات ویکی مهیا می‌کند.",
-	"content-model-datamap": "نقشهٔ تعاملی",
+	"content-model-interactivemap": "نقشهٔ تعاملی",
 	"interactivenap-doc-page-header": "'''این صفحه مستندات [[$1]] است'''",
 	"interactivenap-mapsrcinfo-heading-errors": "'''خطاها:''' $1",
 	"interactivenap-mapsrcinfo-heading-warnings": "'''هشدارها:''' $1",

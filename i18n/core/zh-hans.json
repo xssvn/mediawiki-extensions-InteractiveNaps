@@ -10,7 +10,7 @@
 		]
 	},
 	"interactivenap-desc": "允许在Wiki页面中嵌入一个可交互地图。",
-	"content-model-datamap": "交互式地图",
+	"content-model-interactivemap": "交互式地图",
 	"interactivenap-doc-page-does-not-exist": "''此地图的文档可在 [[$1]] 中创建。''",
 	"interactivenap-doc-page-header": "'''此页面是 [[$1]] 的文档。'''",
 	"interactivenap-category-pages-including-maps": "包含交互式地图的页面",
@@ -50,7 +50,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "片段中不得引用其他片段。",
 	"interactivenap-error-render-unsupported-displaymode": "有标记报告其需使用显示模式$1，但缺少支持。这是扩展代码中的一个错误。",
 	"interactivenap-error-pf-page-does-not-exist": "地图源代码页面“[[$1]]”不存在。",
-	"interactivenap-error-pf-page-invalid-content-model": "页面“[[$1]]”必须具有<code>{{int:content-model-datamap}}</code>的内容模型。",
+	"interactivenap-error-pf-page-invalid-content-model": "页面“[[$1]]”必须具有<code>{{int:content-model-interactivemap}}</code>的内容模型。",
 	"interactivenap-error-pf-max-width-invalid": "地图嵌入的最大宽度必须是大于零的整数。",
 	"interactivenap-error-pf-invalid-title": "地图标题未给出或无效。",
 	"interactivenap-error-map-validation-fail": "[[$1|数据地图的源代码]]不再能通过数据验证。请修复错误。",

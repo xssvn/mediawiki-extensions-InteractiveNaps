@@ -4,7 +4,7 @@ namespace MediaWiki\Extension\InteractiveNaps\API;
 use LogicException;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
-use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
+use MediaWiki\Extension\InteractiveNaps\Compat\MapContent;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessorFactory;
 use MediaWiki\MediaWikiServices;
@@ -238,8 +238,8 @@ class ApiQueryInteractiveNapEndpoint extends ApiBase {
         $content = $revision->getContent( SlotRecord::MAIN, RevisionRecord::FOR_PUBLIC, null );
 
         // Make sure the page is a data map
-        if ( !( $content instanceof InteractiveNapContent ) ) {
-            $this->dieWithError( [ 'contentmodel-mismatch', $content->getModel(), 'datamap' ] );
+        if ( !( $content instanceof MapContent ) ) {
+            $this->dieWithError( [ 'contentmodel-mismatch', $content->getModel(), CONTENT_MODEL_INTERACTIVENAPS ] );
         }
 
         // Cast content to a data model

@@ -12,7 +12,7 @@
 		]
 	},
 	"interactivenap-desc": "Permet l'intégration de cartes interactives dans les pages du wiki.",
-	"content-model-datamap": "Carte interactive",
+	"content-model-interactivemap": "Carte interactive",
 	"interactivenap-doc-page-does-not-exist": "''La documentation pour cette carte peut être créée à [[$1]]''",
 	"interactivenap-doc-page-header": "'''Ceci est la page de documentation pour [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Pages incluant des cartes interactives",
@@ -52,7 +52,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "D'autres fragments ne peuvent pas être référencés dans un fragment.",
 	"interactivenap-error-render-unsupported-displaymode": "Le mode d'affichage $1 a été notifié comme étant un marqueur, mais n'est pas prise en charge. Il s'agit d'un bug dans le code de l'extension.",
 	"interactivenap-error-pf-page-does-not-exist": "La page « [[$1]] » du code source de la carte n’existe pas.",
-	"interactivenap-error-pf-page-invalid-content-model": "La page « [[$1]] » doit utiliser <code>{{int:content-model-datamap}}</code> comme modèle de contenu.",
+	"interactivenap-error-pf-page-invalid-content-model": "La page « [[$1]] » doit utiliser <code>{{int:content-model-interactivemap}}</code> comme modèle de contenu.",
 	"interactivenap-error-pf-max-width-invalid": "La largeur maximale de la carte intégrée doit être un nombre entier supérieur à zéro.",
 	"interactivenap-error-pf-invalid-title": "Titre de carte manquant (ou invalide) donné.",
 	"interactivenap-error-map-validation-fail": "Les données de la carte [[$1|code source de la carte de données]] ne peuvent plus être validées. Veuillez d'abord corriger les erreurs.",

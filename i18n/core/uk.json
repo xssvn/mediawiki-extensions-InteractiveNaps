@@ -5,7 +5,7 @@
 			"Ата"
 		]
 	},
-	"content-model-datamap": "Інтерактивна мапа",
+	"content-model-interactivemap": "Інтерактивна мапа",
 	"interactivenap-doc-page-does-not-exist": "''Документацію для цієї мапи можна створити у [[$1]]''",
 	"interactivenap-doc-page-header": "'''Це сторінка документації для [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Сторінки, що включають інтерактивні мапи",

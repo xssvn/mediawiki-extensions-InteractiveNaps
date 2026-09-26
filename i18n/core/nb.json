@@ -6,7 +6,7 @@
 		]
 	},
 	"interactivenap-desc": "Tillater innebygde, interaktive kart på wikisider.",
-	"content-model-datamap": "Interaktivt kart",
+	"content-model-interactivemap": "Interaktivt kart",
 	"interactivenap-doc-page-does-not-exist": "''Dokumentasjon for dette kartet kan opprettes på [[$1]]''",
 	"interactivenap-doc-page-header": "'''Dette er dokumentasjonssiden for [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Sider med interaktive kart",

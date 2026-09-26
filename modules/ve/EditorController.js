@@ -244,6 +244,7 @@ class EditorController {
 			contentmodel: "interactivemap",
 			contentformat: "application/json",
 			summary,
+			isinteractivenapsve: 1,
 			watchlist: watch ? "watch" : "unwatch"
 		};
 		if (this.config.basetimestamp) {

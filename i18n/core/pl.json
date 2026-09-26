@@ -12,7 +12,7 @@
 		]
 	},
 	"interactivenap-desc": "Umożliwia osadzanie interaktywnych map na stronach wiki.",
-	"content-model-datamap": "Interaktywna mapa",
+	"content-model-interactivemap": "Interaktywna mapa",
 	"interactivenap-doc-page-does-not-exist": "''Dokumentacja dla tej mapy może zostać utworzona pod nazwą [[$1]]''",
 	"interactivenap-doc-page-header": "'''To jest strona dokumentacji dla [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Strony zawierające interaktywne mapy",
@@ -51,7 +51,7 @@
 	"interactivenap-error-validatespec-map-bad-mixin": "Strona fragmentu „<code>$1</code>” musi istnieć i używać modelu zawartości <code>Interaktywna mapa</code>, a także być poprawna składniowo i strukturalnie.",
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "W danym fragmencie nie można odwoływać się do innych fragmentów.",
 	"interactivenap-error-pf-page-does-not-exist": "Strona mapy danych „[[$1]]” nie istnieje.",
-	"interactivenap-error-pf-page-invalid-content-model": "Strona „[[$1]]” musi mieć model zawartości <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Strona „[[$1]]” musi mieć model zawartości <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-background-name-fallback": "Bez tytułu",
 	"interactivenap-legend-label": "Zawartość",
 	"interactivenap-javascript-required": "Aby ta mapa działała, JavaScript musi być włączony. Jeśli mapa nie została wyświetlona poniżej, prawdopodobnie oznacza to, że wyłączono obsługę JavaScript.",

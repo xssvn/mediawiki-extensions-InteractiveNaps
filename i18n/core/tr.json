@@ -11,7 +11,7 @@
 		]
 	},
 	"interactivenap-desc": "Etkileşimli haritaların viki sayfalarına yerleştirilmesine izin verir.",
-	"content-model-datamap": "Etkileşimli Harita",
+	"content-model-interactivemap": "Etkileşimli Harita",
 	"interactivenap-doc-page-does-not-exist": "''Bu haritanın belgelemesi [[$1]] sayfasında oluşturulabilir''",
 	"interactivenap-doc-page-header": "'''Bu, [[$1]] belgeleme sayfasıdır'''",
 	"interactivenap-category-pages-including-maps": "Etkileşimli haritalar içeren sayfalar",

@@ -5,7 +5,7 @@
 		]
 	},
 	"interactivenap-desc": "Erméiglecht d'Abette vun interaktive Kaarten op Wikisäiten.",
-	"content-model-datamap": "Interaktiv Kaart",
+	"content-model-interactivemap": "Interaktiv Kaart",
 	"interactivenap-doc-page-does-not-exist": "''D'Dokumentatioun fir dës Kaart kann op [[$1]] ugeluecht ginn''",
 	"interactivenap-doc-page-header": "'''Dat hei ass d'Dokumentatiounssäit fir [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Säite mat interaktive Kaarten",

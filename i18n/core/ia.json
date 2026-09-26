@@ -3,7 +3,7 @@
 		"authors": ["McDutchie"]
 	},
 	"interactivenap-desc": "Permitte le incorporation de cartas geographic interactive in paginas wiki.",
-	"content-model-datamap": "Carta interactive",
+	"content-model-interactivemap": "Carta interactive",
 	"interactivenap-doc-page-does-not-exist": "''Le documentation pro iste carta pote esser create in [[$1]]''",
 	"interactivenap-doc-page-header": "'''Iste es le pagina de documentation pro [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Paginas que include cartas interactive",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Non es possibile facer referentia a altere fragmentos in un fragmento.",
 	"interactivenap-error-render-unsupported-displaymode": "Le modo de visualisation $1 ha essite reportate como marcator, ma le supporto pro illo manca. Isto es un error in le codice del extension.",
 	"interactivenap-error-pf-page-does-not-exist": "Le pagina de codice fonte de carta “[[$1]]” non existe.",
-	"interactivenap-error-pf-page-invalid-content-model": "Le pagina “[[$1]]” debe esser del modello de contento <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Le pagina “[[$1]]” debe esser del modello de contento <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Le latitude maxime del carta incorporate debe esser un numero integre superior a zero.",
 	"interactivenap-error-pf-invalid-title": "Le titulo de carta manca (o non es valide).",
 	"interactivenap-error-map-validation-fail": "Le [[$1|codice fonte del carta de datos]] non passa plus le validation de datos. Per favor corrige le errores.",

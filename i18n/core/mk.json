@@ -3,7 +3,7 @@
 		"authors": ["Bjankuloski06"]
 	},
 	"interactivenap-desc": "Овозможува вградување на интерактивни карти во викистраници.",
-	"content-model-datamap": "Интерактивна карта",
+	"content-model-interactivemap": "Интерактивна карта",
 	"interactivenap-doc-page-does-not-exist": "''Документацијата за оваа карта може да ја создадете на [[$1]]''",
 	"interactivenap-doc-page-header": "'''Ова е страница за документација на [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Страници со интерактивни карти",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Во одломка не може да се повикуваат други одломки.",
 	"interactivenap-error-render-unsupported-displaymode": "За обележувачот е пријавен приказниот режим $1, но за него отсуствува поддршка. Ова е грешка во кодот на додатокот.",
 	"interactivenap-error-pf-page-does-not-exist": "Страницата „[[$1]]“ со изворен код на карта не постои.",
-	"interactivenap-error-pf-page-invalid-content-model": "Страницата „[[$1]]“ мора да го има содржинскиот модел <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Страницата „[[$1]]“ мора да го има содржинскиот модел <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Најголемата ширина на вметнатата карта мора да биде цел број поголем од нула.",
 	"interactivenap-error-pf-invalid-title": "Нема зададено наслов на картата (или зададеното е неважечко).",
 	"interactivenap-error-map-validation-fail": "[[$1|Изворниот код на податочната карта]] повеќе не ја задоволува проверката. Поправете ги грешките.",

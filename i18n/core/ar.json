@@ -10,7 +10,7 @@
 		]
 	},
 	"interactivenap-desc": "يسمح بتضمين الخرائط التفاعلية في صفحات الويكي.",
-	"content-model-datamap": "خريطة تفاعلية",
+	"content-model-interactivemap": "خريطة تفاعلية",
 	"interactivenap-doc-page-does-not-exist": "''يمكن إنشاء صفحة توثيق لهذه الخريطة في [[$1]]''",
 	"interactivenap-doc-page-header": "'''هذه صفحة التوثيق لـ [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "الصفحات التي تحتوي على خرائط تفاعلية",
@@ -50,7 +50,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "لا يجوز الإشارة إلى أجزاء أخرى في جزء واحد.",
 	"interactivenap-error-render-unsupported-displaymode": "تم الإبلاغ عن وضع العرض $1 لعلامة، ولكن دعمه مفقود. هذا خلل في كود الإضافة.",
 	"interactivenap-error-pf-page-does-not-exist": "صفحة رمز مصدر الخريطة \"[[$1]]\" غير موجودة.",
-	"interactivenap-error-pf-page-invalid-content-model": "يجب أن تحتوي الصفحة \"[[$1]]\" على نموذج محتوى <code>{{int:content-model-datamap}}</code> .",
+	"interactivenap-error-pf-page-invalid-content-model": "يجب أن تحتوي الصفحة \"[[$1]]\" على نموذج محتوى <code>{{int:content-model-interactivemap}}</code> .",
 	"interactivenap-error-pf-max-width-invalid": "يجب أن يكون الحد الأقصى لعرض الخريطة المضمنة عددًا صحيحًا أكبر من الصفر.",
 	"interactivenap-error-pf-invalid-title": "لم يتم تقديم عنوان للخريطة (أو عنوان غير صالح).",
 	"interactivenap-error-map-validation-fail": "لم يعد [[$1|كود مصدر خريطة البيانات]] يجتاز التحقق من البيانات. يُرجى تصحيح الأخطاء.",

@@ -4,7 +4,7 @@
 			"Римма"
 		]
 	},
-	"content-model-datamap": "Даннӧйезлӧн интерактивнӧй карта",
+	"content-model-interactivemap": "Даннӧйезлӧн интерактивнӧй карта",
 	"interactivenap-doc-page-does-not-exist": "Эта карталӧ кабалаэз позьӧ лӧсьӧтны [[$1]] адрес сьӧрті",
 	"interactivenap-category-maps-failing-validation": "Картаэз,кӧдна эз прӧдитӧ юортӧммезлісь прӧверитӧм",
 	"interactivenap-mapsrcinfo-internal-page": "Эта листбок вылын карталӧн медодзза кодыс.Сэтчӧ оз позь веськыта пырны и сія оз ло петкӧтлӧма ӧтуввезлӧн кошшан системаын. Эта пыдди сійӧ колӧ сюйыштны статьяӧ.",

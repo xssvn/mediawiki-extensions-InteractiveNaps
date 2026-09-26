@@ -3,7 +3,7 @@
 		"authors": ["Stefan2255"]
 	},
 	"interactivenap-desc": "Tillåter inbäddning av interaktiva kartor på wikisidor.",
-	"content-model-datamap": "Interaktiv karta",
+	"content-model-interactivemap": "Interaktiv karta",
 	"interactivenap-doc-page-does-not-exist": "''Dokumentationen för denna modul kan skapas på [[$1]]''",
 	"interactivenap-doc-page-header": "'''Detta är dokumentationssidan för [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Sidor som inkluderar interaktiva kartor",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Andra fragment får inte refereras i ett fragment.",
 	"interactivenap-error-render-unsupported-displaymode": "Visningsläget $1 har rapporterats för en markör, men stöd saknas för det. Detta är en bugg i tilläggets kod.",
 	"interactivenap-error-pf-page-does-not-exist": "Kartans källkodssida \"[[$1]]\" finns inte.",
-	"interactivenap-error-pf-page-invalid-content-model": "Sidan \"[[$1]]\" måste ha en innehållsmodell av typen <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "Sidan \"[[$1]]\" måste ha en innehållsmodell av typen <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Maximal bredd för kartinbäddningen måste vara ett heltal större än noll.",
 	"interactivenap-error-pf-invalid-title": "Ingen (eller ogiltig) karttitel angiven.",
 	"interactivenap-error-map-validation-fail": "[[$1|Datakartans källkod]] klarar inte längre datavalideringen. Vänligen åtgärda felen.",

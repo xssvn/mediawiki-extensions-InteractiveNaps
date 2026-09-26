@@ -2,7 +2,6 @@
 namespace MediaWiki\Extension\InteractiveNaps;
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\MainConfigNames;
 
 class ExtensionConfig {
     public const SERVICE_NAME = 'InteractiveNaps.Config';
@@ -11,8 +10,6 @@ class ExtensionConfig {
      * @internal Use only in ServiceWiring
      */
     public const CONSTRUCTOR_OPTIONS = [
-        // MW
-        MainConfigNames::ExtensionAssetsPath,
         // InteractiveNaps
         ConfigNames::NamespaceId,
         ConfigNames::ApiCacheSettings,
@@ -22,13 +19,8 @@ class ExtensionConfig {
         ConfigNames::ParserExpansionLimit,
         ConfigNames::UseInProcessParserCache,
         ConfigNames::LinksUpdateBudget,
-        ConfigNames::PublicSchemaPath,
         ConfigNames::EnableMapLazyLoading,
         ConfigNames::EnableTransclusionAlias,
-        ConfigNames::EnableVisualEditor,
-        ConfigNames::EnableCreateMap,
-        ConfigNames::EnableInteractiveNaps,
-        ConfigNames::EnableExperimentalFeatures,
         ConfigNames::EnableLoadMapButton,
         ConfigNames::UseCodeEditor,
         ConfigNames::UseCodeMirror,
@@ -104,41 +96,16 @@ class ExtensionConfig {
         return $this->options->get( ConfigNames::LinksUpdateBudget );
     }
 
-    public function getPublicSchemaPath(): string {
-        $retval = $this->options->get( ConfigNames::PublicSchemaPath );
-        if ( !$retval ) {
-            $extensionAssetsPath = $this->options->get( MainConfigNames::ExtensionAssetsPath );
-            $retval = "$extensionAssetsPath/InteractiveNaps";
-        }
-        return $retval;
-    }
-
     public function isTransclusionAliasEnabled(): bool {
         return $this->options->get( ConfigNames::EnableTransclusionAlias );
-    }
-
-    public function isVisualEditorEnabled(): bool {
-        return $this->hasExperimentalFeatures() && $this->options->get( ConfigNames::EnableVisualEditor );
     }
 
     public function isMapLazyLoadingEnabled(): bool {
         return $this->options->get( ConfigNames::EnableMapLazyLoading );
     }
 
-    public function isCreateMapEnabled(): bool {
-        return $this->options->get( ConfigNames::EnableCreateMap );
-    }
-
     public function isLoadMapButtonEnabled(): bool {
         return $this->isMapLazyLoadingEnabled() && $this->options->get( ConfigNames::EnableLoadMapButton );
-    }
-
-    public function isInteractiveNapsEnabled(): bool {
-        return $this->options->get( ConfigNames::EnableInteractiveNaps );
-    }
-
-    public function hasExperimentalFeatures(): bool {
-        return $this->options->get( ConfigNames::EnableExperimentalFeatures );
     }
 
     public function shouldUseCodeEditor(): bool {

@@ -16,7 +16,7 @@
 	},
 
 	"MessagesDirs": {
-		"InteractiveNaps": ["i18n/core", "i18n/createmap", "i18n/ve", "i18n/inaps"]
+		"InteractiveNaps": ["i18n/core", "i18n/ve", "i18n/inaps"]
 	},
 	"ExtensionMessagesFiles": {
 		"InteractiveNapsMagic": "i18n/Magic.php",
@@ -34,7 +34,7 @@
 			"id": 2900,
 			"constant": "NS_MAP",
 			"name": "Map",
-			"defaultcontentmodel": "wikitext",
+			"defaultcontentmodel": "interactivemap",
 			"subpages": true,
 			"conditional": true
 		},
@@ -71,11 +71,6 @@
 				"interactivenap-interact-scroll-mac"
 			],
 			"targets": ["desktop", "mobile"]
-		},
-
-		"ext.interactivenaps.ve.icons": {
-			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
-			"icons": ["add", "check", "close", "edit", "image"]
 		},
 
 		"ext.interactivenaps.icons": {
@@ -234,65 +229,6 @@
 			],
 			"targets": ["desktop", "mobile"]
 		},
-		"ext.interactivenaps.createMap": {
-			"es6": true,
-			"dependencies": [
-				"oojs-ui-core",
-				"oojs-ui-widgets",
-				"oojs-ui-windows",
-				"mediawiki.widgets",
-				"mediawiki.Uri",
-				"ext.interactivenaps.ve.icons"
-			],
-			"packageFiles": [
-				"createMap/main.js",
-				"createMap/creationDialog.js",
-				"core/enums.js",
-
-				{
-					"name": "config.json",
-					"callback": "MediaWiki\\Extension\\InteractiveNaps\\HookHandler::getCreateMapConfig"
-				}
-			],
-			"styles": ["createMap/css/all.less"],
-			"messages": [
-				"interactivenap-vec-beta-notice",
-
-				"interactivenap-ve-cancel",
-				"interactivenap-ve-skip",
-				"interactivenap-vec-title",
-				"interactivenap-vec-intro",
-				"interactivenap-vec-select-crs-origin",
-				"interactivenap-vec-crs-top-left",
-				"interactivenap-vec-crs-bottom-left",
-				"interactivenap-vec-select-crs",
-				"interactivenap-vec-crs-percent",
-				"interactivenap-vec-crs-image",
-				"interactivenap-vec-crs-custom",
-				"interactivenap-vec-select-background",
-				"interactivenap-vec-note-image-size",
-				"interactivenap-vec-error-bad-file-type",
-				"interactivenap-vec-error-poor-file-type",
-				"interactivenap-vec-extra-options",
-				"interactivenap-vec-toggle-coord-display",
-				"interactivenap-vec-toggle-zoom",
-				"interactivenap-vec-toggle-search",
-				"interactivenap-vec-toggle-search-tabber",
-				"interactivenap-vec-toggle-uid-requirement",
-				"interactivenap-vec-submit",
-				"interactivenap-vec-example-group-id",
-				"interactivenap-vec-example-group-name",
-				"interactivenap-vec-example-marker"
-			],
-			"targets": ["desktop"]
-		},
-
-		"ext.interactivenaps.createMapLazy": {
-			"es6": true,
-			"packageFiles": ["createMapLazy/main.js"],
-			"targets": ["desktop"]
-		},
-
 		"ext.interactivenaps.inaps.editor": {
 			"es6": true,
 			"dependencies": [
@@ -421,7 +357,7 @@
 		}
 	},
 	"ContentHandlers": {
-		"datamap": "MediaWiki\\Extension\\InteractiveNaps\\Content\\InteractiveNapContentHandler"
+		"interactivemap": "MediaWiki\\Extension\\InteractiveNaps\\Compat\\MapContentHandler"
 	},
 	"SpecialPages": {
 		"AllMaps": "MediaWiki\\Extension\\InteractiveNaps\\Compat\\SpecialAllMaps"
@@ -497,35 +433,12 @@
 		"FullLinksUpdateBudget": {
 			"value": 0.5
 		},
-		"PublicSchemaPath": {
-			"description": [
-				"Public path (relative to the canonical server name) where JSON schema of the extension can be found.",
-				"Most people do not need to adjust this; this is relevant if your $wgExtensionAssetsPath has no",
-				"persistence guarantee.",
-				"",
-				"Changing this will most likely require updating all maps' $schema property, unless they're using any",
-				"of the universal schema links (wiki-gg-oss GitHub).",
-				"",
-				"By default (if set to null), this is set to $wgExtensionAssetsPath/InteractiveNaps."
-			],
-			"value": null
-		},
 		"EnableMapLazyLoading": {
 			"description": "Temporary feature flag so it's easier to disable lazy-loading if the world gets set on fire",
 			"value": true
 		},
-		"EnableVisualEditor": {
-			"value": true
-		},
-		"EnableCreateMap": {
-			"value": false
-		},
 		"EnableTransclusionAlias": {
 			"value": true
-		},
-		"EnableInteractiveNaps": {
-			"description": "Enable the Fandom-compatible InteractiveNaps content model.",
-			"value": false
 		},
 		"EnableLoadMapButton": {
 			"value": false
@@ -536,10 +449,6 @@
 		},
 		"UseCodeMirror": {
 			"description": "Whether to use the CodeMirror extension when editing map JSON. Ignored if $wgInteractiveNapsUseCodeEditor is true.",
-			"value": false
-		},
-		"AllowExperimentalFeatures": {
-			"description": "Whether to enable experimental features.",
 			"value": false
 		}
 	},

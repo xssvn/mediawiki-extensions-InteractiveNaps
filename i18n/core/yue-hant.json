@@ -7,7 +7,7 @@
 		]
 	},
 	"interactivenap-desc": "允許將互動地圖嵌入到維基版。",
-	"content-model-datamap": "互動地圖",
+	"content-model-interactivemap": "互動地圖",
 	"interactivenap-doc-page-does-not-exist": "''呢張地圖嘅文件可能會喺[[$1]]度建立''",
 	"interactivenap-doc-page-header": "'''呢個係[[$1]]嘅文件版'''",
 	"interactivenap-category-pages-including-maps": "包括互動地圖嘅版",
@@ -47,7 +47,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "其他片段可能唔會喺片段入面參考。",
 	"interactivenap-error-render-unsupported-displaymode": "顯示模式$1已經報告咗標記，但係缺少支援。呢個係擴充程式嘅程式碼入面嘅錯誤。",
 	"interactivenap-error-pf-page-does-not-exist": "地圖源碼頁面\"[[$1]]\"唔存在。",
-	"interactivenap-error-pf-page-invalid-content-model": "\"[[$1]]\"頁面嘅內容模型必須係<code>{{int:content-model-datamap}}</code>。",
+	"interactivenap-error-pf-page-invalid-content-model": "\"[[$1]]\"頁面嘅內容模型必須係<code>{{int:content-model-interactivemap}}</code>。",
 	"interactivenap-error-pf-max-width-invalid": "地圖嵌入嘅最大闊度必須係大過零嘅整數。",
 	"interactivenap-error-pf-invalid-title": "冇畀到（或者無效）嘅地圖標題。",
 	"interactivenap-error-map-validation-fail": "[[$1|數據地圖嘅源碼]]唔再通過數據驗證。唔該修正返啲錯誤。",

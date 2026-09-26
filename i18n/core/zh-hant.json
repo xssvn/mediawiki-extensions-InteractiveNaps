@@ -3,7 +3,7 @@
 		"authors": ["Kly", "LowensteinYang", "Winston Sung"]
 	},
 	"interactivenap-desc": "允許將互動式地圖嵌入wiki頁面。",
-	"content-model-datamap": "互動式地圖",
+	"content-model-interactivemap": "互動式地圖",
 	"interactivenap-doc-page-does-not-exist": "''此地圖的文檔可以在[[$1]]中建立''",
 	"interactivenap-doc-page-header": "'''此頁面為[[$1]]的說明文件'''",
 	"interactivenap-category-pages-including-maps": "包含互動式地圖的頁面",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "在片段裡不可引用其他片段。",
 	"interactivenap-error-render-unsupported-displaymode": "已報告標記的顯示模式 $1，但缺少支援。這是擴充程式碼中的錯誤。",
 	"interactivenap-error-pf-page-does-not-exist": "地圖來源代碼頁面「[[$1]]」不存在。",
-	"interactivenap-error-pf-page-invalid-content-model": "頁面「[[$1]]」必須要有<code>{{int:content-model-datamap}}</code>的內容模型。",
+	"interactivenap-error-pf-page-invalid-content-model": "頁面「[[$1]]」必須要有<code>{{int:content-model-interactivemap}}</code>的內容模型。",
 	"interactivenap-error-pf-max-width-invalid": "嵌入地圖的最大寬度必須是大於零的整數。",
 	"interactivenap-error-pf-invalid-title": "未給予地圖標題（或標題無效）。",
 	"interactivenap-error-map-validation-fail": "[[$1|資料地圖的原始碼]]已不再能通過資料驗證。請修正錯誤。",

@@ -16,10 +16,7 @@ class SpecialAllMaps extends SpecialPage
 
 	public function __construct()
 	{
-		$config = MediaWikiServices::getInstance()->get(
-			ExtensionConfig::SERVICE_NAME,
-		);
-		parent::__construct("AllMaps", "", $config->isInteractiveNapsEnabled());
+		parent::__construct("AllMaps");
 	}
 
 	public function getDescription(): Message
@@ -35,23 +32,14 @@ class SpecialAllMaps extends SpecialPage
 		$config = MediaWikiServices::getInstance()->get(
 			ExtensionConfig::SERVICE_NAME,
 		);
-		if (!$config->isInteractiveNapsEnabled()) {
-			$this->getOutput()->addHTML(
-				Html::element(
-					"div",
-					["class" => "errorbox"],
-					"InteractiveNaps is disabled.",
-				),
-			);
-			return;
-		}
+		$namespaceId = $config->getNamespaceId();
 
 		$mapName = trim($this->getRequest()->getText("mapname"));
 		if ($mapName !== "") {
-			$title = Title::makeTitleSafe($config->getNamespaceId(), $mapName);
+			$title = Title::makeTitleSafe($namespaceId, $mapName);
 			if ($title) {
 				$this->getOutput()->redirect(
-					$title->getLocalURL(["action" => "edit"]),
+					$title->getLocalURL(["action" => "mapedit"]),
 				);
 				return;
 			}
@@ -64,7 +52,7 @@ class SpecialAllMaps extends SpecialPage
 		$this->getOutput()->addHTML($this->makeCreateForm());
 
 		$offset = max(0, $this->getRequest()->getInt("offset"));
-		$rows = $this->loadRows($config->getNamespaceId(), $offset);
+		$rows = $this->loadRows($namespaceId, $offset);
 		$hasNext = count($rows) > self::PAGE_SIZE;
 		if ($hasNext) {
 			array_pop($rows);
@@ -106,10 +94,7 @@ class SpecialAllMaps extends SpecialPage
 			])
 			->where([
 				"page_namespace" => $namespace,
-				"page_content_model" => [
-					CONTENT_MODEL_INTERACTIVENAPS,
-					CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT,
-				],
+				"page_content_model" => CONTENT_MODEL_INTERACTIVENAPS,
 			])
 			->orderBy("page_title")
 			->limit(self::PAGE_SIZE + 1)
@@ -135,7 +120,7 @@ class SpecialAllMaps extends SpecialPage
 					"placeholder" => $this->msg("newpage")->text(),
 					"aria-label" => $this->msg("newpage")->text(),
 				]) .
-				Html::submitButton($this->msg("interactivenap-vec-title")->text(), [
+				Html::submitButton($this->msg("interactivenap-create-map")->text(), [
 					"class" => "mw-ui-button mw-ui-progressive",
 				]),
 		);

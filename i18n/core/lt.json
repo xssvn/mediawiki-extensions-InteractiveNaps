@@ -3,7 +3,7 @@
 		"authors": ["Nokeoo"]
 	},
 	"interactivenap-desc": "Leidžia įterpti interaktyvius žemėlapius į viki puslapius.",
-	"content-model-datamap": "Interaktyvus duomenų žemėlapis",
+	"content-model-interactivemap": "Interaktyvus duomenų žemėlapis",
 	"interactivenap-doc-page-does-not-exist": "''Šio žemėlapio dokumentacija gali būti sukurta [[$1]]''",
 	"interactivenap-doc-page-header": "'''Tai yra [[$1]] dokumentacijos puslapis'''",
 	"interactivenap-category-pages-including-maps": "Puslapiai su duomenų žemėlapiais",

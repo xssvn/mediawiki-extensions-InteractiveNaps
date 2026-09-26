@@ -20,7 +20,7 @@ class MapContent extends InteractiveNapContent
 
 	public function __construct(
 		$text,
-		$modelId = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT,
+		$modelId = CONTENT_MODEL_INTERACTIVENAPS,
 	) {
 		parent::__construct($text, $modelId);
 	}

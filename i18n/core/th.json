@@ -6,7 +6,7 @@
 		]
 	},
 	"interactivenap-desc": "อนุญาตให้ฝังแผนที่ข้อมูลแบบโต้ตอบตอบลงในหน้าวิกิ",
-	"content-model-datamap": "แผนที่แบบ Interactive",
+	"content-model-interactivemap": "แผนที่แบบ Interactive",
 	"interactivenap-doc-page-does-not-exist": "''เอกสารประกอบสำหรับหน้านี้ถูกสร้างขึ้นที่ [[$1]]''",
 	"interactivenap-doc-page-header": "'''เอกสารประกอบนี้สำหรับ [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "บทความที่มีแผนที่เชิงโต้ตอบ",

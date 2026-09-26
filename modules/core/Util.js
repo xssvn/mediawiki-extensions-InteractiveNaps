@@ -26,22 +26,6 @@ module.exports = Object.freeze({
 	MAX_GROUP_ICON_SIZE: 20,
 
 	/**
-	 * Whether experimental features have been enabled server-side.
-	 *
-	 * @constant
-	 * @type {boolean}
-	 */
-	isBleedingEdge: serverSettings.IsBleedingEdge,
-
-	/**
-	 * Whether visual editor is enabled server-side.
-	 *
-	 * @constant
-	 * @type {boolean}
-	 */
-	isVisualEditorEnabled: serverSettings.IsVisualEditorEnabled,
-
-	/**
 	 * Whether anonymous users can edit pages.
 	 *
 	 * @constant

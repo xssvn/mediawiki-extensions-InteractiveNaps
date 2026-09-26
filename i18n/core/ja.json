@@ -12,7 +12,7 @@
 		]
 	},
 	"interactivenap-desc": "インタラクティブな地図をウィキのページに埋め込むことができます。",
-	"content-model-datamap": "対話型データマップ",
+	"content-model-interactivemap": "対話型データマップ",
 	"interactivenap-doc-page-does-not-exist": "''このデータページのドキュメントは、[[$1]]で作成できます''",
 	"interactivenap-doc-page-header": "'''これは[[$1]]のドキュメントページです'''",
 	"interactivenap-category-pages-including-maps": "データマップを含むページ",

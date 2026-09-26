@@ -1,7 +1,6 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps\ParserFunctions;
 
-use MediaWiki\Extension\InteractiveNaps\Content\InteractiveNapContent;
 use MediaWiki\Extension\InteractiveNaps\Compat\MapContent;
 use MediaWiki\Extension\InteractiveNaps\Compat\MapConverter;
 use MediaWiki\Extension\InteractiveNaps\Rendering\EmbedRenderOptions;
@@ -39,7 +38,7 @@ final class MapEmbedder
 		}
 
 		$content = $revision?->getContent(SlotRecord::MAIN, RevisionRecord::RAW);
-		if (!($content instanceof InteractiveNapContent)) {
+		if (!($content instanceof MapContent)) {
 			return CommonUtilities::wrapError(
 				"interactivenap-error-pf-page-invalid-content-model",
 				wfEscapeWikiText($title->getFullText()),
@@ -56,7 +55,7 @@ final class MapEmbedder
 			);
 		}
 
-		if ($content instanceof MapContent && $options->displayGroups !== null) {
+		if ($options->displayGroups !== null) {
 			$options->displayGroups = array_values(array_map(
 				static fn( string $id ): string => MapConverter::categoryKey( trim( $id ) ),
 				array_filter(
@@ -73,7 +72,7 @@ final class MapEmbedder
 
 		$embed->prepareOutput();
 		$html = $embed->getHtml($options);
-		if ($fandomDefaults && $content instanceof MapContent) {
+		if ($fandomDefaults) {
 			$id = "ext-interactivenaps-transclusion-" . ++self::$instance;
 			$html = Html::rawElement(
 				"div",

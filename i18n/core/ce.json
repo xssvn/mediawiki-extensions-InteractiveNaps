@@ -6,7 +6,7 @@
 		]
 	},
 	"interactivenap-desc": "Вики-агӀонаш чу интерактиван картанаш чудаха аьтто бо.",
-	"content-model-datamap": "Интерактиван карта",
+	"content-model-interactivemap": "Интерактиван карта",
 	"interactivenap-doc-page-does-not-exist": "''ХӀокху хаамийн агӀонан документаци кхолла йиш йу [[$1]] тӀехь''",
 	"interactivenap-doc-page-header": "'''ХӀара документацин агӀо йу [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "АгӀонаш, йукъахь картанаш а",
@@ -46,7 +46,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Кхийолу фрагменташ хьахо йиш йац фрагментехь.",
 	"interactivenap-error-render-unsupported-displaymode": "Маркер билгалйаьккхина йара $1 раж гайта, амма лелош йац. ХӀара шордаран кодехь гӀалат ду.",
 	"interactivenap-error-pf-page-does-not-exist": "Картин йуьхьанцара кодан агӀо \"[[$1]]\" йац.",
-	"interactivenap-error-pf-page-invalid-content-model": "«[[$1]]» агӀонан чулацаман модель хила йеза <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "«[[$1]]» агӀонан чулацаман модель хила йеза <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Чуйдиллинчу картин максимум маьӀна хила деза дика дерриг терахь.",
 	"interactivenap-error-pf-invalid-title": "Картин цӀе билгалйаьккхина йац (йа нийса йац).",
 	"interactivenap-error-map-validation-fail": "[[$1|Картин йуьхьанцара код]] кхин чекх ца йолу хаамаш бакъбар. Дехар до, нисде гӀалаташ.",

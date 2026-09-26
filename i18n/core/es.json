@@ -10,7 +10,7 @@
 		]
 	},
 	"interactivenap-desc": "Permite insertar mapas interactivos en las páginas de la wiki.",
-	"content-model-datamap": "Mapa de datos interactivo",
+	"content-model-interactivemap": "Mapa de datos interactivo",
 	"interactivenap-doc-page-does-not-exist": "''La documentación para esta página de datos puede crearse en [[$1]]''",
 	"interactivenap-doc-page-header": "'''Esta es la página de documentación para [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Páginas incluyendo los mapas de datos",
@@ -31,7 +31,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Un mixin no puede usar otros mixins.",
 	"interactivenap-error-render-unsupported-displaymode": "El modo de pantalla $1 se ha identificado como un marcador, pero no existe compatibilidad para el mismo. Esto se debe a un error en el código de extensión.",
 	"interactivenap-error-pf-page-does-not-exist": "La página del mapa de datos \"[[$1]]\" no existe.",
-	"interactivenap-error-pf-page-invalid-content-model": "El modelo de contenido de la página \"[[$1]]\" no es <code>datamap</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "El modelo de contenido de la página \"[[$1]]\" no es <code>interactivemap</code>.",
 	"interactivenap-error-pf-max-width-invalid": "El ancho máximo de la inserción del mapa debe ser un número entero mayor que cero.",
 	"interactivenap-error-map-validation-fail": "El [[$1|código fuente del mapa de datos]] ya no supera la validación de datos. Por favor, corrige los errores asociados.",
 	"interactivenap-background-name-fallback": "Sin título",

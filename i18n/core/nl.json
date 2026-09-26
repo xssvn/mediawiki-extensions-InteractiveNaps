@@ -3,7 +3,7 @@
 		"authors": ["McDutchie", "Siebrand"]
 	},
 	"interactivenap-desc": "Maakt het insluiten van interactieve kaarten in wikipagina’s mogelijk.",
-	"content-model-datamap": "Interactieve kaart",
+	"content-model-interactivemap": "Interactieve kaart",
 	"interactivenap-doc-page-does-not-exist": "''Documentatie voor deze kaart kan worden gemaakt op [[$1]]''",
 	"interactivenap-doc-page-header": "'''Dit is de documentatiepagina voor [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Pagina's met interactieve kaarten",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "In een fragment mag niet naar andere fragmenten worden verwezen.",
 	"interactivenap-error-render-unsupported-displaymode": "De weergavemodus $1 is gemeld voor een markering, maar de ondersteuning hiervoor ontbreekt. Dit is een fout in de code van de uitbreiding.",
 	"interactivenap-error-pf-page-does-not-exist": "De broncodepagina “[[$1]]” van de kaart bestaat niet.",
-	"interactivenap-error-pf-page-invalid-content-model": "De pagina “[[$1]]” moet van het inhoudsmodel <code>{{int:content-model-datamap}}</code> zijn.",
+	"interactivenap-error-pf-page-invalid-content-model": "De pagina “[[$1]]” moet van het inhoudsmodel <code>{{int:content-model-interactivemap}}</code> zijn.",
 	"interactivenap-error-pf-max-width-invalid": "De maximale breedte van de ingebedde kaart moet een geheel getal groter dan nul zijn.",
 	"interactivenap-error-pf-invalid-title": "Er is geen (of een ongeldige) kaarttitel opgegeven.",
 	"interactivenap-error-map-validation-fail": "De [[$1|broncode van de gegevenskaart]] doorstaat de gegevensvalidatie niet meer. Los de fouten op.",

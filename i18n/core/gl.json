@@ -3,7 +3,7 @@
 		"authors": ["Toliño"]
 	},
 	"interactivenap-desc": "Permite a inserción de mapas interactivos en páxinas wiki.",
-	"content-model-datamap": "Mapa interactivo",
+	"content-model-interactivemap": "Mapa interactivo",
 	"interactivenap-doc-page-does-not-exist": "''A documentación deste mapa pódese crear en «[[$1]]»''",
 	"interactivenap-doc-page-header": "'''Esta é a páxina de documentación de «[[$1]]»'''",
 	"interactivenap-category-pages-including-maps": "Páxinas que inclúen mapas interactivos",
@@ -43,7 +43,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "Non se poden referenciar outros fragmentos dentro dun fragmento.",
 	"interactivenap-error-render-unsupported-displaymode": "O modo de visualización «$1» identificouse como un marcador, pero non hai compatibilidade con el. Isto é un erro no código da extensión.",
 	"interactivenap-error-pf-page-does-not-exist": "A páxina de código fonte do mapa «[[$1]]» non existe.",
-	"interactivenap-error-pf-page-invalid-content-model": "A páxina «[[$1]]» debe ter un modelo de contido de <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "A páxina «[[$1]]» debe ter un modelo de contido de <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "A largura máxima do mapa incrustado debe ser un número enteiro maior que cero.",
 	"interactivenap-error-pf-invalid-title": "Non se indicou ningún título de mapa (ou o título indicado non era válido).",
 	"interactivenap-error-map-validation-fail": "O [[$1|código fonte do mapa de datos]] xa non pasa a validación de datos. Corrixe os erros.",

@@ -2,7 +2,6 @@
 namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
-use MediaWiki\Extension\InteractiveNaps\Compat\MapContentHandler;
 use MediaWiki\Title\Title;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
@@ -16,13 +15,7 @@ final class ContentModelHooks implements
     }
 
     public static function onRegistration(): bool {
-        define( 'CONTENT_MODEL_INTERACTIVENAPS', 'datamap' );
-        define( 'CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT', 'interactivemap' );
-
-        global $wgContentHandlers, $wgInteractiveNapsEnableInteractiveNaps;
-        if ( $wgInteractiveNapsEnableInteractiveNaps ) {
-            $wgContentHandlers[CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT] = MapContentHandler::class;
-        }
+        define( 'CONTENT_MODEL_INTERACTIVENAPS', 'interactivemap' );
 
         return true;
     }
@@ -33,29 +26,19 @@ final class ContentModelHooks implements
     }
 
     /**
-     * Promotes map content model as default for pages in the Map namespace, optionally checking if the title prefix is
-     * satisfied.
+     * Promotes the Fandom map content model as default for pages in the Map namespace.
      *
      * @param Title $title
      * @param string &$model
      * @return void
      */
     public function onContentHandlerDefaultModelFor( $title, &$model ) {
-        if ( $title->getNamespace() !== $this->config->getNamespaceId() || self::isDocPage( $title ) ) {
+        if ( $title->getNamespace() !== $this->config->getNamespaceId() ) {
             return;
         }
-
-        $prefix = wfMessage( 'interactivenap-standard-title-prefix' )->inContentLanguage()->plain();
-        $matchesPrefix = $prefix !== '-' && str_starts_with( $title->getText(), $prefix );
-
-        if ( $this->config->isInteractiveNapsEnabled() ) {
-            // an empty prefix matches every title
-            $model = ( $prefix !== '' && $matchesPrefix )
-                ? CONTENT_MODEL_INTERACTIVENAPS
-                : CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT;
-        } elseif ( $matchesPrefix ) {
-            $model = CONTENT_MODEL_INTERACTIVENAPS;
-        }
+        $model = self::isDocPage( $title )
+            ? CONTENT_MODEL_WIKITEXT
+            : CONTENT_MODEL_INTERACTIVENAPS;
     }
 
     /**
@@ -66,11 +49,8 @@ final class ContentModelHooks implements
      * @return bool
      */
     public function onCodeEditorGetPageLanguage( Title $title, &$languageCode ) {
-        if ( $this->config->shouldUseCodeEditor() && in_array(
-            $title->getContentModel(),
-            [ CONTENT_MODEL_INTERACTIVENAPS, CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ],
-            true
-        ) ) {
+        if ( $this->config->shouldUseCodeEditor()
+            && $title->getContentModel() === CONTENT_MODEL_INTERACTIVENAPS ) {
             $languageCode = 'json';
             return false;
         }
@@ -82,11 +62,7 @@ final class ContentModelHooks implements
      * Informs Extension:CodeMirror that map pages should use JSON highlighting.
      */
     public function onCodeMirrorGetMode( Title $title, ?string &$mode, string $model ): bool {
-        if ( $this->config->shouldUseCodeMirror() && in_array(
-            $model,
-            [ CONTENT_MODEL_INTERACTIVENAPS, CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ],
-            true
-        ) ) {
+        if ( $this->config->shouldUseCodeMirror() && $model === CONTENT_MODEL_INTERACTIVENAPS ) {
             $mode = 'json';
             return false;
         }

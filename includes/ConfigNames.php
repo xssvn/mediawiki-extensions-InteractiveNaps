@@ -57,39 +57,12 @@ class ConfigNames {
     /**
      * Name constant. For use in ExtensionConfig.
      */
-    public const PublicSchemaPath = 'InteractiveNapsPublicSchemaPath';
-
-    /**
-     * Name constant. For use in ExtensionConfig.
-     */
     public const EnableTransclusionAlias = 'InteractiveNapsEnableTransclusionAlias';
 
     /**
      * Name constant. For use in ExtensionConfig.
      */
-    public const EnableVisualEditor = 'InteractiveNapsEnableVisualEditor';
-
-    /**
-     * Name constant. For use in ExtensionConfig.
-     */
-    public const EnableCreateMap = 'InteractiveNapsEnableCreateMap';
-
-    /**
-     * Name constant. For use in ExtensionConfig.
-     */
     public const EnableMapLazyLoading = 'InteractiveNapsEnableMapLazyLoading';
-
-    /**
-     * Name constant. For use in ExtensionConfig.
-     */
-    public const EnableInteractiveNaps = 'InteractiveNapsEnableInteractiveNaps';
-
-    /**
-     * Name constant. For use in ExtensionConfig.
-     *
-     * TODO: in v0.17, rename to InteractiveNapsExperimentalFeatures
-     */
-    public const EnableExperimentalFeatures = 'InteractiveNapsAllowExperimentalFeatures';
 
     /**
      * Name constant. For use in ExtensionConfig.

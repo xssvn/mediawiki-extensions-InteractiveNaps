@@ -3,7 +3,6 @@ namespace MediaWiki\Extension\InteractiveNaps;
 
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Extension\InteractiveNaps\Content\SchemaRevision;
 use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessor;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
@@ -50,12 +49,10 @@ final class HookHandler implements
             'interactivenaplink', [ ParserFunctions\MapLinkFunction::class, 'run' ],
             Parser::SFH_OBJECT_ARGS
         );
-        if ( $this->config->isInteractiveNapsEnabled() ) {
-            $parser->setHook( 'interactive-map', [
-                Compat\InteractiveMapTag::class,
-                'render'
-            ] );
-        }
+        $parser->setHook( 'interactive-map', [
+            Compat\InteractiveMapTag::class,
+            'render'
+        ] );
     }
 
     /**
@@ -123,42 +120,14 @@ final class HookHandler implements
      * @internal
      */
     public static function canUseVE( Title $title ): bool {
-        $pageProps = MediaWikiServices::getInstance()->getPageProps();
         $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
 
-        if (
-            $title->getNamespace() !== $config->getNamespaceId()
-            || count( $pageProps->getProperties( $title, Constants::PAGEPROP_DISABLE_VE ) ) > 0
-        ) {
-            return false;
-        }
-
-        if ( $config->isInteractiveNapsEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ) ) {
-            return true;
-        }
-
-        return $title->exists()
-            && $config->isVisualEditorEnabled()
+        return $title->getNamespace() === $config->getNamespaceId()
             && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS );
-    }
-
-    private function canCreateMapWithGui( Title $title ): bool {
-        $isNative = $this->config->isCreateMapEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS );
-        $isInteractiveNaps = $this->config->isInteractiveNapsEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT );
-
-        return ( $isNative || $isInteractiveNaps )
-            && $title->getNamespace() === $this->config->getNamespaceId()
-            && !$title->exists();
     }
 
     /**
-     * Configures article navigation links for maps:
-     *
-     * - Native DataMaps that do not exist yet: "Create Map" wizard lazy-loader is scheduled;
-     * - Maps with a dedicated editor: "Edit map" (ve-edit) and "Edit source".
+     * Configures article navigation links for maps: "Edit map" and "Edit source".
      *
      * @param SkinTemplate $skinTemplate
      * @param array &$links
@@ -170,37 +139,26 @@ final class HookHandler implements
         }
 
         $title = $skinTemplate->getRelevantTitle();
-
-        if ( $this->canCreateMapWithGui( $title )
-            && !$title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ) ) {
-            $skinTemplate->getOutput()->addModules( [
-                'ext.interactivenaps.createMapLazy'
-            ] );
-            return;
-        }
-
         if ( !self::canUseVE( $title ) ) {
             return;
         }
 
-        $editAction = $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT )
-            ? 'mapedit'
-            : 'editmap';
-        $veEdit = [
+        $mapEdit = [
             'text' => wfMessage( 'interactivenap-edit-map-action' )->text(),
-            'href' => $title->getLocalURL( [ 'action' => $editAction ] + $skinTemplate->editUrlOptions() ),
+            'href' => $title->getLocalURL( [ 'action' => 'mapedit' ] + $skinTemplate->editUrlOptions() ),
             'primary' => true,
         ];
         $views = [];
         foreach ( $links['views'] as $key => $item ) {
             if ( $key === 'edit' ) {
-                $views['ve-edit'] = $veEdit;
+                // VisualEditor hides #ca-ve-edit on non-wikitext pages
+                $views['mapedit'] = $mapEdit;
                 $item['text'] = wfMessage( 'interactivenap-ve-edit-source-action' )->text();
             }
             $views[$key] = $item;
         }
-        if ( !isset( $views['ve-edit'] ) ) {
-            $views = [ 've-edit' => $veEdit ] + $views;
+        if ( !isset( $views['mapedit'] ) ) {
+            $views = [ 'mapedit' => $mapEdit ] + $views;
         }
         $links['views'] = $views;
     }
@@ -271,18 +229,10 @@ final class HookHandler implements
     public static function getJsConfig( \MediaWiki\ResourceLoader\Context $context, Config $config ): array {
         $extConfig = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
         return [
-            'IsBleedingEdge' => $extConfig->hasExperimentalFeatures(),
-            'IsVisualEditorEnabled' => $extConfig->isVisualEditorEnabled(),
             'IsMapLazyLoadingEnabled' => $extConfig->isMapLazyLoadingEnabled(),
             'TabberNeueModule' => 'ext.tabberNeue',
             // TODO: not the brightest way
             'CanAnonsEdit' => array_key_exists( 'edit', $config->get( MainConfigNames::GroupPermissions )[ '*' ] )
-        ];
-    }
-
-    public static function getCreateMapConfig( \MediaWiki\ResourceLoader\Context $context, Config $config ): array {
-        return [
-            'PREFERRED_SCHEMA_VERSION' => SchemaRevision::RECOMMENDED_REVISION
         ];
     }
 }

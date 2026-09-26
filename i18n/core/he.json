@@ -7,7 +7,7 @@
 		]
 	},
 	"interactivenap-desc": "אפשרות להטביע מפות הידודיות בדפי ויקי.",
-	"content-model-datamap": "מפה הידודית",
+	"content-model-interactivemap": "מפה הידודית",
 	"interactivenap-doc-page-does-not-exist": "''ניתן ליצור תיעוד על המפה הזאת בדף [[$1]]''",
 	"interactivenap-doc-page-header": "'''זהו דף התיעוד עבור [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "דפים שמכילים מפות אינטראקטיביות",
@@ -47,7 +47,7 @@
 	"interactivenap-error-validatespec-map-mixin-with-mixins": "אסור להפנות מתוך מקטע למקטעים אחרים.",
 	"interactivenap-error-render-unsupported-displaymode": "מצב תצוגה $1 דווח עבור סמן, אך חסרה לו תמיכה. זהו באג בקוד של ההרחבה.",
 	"interactivenap-error-pf-page-does-not-exist": "דף קוד מקור של המפה \"[[$1]]\" אינו קיים.",
-	"interactivenap-error-pf-page-invalid-content-model": "לדף \"[[$1]]\" חייב להיות במודל התוכן <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "לדף \"[[$1]]\" חייב להיות במודל התוכן <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "הרוחב המרבי של הטבעת המפה חייב להיות מספר שלם הגדול מאפס.",
 	"interactivenap-error-pf-invalid-title": "לא ניתנה כותרת מפה (או ניתנה כותרת מפה בלתי־תקינה).",
 	"interactivenap-error-map-validation-fail": "[[$1|קוד המקור של מפת הנתונים]] כבר לא עובר בדיקת תקינות נתונים. נא לתקן את השגיאות.",

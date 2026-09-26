@@ -8,7 +8,7 @@
 		]
 	},
 	"interactivenap-desc": "Permette l'inserimento di mappe interattive nelle pagine del wiki.",
-	"content-model-datamap": "Mappa interattiva",
+	"content-model-interactivemap": "Mappa interattiva",
 	"interactivenap-doc-page-does-not-exist": "''La documentazione per questa pagina di dati può essere creata a [[$1]]''",
 	"interactivenap-doc-page-header": "'''Questa è la pagina di documentazione per [[$1]]'''",
 	"interactivenap-category-pages-including-maps": "Pagine che includono mappe interattive",
@@ -21,7 +21,7 @@
 	"interactivenap-error-validatespec-map-bad-mixin": "La pagina fragment \"<code>$1</code>\" deve esistere, utilizzare il modello di contenuto <code>Interactive Data Map</code> ed essere valido dal punto di vista della sintassi e della struttura.",
 	"interactivenap-error-render-unsupported-displaymode": "La modalità di visualizzazione $1 è stata segnalata per un indicatore, ma manca il supporto per esso. Questo è un bug nel codice dell'estensione.",
 	"interactivenap-error-pf-page-does-not-exist": "La pagina del codice sorgente per la mappa \"[[$1]]\" non esiste.",
-	"interactivenap-error-pf-page-invalid-content-model": "La pagina \"[[$1]]\" deve avere un modello di contenuto <code>{{int:content-model-datamap}}</code>.",
+	"interactivenap-error-pf-page-invalid-content-model": "La pagina \"[[$1]]\" deve avere un modello di contenuto <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-invalid-title": "Nessun titolo fornito (o non valido).",
 	"interactivenap-background-name-fallback": "Senza titolo",
 	"interactivenap-legend-label": "Leggenda",
