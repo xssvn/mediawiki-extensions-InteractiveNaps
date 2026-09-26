@@ -13,7 +13,7 @@
 	"interactivenap-mapsrcinfo-heading-errors": "'''Errors:''' $1",
 	"interactivenap-error-validate-invalid-json": "This is not a valid JSON document.",
 	"interactivenap-error-render-unsupported-displaymode": "Display mode $1 has been reported for a marker, but support is missing for it. This is a bug in the extension's code.",
-	"interactivenap-error-pf-page-does-not-exist": "Map source code page \"[[$1]]\" does not exist.",
+	"interactivenap-error-pf-page-does-not-exist": "The map page \"[[$1]]\" does not exist.",
 	"interactivenap-error-pf-page-invalid-content-model": "The page \"[[$1]]\" must have a content model of <code>{{int:content-model-interactivemap}}</code>.",
 	"interactivenap-error-pf-max-width-invalid": "Maximum width of the map embed must be an integer greater than zero.",
 	"interactivenap-error-pf-invalid-title": "No (or invalid) map title given.",
