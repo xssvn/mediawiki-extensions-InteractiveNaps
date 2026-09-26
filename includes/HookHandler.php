@@ -11,7 +11,6 @@ use MediaWiki\Parser\Parser;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
-use MediaWiki\User\User;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
 
@@ -93,25 +92,11 @@ final class HookHandler implements
     }
 
     /**
-     * Returns available user preferences related to the visual editor.
-     *
      * @param User $user
      * @param array &$preferences
      * @return void
      */
     public function onGetPreferences( $user, &$preferences ) {
-        if ( $this->config->isVisualEditorEnabled() ) {
-            $preferences[Constants::PREFERENCE_ENABLE_VE__FUTURE] = [
-                'type' => 'toggle',
-                'label-message' => 'interactivenap-userpref-enable-ve',
-                'section' => 'editing/editor'
-            ];
-            $preferences[Constants::PREFERENCE_ENABLE_VE] = [
-                'type' => 'toggle',
-                'label-message' => 'interactivenap-userpref-enable-ve-beta',
-                'section' => 'editing/editor'
-            ];
-        }
         $preferences[Constants::PREFERENCE_LOAD_MAP_BY_DEFAULT] = [
             'type' => $this->config->isLoadMapButtonEnabled()
                 ? 'select'
@@ -137,26 +122,25 @@ final class HookHandler implements
     /**
      * @internal
      */
-    public static function canUseVE( ?User $user, Title $title ): bool {
-        $prefsLookup = MediaWikiServices::getInstance()->getUserOptionsLookup();
+    public static function canUseVE( Title $title ): bool {
         $pageProps = MediaWikiServices::getInstance()->getPageProps();
         $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
 
         if (
             $title->getNamespace() !== $config->getNamespaceId()
-            || !$title->exists()
-            || ( $user !== null && !$prefsLookup->getBoolOption( $user, Constants::PREFERENCE_ENABLE_VE ) )
             || count( $pageProps->getProperties( $title, Constants::PAGEPROP_DISABLE_VE ) ) > 0
         ) {
             return false;
         }
 
-        if ( $config->isVisualEditorEnabled() && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS ) ) {
+        if ( $config->isInteractiveNapsEnabled()
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ) ) {
             return true;
         }
 
-        return $config->isInteractiveNapsEnabled()
-            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT );
+        return $title->exists()
+            && $config->isVisualEditorEnabled()
+            && $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS );
     }
 
     private function canCreateMapWithGui( Title $title ): bool {
@@ -173,8 +157,8 @@ final class HookHandler implements
     /**
      * Configures article navigation links for maps:
      *
-     * - Non-existent maps that can be created: "Create Map" wizard lazy-loader is scheduled;
-     * - Existing maps that can be edited: the "Edit" link is hijacked to use the visual editor.
+     * - Native DataMaps that do not exist yet: "Create Map" wizard lazy-loader is scheduled;
+     * - Maps with a dedicated editor: "Edit map" (ve-edit) and "Edit source".
      *
      * @param SkinTemplate $skinTemplate
      * @param array &$links
@@ -187,26 +171,38 @@ final class HookHandler implements
 
         $title = $skinTemplate->getRelevantTitle();
 
-        // If this page does not exist yet and we can use the visual map creation workflow, offer it.
-        //
-        // Otherwise if the page exists, the instance has visual editor enabled, and the user is opted into it, inject
-        // the visual=1 query parameter into the "Edit" link, and add an "Edit source" link right after it.
-        if ( self::canCreateMapWithGui( $title ) ) {
+        if ( $this->canCreateMapWithGui( $title )
+            && !$title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT ) ) {
             $skinTemplate->getOutput()->addModules( [
                 'ext.interactivenaps.createMapLazy'
             ] );
-        } elseif ( self::canUseVE( $skinTemplate->getAuthority()->getUser(), $title ) ) {
-            $editAction = $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT )
-                ? 'mapedit'
-                : 'editmap';
-            $links['views']['edit']['href'] = $title->getLocalURL( [ 'action' => $editAction ] + $skinTemplate->editUrlOptions() );
-            $links['views'] = array_slice( $links['views'], 0, 2, true ) + [
-                'editsource' => [
-                    'text' => wfMessage( 'interactivenap-ve-edit-source-action' )->text(),
-                    'href' => $title->getLocalURL( $skinTemplate->editUrlOptions() )
-                ]
-            ] + array_slice( $links['views'], 2, null, true );
+            return;
         }
+
+        if ( !self::canUseVE( $title ) ) {
+            return;
+        }
+
+        $editAction = $title->hasContentModel( CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT )
+            ? 'mapedit'
+            : 'editmap';
+        $veEdit = [
+            'text' => wfMessage( 'interactivenap-edit-map-action' )->text(),
+            'href' => $title->getLocalURL( [ 'action' => $editAction ] + $skinTemplate->editUrlOptions() ),
+            'primary' => true,
+        ];
+        $views = [];
+        foreach ( $links['views'] as $key => $item ) {
+            if ( $key === 'edit' ) {
+                $views['ve-edit'] = $veEdit;
+                $item['text'] = wfMessage( 'interactivenap-ve-edit-source-action' )->text();
+            }
+            $views[$key] = $item;
+        }
+        if ( !isset( $views['ve-edit'] ) ) {
+            $views = [ 've-edit' => $veEdit ] + $views;
+        }
+        $links['views'] = $views;
     }
 
     /**

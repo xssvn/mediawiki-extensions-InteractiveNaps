@@ -10,12 +10,7 @@
     "interactivenap-ve-error-cannot-open-validation-errors": "<b>Visual editor is unavailable due to errors in map's source code:</b><br/>$1",
     "interactivenap-ve-needs-fallback-to-source": "This map page cannot be edited with the visual editor. Please use the [$1 source editor] instead.",
 
-    "interactivenap-ve-experimental": "Map visual editor is still experimental",
-    "interactivenap-ve-experimental-content": "<p>You may opt out at any moment via your MediaWiki user preferences in the <i>Editing</i> section.</p>\n<p>Be aware some functionality may be unavailable, and bugs may occur - for a list or to make a report, visit <a class=\"external\" href=\"https://github.com/alex4401/mediawiki-extensions-InteractiveNaps/issues/149\">issue #149 on InteractiveNaps GitHub repository</a>.</p>",
-    "interactivenap-ve-experimental-close": "Close",
-
-    "interactivenap-userpref-enable-ve": "Enable the visual editor for data maps when it's stable",
-    "interactivenap-userpref-enable-ve-beta": "Opt me into the map visual editor tests",
+    "interactivenap-edit-map-action": "Edit map",
     "interactivenap-ve-edit-source-action": "Edit source",
     "interactivenap-ve-beta-notice": "This visual editor is in an early development stage. Please report issues on <a href=\"https://github.com/alex4401/mediawiki-extensions-InteractiveNaps/issues/new\" class=\"external\">GitHub</a>.",
     "interactivenap-ve-limited-preview-notice": "Certain features are not available when previewing the map in the visual editor.",

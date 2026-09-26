@@ -5,6 +5,8 @@
 		]
 	},
 	"interactivenap-ve-to-load": "Message shown over the map while visual editor's scripts are not loaded yet.",
+	"interactivenap-edit-map-action": "Tab/button that opens the dedicated InteractiveNaps map editor. Shown next to {{msg-mw|interactivenap-ve-edit-source-action}}.",
+	"interactivenap-ve-edit-source-action": "Tab/button that opens the JSON source editor for a map. Shown next to {{msg-mw|interactivenap-edit-map-action}}.",
 	"interactivenap-ve-workflow-marker-field-x": "{{optional}}",
 	"interactivenap-ve-workflow-marker-field-y": "{{optional}}"
 }

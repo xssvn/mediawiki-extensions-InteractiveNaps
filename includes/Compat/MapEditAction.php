@@ -37,7 +37,10 @@ class MapEditAction extends FormlessAction
 
 		$out->setRobotPolicy('noindex,nofollow');
 		$out->disableClientCache();
-		$out->setPageTitle(wfMessage('editing', $title->getPrefixedText())->text());
+		$out->setPageTitle(wfMessage(
+			$title->exists() ? 'editing' : 'creating',
+			$title->getPrefixedText(),
+		)->text());
 		$out->setRevisionId($req->getInt('oldid', $article->getRevIdFetched()));
 
 		$permManager = MediaWikiServices::getInstance()->getPermissionManager();
@@ -52,15 +55,18 @@ class MapEditAction extends FormlessAction
 			? $revision->getContent(SlotRecord::MAIN, RevisionRecord::FOR_THIS_USER, $this->getAuthority())
 			: null;
 		if (!$content instanceof MapContent) {
-			$out->redirect($title->getFullURL(['action' => 'edit']));
-			return;
-		}
-
-		$status = $content->getValidationStatus();
-		if (!$status->isOk()) {
-			$out->addWikiMsg('interactivenap-ve-error-cannot-open-validation-errors', $status->getMessage(false, false));
+			if ($title->exists()) {
+				$out->redirect($title->getFullURL(['action' => 'edit']));
+				return;
+			}
+			$content = new MapContentHandler()->makeEmptyContent();
+		} elseif (!$content->getValidationStatus()->isOk()) {
+			$out->addWikiMsg(
+				'interactivenap-ve-error-cannot-open-validation-errors',
+				$content->getValidationStatus()->getMessage(false, false),
+			);
 			$out->addWikiMsg('interactivenap-ve-needs-fallback-to-source', $title->getFullURL([
-				'action' => 'edit'
+				'action' => 'edit',
 			]));
 			return;
 		}
@@ -78,7 +84,7 @@ class MapEditAction extends FormlessAction
 			'wgInteractiveNapsEditor' => [
 				'title' => $title->getPrefixedDBkey(),
 				'content' => $content->getMapData(),
-				'basetimestamp' => $revision->getTimestamp(),
+				'basetimestamp' => $revision?->getTimestamp(),
 				'starttimestamp' => wfTimestampNow(),
 				'watched' => $watchlistManager->isWatched($user, $title),
 				'actions' => [

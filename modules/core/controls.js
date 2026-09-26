@@ -272,10 +272,8 @@ class EditButton extends MapControl {
 				// @ts-ignore: wrong type signature for wikiScript in the package, argument is optional
 				location.href
 					= `${mw.util.wikiScript()}?curid=${this.map.id}&action=`
-					+ (isVisualEditorEnabled
-					&& mw.user.options.get("interactivenaps-enable-visual-editor")
-						? (this.map.config.isINaps ? "mapedit" : "editmap")
-						: "edit");
+					+ (this.map.config.isINaps ? "mapedit"
+						: (isVisualEditorEnabled ? "editmap" : "edit"));
 			}
 		});
 	}

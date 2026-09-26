@@ -462,11 +462,6 @@
 		}
 	},
 
-	"DefaultUserOptions": {
-		"interactivenaps-enable-visual-editor": true,
-		"interactivenaps-opt-in-visual-editor-beta": false
-	},
-
 	"config_prefix": "wgInteractiveNaps",
 	"config": {
 		"NamespaceId": {

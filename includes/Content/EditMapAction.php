@@ -50,7 +50,7 @@ class EditMapAction extends FormlessAction {
         $out->setRevisionId( $req->getInt( 'oldid', $article->getRevIdFetched() ) );
 
         // Check if VE can be used on this page
-        if ( !HookHandler::canUseVE( null, $this->getArticle()->getTitle() ) ) {
+        if ( !HookHandler::canUseVE( $this->getArticle()->getTitle() ) ) {
             // Add an extra message if the page is a mix-in - these cannot be edited in the visual editor at the moment
             $pageProps = MediaWikiServices::getInstance()->getPageProps();
             if ( count( $pageProps->getProperties( $article->getTitle(), Constants::PAGEPROP_IS_MIXIN ) ) > 0 ) {
