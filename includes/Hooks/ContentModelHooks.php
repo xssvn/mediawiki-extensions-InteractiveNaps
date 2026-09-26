@@ -41,13 +41,20 @@ final class ContentModelHooks implements
      * @return void
      */
     public function onContentHandlerDefaultModelFor( $title, &$model ) {
-        if ( $title->getNamespace() === $this->config->getNamespaceId() && !self::isDocPage( $title ) ) {
-            $prefix = wfMessage( 'interactivenap-standard-title-prefix' )->inContentLanguage();
-            if ( $prefix->plain() !== '-' && str_starts_with( $title->getText(), $prefix->plain() ) ) {
-                $model = CONTENT_MODEL_INTERACTIVENAPS;
-            } elseif ( $this->config->isInteractiveNapsEnabled() ) {
-                $model = CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT;
-            }
+        if ( $title->getNamespace() !== $this->config->getNamespaceId() || self::isDocPage( $title ) ) {
+            return;
+        }
+
+        $prefix = wfMessage( 'interactivenap-standard-title-prefix' )->inContentLanguage()->plain();
+        $matchesPrefix = $prefix !== '-' && str_starts_with( $title->getText(), $prefix );
+
+        if ( $this->config->isInteractiveNapsEnabled() ) {
+            // an empty prefix matches every title
+            $model = ( $prefix !== '' && $matchesPrefix )
+                ? CONTENT_MODEL_INTERACTIVENAPS
+                : CONTENT_MODEL_INTERACTIVENAPS_FANDOM_COMPAT;
+        } elseif ( $matchesPrefix ) {
+            $model = CONTENT_MODEL_INTERACTIVENAPS;
         }
     }
 

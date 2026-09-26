@@ -34,10 +34,33 @@ class MapContentHandler extends JsonContentHandler
 	public function makeEmptyContent()
 	{
 		$data = (object) [
-			"mapImage" => "",
+			"mapImage" => "example.jpg",
+			"pageCategories" => [],
+			"defaultSort" => "",
+			"coordinateOrder" => "xy",
 			"mapBounds" => [[0, 0], [100, 100]],
-			"categories" => [],
+			"origin" => "bottom-left",
+			"useMarkerClustering" => true,
+			"categories" => [
+				(object) [
+					"id" => "1",
+					"listId" => 1,
+					"name" => "Example1",
+					"color" => "#FA005A",
+					"symbol" => "",
+					"symbolColor" => "",
+				],
+				(object) [
+					"id" => "2",
+					"listId" => 2,
+					"name" => "Example2",
+					"color" => "#FFC500",
+					"symbol" => "",
+					"symbolColor" => "",
+				],
+			],
 			"markers" => [],
+			"markerProgress" => false,
 		];
 		return new MapContent(MapContent::toJSON($data));
 	}
