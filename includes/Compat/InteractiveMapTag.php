@@ -81,7 +81,7 @@ final class InteractiveMapTag
 		}
 
 		$result = MapEmbedder::render($parser, $title, $options, false);
-		if (!($result["isHTML"] ?? false)) {
+		if ($result["error"] ?? false) {
 			return $result[0];
 		}
 

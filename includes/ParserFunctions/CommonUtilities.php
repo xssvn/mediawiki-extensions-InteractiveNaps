@@ -5,7 +5,7 @@ use MediaWiki\Parser\PPFrame;
 
 final class CommonUtilities {
     /**
-     * Wraps text as a commonly recognised wikitext error pattern.
+     * Wraps a parsed interface message as an HTML error.
      *
      * @param string $message
      * @param mixed ...$params
@@ -13,9 +13,10 @@ final class CommonUtilities {
      */
     public static function wrapError( string $message, ...$params ): array {
         return [
-            '<strong class="error">' . wfMessage( $message )->inContentLanguage()->params( $params ) . '</strong>',
-            'noparse' => false,
-            'isHTML' => false,
+            '<strong class="error">' . wfMessage( $message )->inContentLanguage()->params( $params )->parse() . '</strong>',
+            'noparse' => true,
+            'isHTML' => true,
+            'error' => true,
         ];
     }
 
