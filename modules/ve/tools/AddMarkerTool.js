@@ -21,6 +21,11 @@ class AddMarkerTool {
 			this.state.addCategory();
 		}
 		this.active = next;
+		this.button.textContent = mw.msg(
+			this.active
+				? "inaps-editor-cancel-marker"
+				: "inaps-editor-add-marker"
+		);
 		this.button.classList.toggle("wds-is-secondary", !this.active);
 		this.preview.setPlacementMode(this.active);
 		if (this.active) {

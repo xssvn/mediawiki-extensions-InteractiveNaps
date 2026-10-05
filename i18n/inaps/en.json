@@ -48,6 +48,7 @@
 	"inaps-editor-delete-marker": "Delete marker",
 	"inaps-editor-delete-marker-confirm": "Delete this marker?",
 	"inaps-editor-add-marker": "Place marker",
+	"inaps-editor-cancel-marker": "Cancel marker",
 	"inaps-editor-hint-idle": "Click a marker to edit it. Drag a marker to move it.",
 	"inaps-editor-hint-place": "Click the map to place a marker. Press Esc to cancel.",
 	"inaps-editor-undo": "Undo",

@@ -48,6 +48,7 @@
 	"inaps-editor-delete-marker": "Button that deletes the selected marker.",
 	"inaps-editor-delete-marker-confirm": "Confirmation before deleting a marker.",
 	"inaps-editor-add-marker": "Toolbar button that enables marker placement mode.",
+	"inaps-editor-cancel-marker": "Toolbar button that cancels marker placement mode.",
 	"inaps-editor-hint-idle": "Hint shown while not placing a marker.",
 	"inaps-editor-hint-place": "Hint shown while placing a marker.",
 	"inaps-editor-undo": "Toolbar undo button.",
