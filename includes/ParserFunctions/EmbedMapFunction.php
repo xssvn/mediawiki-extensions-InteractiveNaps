@@ -9,6 +9,16 @@ use MediaWiki\Parser\PPFrame;
 use MediaWiki\Title\Title;
 
 final class EmbedMapFunction {
+    private const DEFAULT_PARAMS = [
+        'filter' => null,
+        'max-width' => null,
+        'class' => null,
+        'layout' => 'full',
+        'marker' => null,
+        'over-marker' => null,
+        'open-marker' => null,
+    ];
+
     /**
      * Embeds a map.
      *
@@ -21,16 +31,18 @@ final class EmbedMapFunction {
      * @return string
      */
     public static function run( Parser $parser, PPFrame $frame, array $args ): array {
-        $params = CommonUtilities::getArguments( $frame, $args, [
-            'filter' => null,
-            'max-width' => null,
-            'class' => null,
-            'layout' => 'full',
-            'marker' => null,
-            'over-marker' => null,
-            'open-marker' => null,
-        ] );
+        $params = CommonUtilities::getArguments( $frame, $args, self::DEFAULT_PARAMS );
 
+        return self::runWithParams( $parser, $params );
+    }
+
+    public static function runWithStrings( Parser $parser, array $args ): array {
+        $params = CommonUtilities::getArgumentsFromStrings( $args, self::DEFAULT_PARAMS );
+
+        return self::runWithParams( $parser, $params );
+    }
+
+    public static function runWithParams( Parser $parser, array $params ): array {
         $config = MediaWikiServices::getInstance()->get( ExtensionConfig::SERVICE_NAME );
 
         $title = Title::makeTitleSafe( $config->getNamespaceId(), $params[0] );

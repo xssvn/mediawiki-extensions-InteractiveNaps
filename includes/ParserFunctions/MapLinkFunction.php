@@ -7,6 +7,10 @@ use MediaWiki\Parser\PPFrame;
 use MediaWiki\Title\Title;
 
 final class MapLinkFunction {
+    private const DEFAULT_PARAMS = [
+        'marker' => null
+    ];
+
     /**
      * Renders a link to a page with a map.
      *
@@ -18,11 +22,19 @@ final class MapLinkFunction {
      * @return string
      */
     public static function run( Parser $parser, PPFrame $frame, array $args ): array {
-        $linkRenderer = MediaWikiServices::getInstance()->getLinkRenderer();
+        $expandedArgs = CommonUtilities::getArguments( $frame, $args, self::DEFAULT_PARAMS );
 
-        $expandedArgs = CommonUtilities::getArguments( $frame, $args, [
-            'marker' => null
-        ] );
+        return self::runWithParams( $expandedArgs );
+    }
+
+    public static function runWithStrings( array $args ): array {
+        $expandedArgs = CommonUtilities::getArgumentsFromStrings( $args, self::DEFAULT_PARAMS );
+
+        return self::runWithParams( $expandedArgs );
+    }
+
+    public static function runWithParams( array $expandedArgs ): array {
+        $linkRenderer = MediaWikiServices::getInstance()->getLinkRenderer();
 
         $target = Title::newFromText( $expandedArgs[0] );
 

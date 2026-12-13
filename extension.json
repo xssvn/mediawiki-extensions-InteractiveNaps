@@ -358,6 +358,34 @@
 			"services": ["InteractiveNaps.Config", "InteractiveNaps.MarkerProcessorFactory"]
 		}
 	},
+	"ParsoidModules": [
+		{
+			"name": "InteractiveNaps",
+			"tags": [
+				{
+					"name": "interactive-map",
+					"handler": "MediaWiki\\Extension\\InteractiveNaps\\Parsoid\\InteractiveMapTagHandler"
+				}
+			],
+			"pFragmentHandlers": [
+				{
+					"key": "displayinteractivenap",
+					"handler": "MediaWiki\\Extension\\InteractiveNaps\\Parsoid\\EmbedMapPFragmentHandler",
+					"options": { "parserFunction": true, "nohash": true }
+				},
+				{
+					"key": "displayinteractivenap_short",
+					"handler": "MediaWiki\\Extension\\InteractiveNaps\\Parsoid\\EmbedMapPFragmentHandler",
+					"options": { "parserFunction": true, "nohash": true }
+				},
+				{
+					"key": "interactivenaplink",
+					"handler": "MediaWiki\\Extension\\InteractiveNaps\\Parsoid\\MapLinkPFragmentHandler",
+					"options": { "parserFunction": true }
+				}
+			]
+		}
+	],
 	"ContentHandlers": {
 		"interactivemap": "MediaWiki\\Extension\\InteractiveNaps\\Compat\\MapContentHandler"
 	},

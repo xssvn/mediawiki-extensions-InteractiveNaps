@@ -29,11 +29,18 @@ final class CommonUtilities {
      * @return array
      */
     public static function getArguments( PPFrame $frame, array $argNodes, ?array $defaults = null ) {
+        $expanded = [];
+        foreach ( $argNodes as $argNode ) {
+            $expanded[] = $frame->expand( $argNode );
+        }
+
+        return self::getArgumentsFromStrings( $expanded, $defaults );
+    }
+
+    public static function getArgumentsFromStrings( array $args, ?array $defaults = null ) {
         $expanded = $defaults ?? [];
 
-        foreach ( $argNodes as $argNode ) {
-            $arg = $frame->expand( $argNode );
-
+        foreach ( $args as $arg ) {
             $pair = explode( '=', $arg, 2 );
             if ( count( $pair ) === 2 ) {
                 $pair = array_map( 'trim', $pair );
