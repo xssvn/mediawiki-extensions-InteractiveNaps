@@ -18,7 +18,6 @@ const CodexIcon = require("./icons.json");
 /**
  * @typedef {Object} ControlButtonOptions
  * @property {boolean} [addToSelf] Whether to add the button to the end of the control automatically.
- * @property {OO.ui.Icon} [icon] OOUI icon name, if any.
  * @property {string} [svg] SVG icon paths, if any.
  * @property {string} [label] Label text, if any.
  * @property {boolean} [labelBeforeIcon] Whether to put the label before icon.
@@ -125,19 +124,6 @@ class MapControl {
 
 		if (options.label) {
 			result.dataset.style = "labelled";
-		}
-
-		if (options.icon) {
-
-			result[ options.labelBeforeIcon ? "appendChild" : "prepend" ](
-				createDomElement("span", {
-					classes: [ `oo-ui-icon-${options.icon}` ]
-				})
-			);
-
-			if (!options.label) {
-				result.classList.add("cdx-button--icon-only");
-			}
 		}
 
 		if (options.svg) {
