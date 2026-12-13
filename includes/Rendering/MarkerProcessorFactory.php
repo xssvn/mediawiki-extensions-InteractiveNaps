@@ -1,7 +1,6 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
-use MapCacheLRU;
 use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Languages\LanguageConverterFactory;
@@ -9,6 +8,7 @@ use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserFactory;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Title\Title;
+use Wikimedia\ObjectCache\MapCacheLRU;
 
 final class MarkerProcessorFactory {
     public const SERVICE_NAME = 'InteractiveNaps.MarkerProcessorFactory';

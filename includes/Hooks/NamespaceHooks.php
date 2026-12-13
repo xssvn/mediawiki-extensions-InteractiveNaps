@@ -2,11 +2,12 @@
 namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Title\Hook\CanonicalNamespacesHook;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
 
 final class NamespaceHooks implements
-    \MediaWiki\Hook\CanonicalNamespacesHook
+    CanonicalNamespacesHook
 {
     public function __construct(
         private readonly ExtensionConfig $config

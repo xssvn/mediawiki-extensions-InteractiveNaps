@@ -3,10 +3,11 @@ namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
 use MediaWiki\Extension\InteractiveNaps\API\ApiQueryInteractiveNapEndpoint;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
-use WikiPage;
+use MediaWiki\Page\Hook\ArticlePurgeHook;
+use MediaWiki\Page\WikiPage;
 
 final class ArticleMapCacheManagingHooks implements
-    \MediaWiki\Page\Hook\ArticlePurgeHook
+    ArticlePurgeHook
 {
     public function __construct(
         private readonly ExtensionConfig $config

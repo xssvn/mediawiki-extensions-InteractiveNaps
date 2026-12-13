@@ -1,12 +1,12 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps\Rendering\Utils;
 
-use File;
 use InvalidArgumentException;
-use MediaTransformOutput;
+use MediaWiki\FileRepo\File\File;
+use MediaWiki\Media\MediaTransformOutput;
+use MediaWiki\Media\ThumbnailImage;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOutput;
-use ThumbnailImage;
 
 class InteractiveNapFileUtils {
     public const SCALING_THRESHOLD = 64;

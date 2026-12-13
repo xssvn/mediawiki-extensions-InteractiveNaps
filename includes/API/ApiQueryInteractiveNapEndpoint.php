@@ -8,10 +8,10 @@ use MediaWiki\Extension\InteractiveNaps\Compat\MapContent;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessorFactory;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\ObjectCache\ObjectCache;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
-use ObjectCache;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\IntegerDef;
 

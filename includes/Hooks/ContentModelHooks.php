@@ -2,12 +2,13 @@
 namespace MediaWiki\Extension\InteractiveNaps\Hooks;
 
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
+use MediaWiki\Revision\Hook\ContentHandlerDefaultModelForHook;
 use MediaWiki\Title\Title;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
 
 final class ContentModelHooks implements
-    \MediaWiki\Revision\Hook\ContentHandlerDefaultModelForHook
+    ContentHandlerDefaultModelForHook
 {
     public function __construct(
         private readonly ExtensionConfig $config

@@ -1,7 +1,6 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps\Rendering;
 
-use MapCacheLRU;
 use MediaWiki\Extension\InteractiveNaps\Data\InteractiveNapSpec;
 use MediaWiki\Extension\InteractiveNaps\Data\MapSettingsSpec;
 use MediaWiki\Extension\InteractiveNaps\Data\MarkerGroupSpec;
@@ -9,10 +8,11 @@ use MediaWiki\Extension\InteractiveNaps\Data\MarkerSpec;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Language\ILanguageConverter;
+use MediaWiki\Media\ThumbnailImage;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Title\Title;
-use ThumbnailImage;
+use Wikimedia\ObjectCache\MapCacheLRU;
 
 class MarkerProcessor {
     private const POPUP_IMAGE_WIDTH = 288;

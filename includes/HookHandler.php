@@ -1,27 +1,36 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps;
 
+use MediaWiki\ChangeTags\Hook\ChangeTagsListActiveHook;
+use MediaWiki\ChangeTags\Hook\ListDefinedTagsHook;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\InteractiveNaps\Rendering\MarkerProcessor;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Parser\Hook\ParserFirstCallInitHook;
 use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Preferences\Hook\GetPreferencesHook;
+use MediaWiki\RecentChanges\Hook\RecentChange_saveHook;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
+use MediaWiki\Skin\Hook\SkinTemplateNavigation__UniversalHook;
+use MediaWiki\Storage\Hook\RevisionDataUpdatesHook;
 use MediaWiki\Title\Title;
+use MediaWiki\User\Hook\UserGetDefaultOptionsHook;
 
 // @phpcs:disable MediaWiki.NamingConventions.LowerCamelFunctionsName.FunctionName
 
 final class HookHandler implements
-    \MediaWiki\Hook\ParserFirstCallInitHook,
-    \MediaWiki\Preferences\Hook\GetPreferencesHook,
-    \MediaWiki\User\Hook\UserGetDefaultOptionsHook,
-    \MediaWiki\Hook\SkinTemplateNavigation__UniversalHook,
-    \MediaWiki\ChangeTags\Hook\ChangeTagsListActiveHook,
-    \MediaWiki\ChangeTags\Hook\ListDefinedTagsHook,
-    \MediaWiki\Hook\RecentChange_saveHook,
-    \MediaWiki\Storage\Hook\RevisionDataUpdatesHook
+    ParserFirstCallInitHook,
+    GetPreferencesHook,
+    UserGetDefaultOptionsHook,
+    SkinTemplateNavigation__UniversalHook,
+    ChangeTagsListActiveHook,
+    ListDefinedTagsHook,
+    RecentChange_saveHook,
+    RevisionDataUpdatesHook
 {
     public function __construct(
         private readonly ExtensionConfig $config
@@ -185,7 +194,7 @@ final class HookHandler implements
                     $interactiveNap = $content->asModel();
                     // Prepare a parser
                     $parser = MediaWikiServices::getInstance()->getParser();
-                    $parserOptions = \ParserOptions::newFromAnon();
+                    $parserOptions = ParserOptions::newFromAnon();
                     $parser->setOptions( $parserOptions );
                     $parser->parse( '', $title, $parserOptions, false, true );
                     // Creating a marker model backed by an empty object, as it will later get reassigned to actual data to avoid
@@ -208,7 +217,7 @@ final class HookHandler implements
                                 && MarkerProcessor::shouldParseString( $marker, $marker->getDescription() ) ) {
                                 $parser->parse( $marker->getDescription(), $title, $parserOptions, false, false );
                             }
-                            $parser->getOutput()->setText( '' );
+                            $parser->getOutput()->setContentHolderText( '' );
 
                             // Subtract the budget and stop iteration
                             $budget -= microtime( true ) - $startTime;

@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\InteractiveNaps\Compat;
 use MediaWiki\Extension\InteractiveNaps\ExtensionConfig;
 use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Html\Html;
+use MediaWiki\Media\MediaTransformOutput;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\SpecialPage\SpecialPage;
@@ -136,7 +137,7 @@ class SpecialAllMaps extends SpecialPage
 			]);
 			if (
 				$image &&
-				(!($image instanceof \MediaTransformOutput) ||
+				(!($image instanceof MediaTransformOutput) ||
 					!$image->isError())
 			) {
 				$thumbnail = Html::element("img", [

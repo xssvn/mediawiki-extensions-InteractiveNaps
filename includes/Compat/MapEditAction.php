@@ -1,7 +1,7 @@
 <?php
 namespace MediaWiki\Extension\InteractiveNaps\Compat;
 
-use FormlessAction;
+use MediaWiki\Actions\FormlessAction;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Permissions\PermissionManager;
