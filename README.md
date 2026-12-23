@@ -1,51 +1,42 @@
-# DataMaps extension
+# InteractiveNaps
 
-This is free software licensed under the GNU General Public License. Please see http://www.gnu.org/copyleft/gpl.html for further
-details, including the full text and terms of the license.
+**InteractiveNaps** is an extension for MediaWiki that provides [Fandom-style interactive maps](https://community.fandom.com/wiki/Help:Interactive_Maps) alongside its visual editor.
 
-## This repo is a fork
-This repository is forked from [wiki.gg's version](https://github.com/wiki-gg-oss/mediawiki-extensions-DataMaps) due to its incompatibility with MediaWiki 1.45.
+This is a fork of [DataMaps](https://www.mediawiki.org/wiki/Extension:DataMaps) by alex4401. It uses Fandom's map format in place of the DataMaps one, and adds Parsoid support.
 
-## Overview
-An extension for displaying interactive maps in articles with no external services. All data is kept and served from the wiki and
-maintained by editors. Initially made as a replacement for ARK: Survival Evolved Wiki's
-[interactive maps on DOM nodes](https://ark.wiki.gg/wiki/Module:ResourceMap).
-
-[Repository](https://github.com/alex4401/mediawiki-extensions-DataMaps) | [Issue tracker](https://github.com/alex4401/mediawiki-extensions-DataMaps/issues)
+Requires MediaWiki 1.47 or later.
 
 ## Installation
-If your wiki is hosted on [wiki.gg](https://wiki.gg), simply request the extension via their representatives.
 
-If your wiki is hosted on [Miraheze](https://meta.miraheze.org), simply enable it through ManageWiki.
+### Using [phuo](https://github.com/t7ru/phuo)
 
-Check the [MediaWiki.org page](https://www.mediawiki.org/wiki/Extension:DataMaps) otherwise.
+```sh
+phuo add github:xssvn/InteractiveNaps
+```
 
-### MediaWiki support schedule
-This extension's development tracks [Miraheze](https://meta.miraheze.org)'s platform - currently MediaWiki **1.45**.
+### Traditional
 
-## Documentation
-* Creating a map (planned)
-* [Data format](https://support.wiki.gg/wiki/DataMaps/Data_format)
-* JavaScript API for gadgets (planned)
+```sh
+git clone https://github.com/xssvn/mediawiki-extensions-InteractiveNaps.git extensions/InteractiveNaps
+```
+
+In `LocalSettings.php`:
+
+```php
+wfLoadExtension( 'InteractiveNaps' );
+```
 
 ## Configuration
-Check the [MediaWiki.org page](https://www.mediawiki.org/wiki/Extension:DataMaps).
 
-## Gadgets
-External scripts can hook into Data Maps to provide additional functionality without modifying core code.
+Upstream's [options](https://www.mediawiki.org/wiki/Extension:DataMaps) still apply with the `$wgInteractiveNaps` prefix, except these, which were removed:
 
-* All Leaflet APIs are public and left exposed under the `ext.datamaps.leaflet` module. 
-* * Custom Leaflet layers are exposed under `ext.datamaps.leaflet.Ark`.
-* * Lazy-loaded. Depend (via `mw.loader.using`) on `ext.datamaps.leaflet`.
-* * `DataMap` objects provide `waitForLeaflet( function callback, [object? context] )`.
-* All public APIs of this extension are exposed under `window.mw.dataMaps`. Check `resources/core/index.js` for all exposed classes.
-* `mw.dataMaps.registerMapAddedHandler( function callback, [object? context] )` may be used to have a function called on every map initialised on current page. The callback receives one parameter, a `DataMap` instance.
-* * Depend (via `mw.loader.using`) on `ext.datamaps.bootstrap` to use this.
-* Refer to the source code for information about the classes.
+- `PublicSchemaPath`
+- `EnableVisualEditor`
+- `EnableOnWikiFeatureFlags`
+- `EnableCreateMap`
+- `EnableFandomPortingTools`
+- `AllowExperimentalFeatures`
 
-## Leaflet
-This repository only includes a static build of modified Leaflet. Source code including the modifications is found under
-[this link](https://github.com/alex4401/Leaflet/).
+## License
 
-### Gadget implications
-Certain Leaflet features may not be available when using DataMaps, check the forked repository for more details.
+[GPL-2.0-or-later](./LICENSE.md). The vendored Leaflet is a [modified build](https://github.com/alex4401/Leaflet).
