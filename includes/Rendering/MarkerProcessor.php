@@ -24,6 +24,12 @@ class MarkerProcessor {
     /** @var bool */
     private bool $isParserDirty = true;
 
+    /** @var string[] */
+    private array $iconUrls = [];
+
+    /** @var array[] */
+    private array $popupImages = [];
+
     public function __construct(
         private readonly Parser $parser,
         private readonly ParserOptions $parserOptions,
@@ -102,26 +108,31 @@ class MarkerProcessor {
         // Icon override
         if ( $marker->getCustomIcon() !== null ) {
             // TODO: needs to be group aware so size can be chosen properly
-            $slots['icon'] = InteractiveNapFileUtils::getMarkerIconUrl( $marker->getCustomIcon(),
+            $slots['icon'] = $this->iconUrls[$marker->getCustomIcon()] ??= InteractiveNapFileUtils::getMarkerIconUrl(
+                $marker->getCustomIcon(),
                 MarkerGroupSpec::DEFAULT_ICON_SIZE[ 0 ] );
         }
 
         // Popup image thumbnail link
         if ( $marker->getPopupImage() != null ) {
-            $thumb = InteractiveNapFileUtils::transformScaledImage( $marker->getPopupImage(), [
-                'width' => self::POPUP_IMAGE_WIDTH,
-                'height' => self::POPUP_IMAGE_HEIGHT_MAX,
-            ] );
-            $isActualThumb = $thumb instanceof ThumbnailImage;
-            // TODO: these sizes are not valid for SVGs and are dependent on media handler support. perhaps UI should
-            //       handle thumbnail sizing calcs on its own.
-            $slots['image'] = [
-                $thumb->getURL(),
-                ( $isActualThumb ? $thumb->getFile() : $thumb )->getWidth(),
-                ( $isActualThumb ? $thumb->getFile() : $thumb )->getHeight(),
-                $thumb->getHeight(),
-                $thumb->getWidth(),
-            ];
+            $image = $marker->getPopupImage();
+            if ( !isset( $this->popupImages[$image] ) ) {
+                $thumb = InteractiveNapFileUtils::transformScaledImage( $image, [
+                    'width' => self::POPUP_IMAGE_WIDTH,
+                    'height' => self::POPUP_IMAGE_HEIGHT_MAX,
+                ] );
+                $isActualThumb = $thumb instanceof ThumbnailImage;
+                // TODO: these sizes are not valid for SVGs and are dependent on media handler support. perhaps UI should
+                //       handle thumbnail sizing calcs on its own.
+                $this->popupImages[$image] = [
+                    $thumb->getURL(),
+                    ( $isActualThumb ? $thumb->getFile() : $thumb )->getWidth(),
+                    ( $isActualThumb ? $thumb->getFile() : $thumb )->getHeight(),
+                    $thumb->getHeight(),
+                    $thumb->getWidth(),
+                ];
+            }
+            $slots['image'] = $this->popupImages[$image];
         }
 
         // Related article title
