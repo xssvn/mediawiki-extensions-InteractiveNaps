@@ -120,27 +120,30 @@ class EmbedRenderer {
         } );
 
         // Markers
+        $images = [];
+        $articles = [];
         $marker = new MarkerSpec( new \stdclass() );
-        $this->data->iterateRawMarkerMap( function ( string $layers, array $rawCollection ) use ( &$marker ) {
+        $this->data->iterateRawMarkerMap( static function ( string $layers, array $rawCollection )
+            use ( &$marker, &$images, &$articles ) {
             foreach ( $rawCollection as &$rawMarker ) {
                 $marker->reassignTo( $rawMarker );
                 // Popup image
-                if ( $marker->getPopupImage() !== null ) {
-                    InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $marker->getPopupImage() );
-                }
+                $images[] = $marker->getPopupImage();
                 // Icon overrides
-                if ( $marker->getCustomIcon() !== null ) {
-                    InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $marker->getCustomIcon() );
-                }
+                $images[] = $marker->getCustomIcon();
                 // Article link
-                if ( $marker->getRelatedArticle() !== null ) {
-                    $linkTarget = Title::newFromText( $marker->getRelatedArticleTarget() );
-                    if ( $linkTarget ) {
-                        $this->parserOutput->addLink( $linkTarget );
-                    }
-                }
+                $articles[] = $marker->getRelatedArticleTarget();
             }
         } );
+        foreach ( array_unique( array_filter( $images ) ) as $image ) {
+            InteractiveNapFileUtils::registerImageDependency( $this->parserOutput, $image );
+        }
+        $links = array_filter( array_map( Title::newFromText( ... ), array_unique( array_filter( $articles ) ) ) );
+        MediaWikiServices::getInstance()->getLinkBatchFactory()
+            ->newLinkBatch( array_filter( $links, static fn ( $link ) => !$link->isExternal() ) )->execute();
+        foreach ( $links as $link ) {
+            $this->parserOutput->addLink( $link );
+        }
     }
 
     private function makeEmbedConfig( EmbedRenderOptions $options ): string {
