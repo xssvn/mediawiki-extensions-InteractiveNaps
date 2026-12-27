@@ -207,11 +207,17 @@ CollectiblesPanel.Section = class Section {
 	 * @param {boolean} newState
 	 */
 	toggleAll(newState) {
-		for (const row of this.rows) {
-			if (newState !== row.marker.options.dismissed) {
-				this.panel.map.toggleMarkerDismissal(row.marker);
+		const { map } = this.panel;
+		this.panel.suppressBadgeUpdates = true;
+		map.getStorageForMarkerGroup(this.group).batch(() => {
+			for (const row of this.rows) {
+				if (newState !== row.marker.options.dismissed) {
+					map.toggleMarkerDismissal(row.marker);
+				}
 			}
-		}
+		});
+		this.panel.suppressBadgeUpdates = false;
+		this.panel.updateGroupBadges();
 	}
 
 

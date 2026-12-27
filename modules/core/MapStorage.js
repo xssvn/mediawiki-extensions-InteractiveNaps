@@ -37,6 +37,11 @@ class MapStorage {
 		 * @type {boolean}
 		 */
 		this.isWritable = true;
+		/**
+		 * @private
+		 * @type {boolean}
+		 */
+		this._isBatching = false;
 
 		// Run data migrations and retrieve the data store object
 		this._migrate();
@@ -180,7 +185,24 @@ class MapStorage {
 	 * Writes the data object into browser's local storage.
 	 */
 	commit() {
-		this._setJSON("*", this.data);
+		if (!this._isBatching) {
+			this._setJSON("*", this.data);
+		}
+	}
+
+	/**
+	 * Runs a callback that makes many changes and writes them into browser's local storage once at the end.
+	 *
+	 * @param {() => void} callback
+	 */
+	batch(callback) {
+		this._isBatching = true;
+		try {
+			callback();
+		} finally {
+			this._isBatching = false;
+			this.commit();
+		}
 	}
 
 	/**
