@@ -104,8 +104,7 @@ class MapValidator
 			);
 			return;
 		}
-		$file = InteractiveNapFileUtils::getFile($name);
-		if (!$file || !$file->exists()) {
+		if (!InteractiveNapFileUtils::fileExists($name)) {
 			self::fatal($status, "Background file does not exist: $name");
 		}
 	}
@@ -115,7 +114,7 @@ class MapValidator
 		stdClass $data,
 	): void {
 		$categoryIds = [];
-		$missingFiles = [];
+		$files = [];
 		foreach ($data->categories ?? [] as $index => $category) {
 			$categoryKey = $this->idKey($category->id);
 			if (isset($categoryIds[$categoryKey])) {
@@ -144,11 +143,8 @@ class MapValidator
 					"categories/$index/symbolColor is required when symbol is set.",
 				);
 			}
-			if (
-				!empty($category->icon) &&
-				!$this->fileExists($category->icon)
-			) {
-				$missingFiles[] = $category->icon;
+			if (!empty($category->icon)) {
+				$files[] = $category->icon;
 			}
 		}
 
@@ -180,17 +176,21 @@ class MapValidator
 				[$marker->icon ?? "", $marker->popup->image ?? ""]
 				as $file
 			) {
-				if ($file !== "" && !$this->fileExists($file)) {
-					$missingFiles[] = $file;
+				if ($file !== "") {
+					$files[] = $file;
 				}
 			}
 		}
 
+		$missingFiles = array_filter(
+			array_unique($files),
+			static fn(string $file) => !InteractiveNapFileUtils::fileExists($file),
+		);
 		if ($missingFiles) {
 			self::warning(
 				$status,
 				"Referenced optional files do not exist: " .
-					implode(", ", array_unique($missingFiles)),
+					implode(", ", $missingFiles),
 			);
 		}
 
@@ -324,12 +324,6 @@ class MapValidator
 				);
 			}
 		}
-	}
-
-	private function fileExists(string $name): bool
-	{
-		$file = InteractiveNapFileUtils::getFile($name);
-		return $file && $file->exists();
 	}
 
 	private static function fatal(Status $status, string $message): void

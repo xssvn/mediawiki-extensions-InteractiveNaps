@@ -22,6 +22,11 @@ class InteractiveNapFileUtils {
         return MediaWikiServices::getInstance()->getRepoGroup()->findFile( self::cleanName( $title ) );
     }
 
+    public static function fileExists( string $title ): bool {
+        $file = self::getFile( $title );
+        return $file && $file->exists();
+    }
+
     public static function getRequiredFile( string $title, int $width = -1, bool $allowUpsizing = false ) {
         $title = self::cleanName( $title );
         $file = self::getFile( $title );

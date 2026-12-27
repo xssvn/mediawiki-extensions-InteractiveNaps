@@ -67,24 +67,23 @@ class MapContent extends InteractiveNapContent
 	private static function removeMissingOptionalFiles(stdClass $data): void
 	{
 		foreach ($data->groups as $group) {
-			$file = isset($group->icon)
-				? InteractiveNapFileUtils::getFile($group->icon)
-				: null;
-			if (isset($group->icon) && (!$file || !$file->exists())) {
+			if (
+				isset($group->icon) &&
+				!InteractiveNapFileUtils::fileExists($group->icon)
+			) {
 				unset($group->icon);
 				$group->pinColor = $group->_inapsPinColor;
 			}
 			unset($group->_inapsPinColor);
 		}
+		$exists = [];
 		foreach ($data->markers as $markers) {
 			foreach ($markers as $marker) {
 				foreach (["icon", "image"] as $property) {
-					$file = isset($marker->$property)
-						? InteractiveNapFileUtils::getFile($marker->$property)
-						: null;
+					$name = $marker->$property ?? null;
 					if (
-						isset($marker->$property) &&
-						(!$file || !$file->exists())
+						$name !== null &&
+						!($exists[$name] ??= InteractiveNapFileUtils::fileExists($name))
 					) {
 						unset($marker->$property);
 					}
