@@ -195,8 +195,6 @@ final class HookHandler implements
                     // Prepare a parser
                     $parser = MediaWikiServices::getInstance()->getParser();
                     $parserOptions = ParserOptions::newFromAnon();
-                    $parser->setOptions( $parserOptions );
-                    $parser->parse( '', $title, $parserOptions, false, true );
                     // Creating a marker model backed by an empty object, as it will later get reassigned to actual data to avoid
                     // creating thousands of small, very short-lived (only one at a time) objects
                     $marker = new Data\MarkerSpec( new \stdclass() );
@@ -204,20 +202,19 @@ final class HookHandler implements
                     $budget = $this->config->getLinksUpdateBudget();
 
                     $interactiveNap->iterateRawMarkerMap( static function ( string $_, array $rawCollection )
-                        use ( &$parser, &$title, &$parserOptions, &$marker, &$budget, &$startTime ) {
+                        use ( &$parser, &$parserOutput, &$title, &$parserOptions, &$marker, &$budget, &$startTime ) {
                         // Parse labels and descriptions of each marker, and drop the text. We only care about the metadata here.
                         foreach ( $rawCollection as &$rawMarker ) {
                             $startTime = microtime( true );
                             $marker->reassignTo( $rawMarker );
-                            if ( $marker->getLabel() !== null
-                                && MarkerProcessor::shouldParseString( $marker, $marker->getLabel() ) ) {
-                                $parser->parse( $marker->getLabel(), $title, $parserOptions, false, false );
+                            // the parser state has to be cleared for every text
+                            // or each parse renders the links of all previous markers again
+                            foreach ( [ $marker->getLabel(), $marker->getDescription() ] as $text ) {
+                                if ( $text !== null && MarkerProcessor::shouldParseString( $marker, $text ) ) {
+                                    $parserOutput->mergeTrackingMetaDataFrom(
+                                        $parser->parse( $text, $title, $parserOptions, false ) );
+                                }
                             }
-                            if ( $marker->getDescription() !== null
-                                && MarkerProcessor::shouldParseString( $marker, $marker->getDescription() ) ) {
-                                $parser->parse( $marker->getDescription(), $title, $parserOptions, false, false );
-                            }
-                            $parser->getOutput()->setContentHolderText( '' );
 
                             // Subtract the budget and stop iteration
                             $budget -= microtime( true ) - $startTime;
@@ -226,9 +223,6 @@ final class HookHandler implements
                             }
                         }
                     } );
-
-                    // Merge the metadata gathered after parsing all the markers
-                    $parserOutput->mergeTrackingMetaDataFrom( $parser->getOutput() );
                     break;
                 }
             }
