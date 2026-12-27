@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\InteractiveNaps\Compat;
 use JsonSchema\Validator;
 use MediaWiki\Extension\InteractiveNaps\Rendering\Utils\InteractiveNapFileUtils;
 use MediaWiki\Language\RawMessage;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use stdClass;
@@ -53,25 +54,17 @@ class MapValidator
 		}
 
 		$data = $dataStatus->getValue();
-		static $schema = null;
-		$schema ??= json_decode(
-			file_get_contents(
-				__DIR__ . "/../../schemas/interactivemap/v1.json",
-			),
-		);
-		$validator = new Validator();
-		$validator->validate($data, $schema);
-		if (!$validator->isValid()) {
-			foreach ($validator->getErrors() as $error) {
-				$path = $error["property"] ?? ($error["pointer"] ?? "/");
-				$message =
-					$error["message"] ??
-					"does not match the InteractiveNaps schema";
-				self::fatal(
-					$status,
-					"InteractiveNaps validation error at $path: $message",
-				);
-			}
+		foreach (self::getSchemaErrors($content->getText(), $data) as $error) {
+			$path = $error["property"] ?? ($error["pointer"] ?? "/");
+			$message =
+				$error["message"] ??
+				"does not match the InteractiveNaps schema";
+			self::fatal(
+				$status,
+				"InteractiveNaps validation error at $path: $message",
+			);
+		}
+		if (!$status->isOK()) {
 			return $status;
 		}
 
@@ -79,6 +72,27 @@ class MapValidator
 		$this->validateMapImage($status, $data->mapImage);
 		$this->validateCategoriesAndMarkers($status, $data);
 		return $status;
+	}
+
+	private static function getSchemaErrors(string $text, mixed $data): array
+	{
+		static $schema = null;
+		$schema ??= file_get_contents(
+			__DIR__ . "/../../schemas/interactivemap/v1.json",
+		);
+		$errors = [];
+		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache->getWithSetCallback(
+			$cache->makeKey("interactivenaps-schema-valid", sha1($schema . $text)),
+			$cache::TTL_WEEK,
+			static function () use ($schema, $data, &$errors) {
+				$validator = new Validator();
+				$validator->validate($data, json_decode($schema));
+				$errors = $validator->getErrors();
+				return $errors ? false : 1;
+			},
+		);
+		return $errors;
 	}
 
 	private function validateMapImage(Status $status, string $name): void
