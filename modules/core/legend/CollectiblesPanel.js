@@ -24,9 +24,6 @@ class CollectiblesPanel extends LegendTabber.Tab {
 
 		// Register event handlers
 		this.map.on("markerDismissChange", () => this.updateGroupBadges(), this);
-		this.map.on("markerDismissChange", this.onDismissalChange, this);
-		this.map.on("markerReady", this.pushMarker, this);
-		this.map.on("chunkStreamingDone", this.sort, this);
 		this.map.on("chunkStreamingDone", () => (this.suppressBadgeUpdates = false), this);
 		this.map.on("chunkStreamingDone", this.updateGroupBadges, this);
 
@@ -43,6 +40,18 @@ class CollectiblesPanel extends LegendTabber.Tab {
 
 		this.includeGroups(Object.entries(this.map.config.groups).filter(x => Util.Groups.getCollectibleType(x[ 1 ]))
 			.map(x => x[ 0 ]));
+
+		this._tab.once("active", () => this._buildRows());
+	}
+
+
+	/**
+	 * @private
+	 */
+	_buildRows() {
+		this.map.on("markerDismissChange", this.onDismissalChange, this);
+		this.map.on("markerReady", this.pushMarker, this);
+		this.map.on("chunkStreamingDone", this.sort, this);
 
 		// Import existing markers if any have been loaded
 		for (const groupName in this.map.config.groups) {
