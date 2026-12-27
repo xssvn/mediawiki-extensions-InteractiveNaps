@@ -83,7 +83,7 @@ module.exports = class EventEmitter {
 			this._handlers[ event ] = this._handlers[ event ].filter(
 				x =>
 					x.method !== callback
-					&& (!context || x.context === context)
+					|| (context && x.context !== context)
 			);
 
 			// If no handlers left, drop the list entirely
