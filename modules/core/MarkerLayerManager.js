@@ -127,11 +127,9 @@ module.exports = class MarkerLayerManager {
 	removeMember(leafletMarker) {
 		this._getLeafletMap().removeLayer(leafletMarker);
 		for (const layer of leafletMarker.attachedLayers) {
-			delete this.byLayer[ layer ][
-				this.byLayer[ layer ].indexOf(leafletMarker)
-			];
+			this.byLayer[ layer ] = this.byLayer[ layer ].filter(x => x !== leafletMarker);
 		}
-		delete this.markers[ this.markers.indexOf(leafletMarker) ];
+		this.markers = this.markers.filter(x => x !== leafletMarker);
 		leafletMarker.attachedLayers = [];
 	}
 
