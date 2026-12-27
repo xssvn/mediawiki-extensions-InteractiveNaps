@@ -21,7 +21,8 @@ class EditorState {
 		this.undoStack = [];
 		this.redoStack = [];
 		this.listeners = [];
-		this.saved = serialize(this.document);
+		this.current = serialize(this.document);
+		this.saved = this.current;
 	}
 
 	getDocument() {
@@ -41,7 +42,7 @@ class EditorState {
 	}
 
 	isDirty() {
-		return serialize(this.document) !== this.saved;
+		return this.current !== this.saved;
 	}
 
 	onChange(listener) {
@@ -56,9 +57,10 @@ class EditorState {
 	}
 
 	commit(change, mutate) {
-		const previous = clone(this.document);
+		const previous = this.current;
 		mutate(this.document);
-		if (serialize(previous) === serialize(this.document)) {
+		this.current = serialize(this.document);
+		if (previous === this.current) {
 			return;
 		}
 		this.undoStack.push(previous);
@@ -219,22 +221,26 @@ class EditorState {
 		if (!this.undoStack.length) {
 			return;
 		}
-		this.redoStack.push(clone(this.document));
-		this.document = this.undoStack.pop();
-		this.emit({ type: "reset" });
+		this.redoStack.push(this.current);
+		this.restore(this.undoStack.pop());
 	}
 
 	redo() {
 		if (!this.redoStack.length) {
 			return;
 		}
-		this.undoStack.push(clone(this.document));
-		this.document = this.redoStack.pop();
+		this.undoStack.push(this.current);
+		this.restore(this.redoStack.pop());
+	}
+
+	restore(serialized) {
+		this.current = serialized;
+		this.document = JSON.parse(serialized);
 		this.emit({ type: "reset" });
 	}
 
 	markSaved() {
-		this.saved = serialize(this.document);
+		this.saved = this.current;
 		this.emit({ type: "saved" });
 	}
 }
