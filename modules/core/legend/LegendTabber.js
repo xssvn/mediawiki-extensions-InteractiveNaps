@@ -214,6 +214,10 @@ LegendTabber.Tab = class Tab {
 	 * @return {this}
 	 */
 	setVisible(value) {
+		const isVisible = this.tabber._tabs.getTabPanel(this._tab.getName()) === this._tab;
+		if (value === isVisible) {
+			return this;
+		}
 		this.tabber._tabs[ value ? "addTabPanels" : "removeTabPanels" ]([ this._tab ]);
 		this.tabber._updateOnTabChange();
 		return this;
