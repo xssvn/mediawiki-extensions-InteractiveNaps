@@ -143,15 +143,17 @@ module.exports = class MarkerStreamingManager {
 			}
 
 			// Create markers for instances
-			for (const instance of placements) {
-				markers.push(
-					this.map.createMarkerFromApiInstance(
-						layers,
-						instance,
-						properties
-					)
-				);
-			}
+			this.map.layerManager.batch(() => {
+				for (const instance of placements) {
+					markers.push(
+						this.map.createMarkerFromApiInstance(
+							layers,
+							instance,
+							properties
+						)
+					);
+				}
+			});
 		}
 
 		// Notify other components this chunk has been loaded, and send them all produced markers

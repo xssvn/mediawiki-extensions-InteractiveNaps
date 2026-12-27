@@ -67,6 +67,11 @@ module.exports = class MarkerLayerManager {
 		 * @type {boolean}
 		 */
 		this._doNotUpdate = false;
+		/**
+		 * @private
+		 * @type {boolean}
+		 */
+		this._isBatching = false;
 
 		this.map.on(
 			"markerVisibilityUpdate",
@@ -220,9 +225,22 @@ module.exports = class MarkerLayerManager {
 
 		// Notify other components of the visibility change if not an internal call, and there has been a recorded
 		// ownership change.
-		if (!isInternalCall && leaflet._haveLayersMutated) {
+		if (!isInternalCall && !this._isBatching && leaflet._haveLayersMutated) {
 			this.map.fire("markerVisibilityUpdate");
 		}
+	}
+
+	/**
+	 * Runs a callback that adds many markers and fires a single visibility update at the end.
+	 *
+	 * @param {() => void} callback
+	 * @fires InteractiveNap#markerVisibilityUpdate
+	 */
+	batch(callback) {
+		this._isBatching = true;
+		callback();
+		this._isBatching = false;
+		this.map.fire("markerVisibilityUpdate");
 	}
 
 	/**

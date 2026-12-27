@@ -261,11 +261,13 @@ class MapPreview {
 
 
 	addAllMarkers(spec) {
-		for (const key of Object.keys(spec.markers)) {
-			for (const marker of spec.markers[ key ]) {
-				this.addSpecMarker(marker, key);
+		this.map.layerManager.batch(() => {
+			for (const key of Object.keys(spec.markers)) {
+				for (const marker of spec.markers[ key ]) {
+					this.addSpecMarker(marker, key);
+				}
 			}
-		}
+		});
 	}
 
 	specMarkerFromDoc(docMarker) {
